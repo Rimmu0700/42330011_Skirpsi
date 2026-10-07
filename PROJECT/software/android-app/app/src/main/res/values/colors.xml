@@ -1,0 +1,7 @@
+<resources>
+    <color name="usada_green">#2E7D32</color>
+    <color name="usada_green_dark">#1B5E20</color>
+    <color name="usada_bg">#F4F7F6</color>
+    <color name="usada_text_muted">#6B7280</color>
+    <color name="white">#FFFFFF</color>
+</resources>

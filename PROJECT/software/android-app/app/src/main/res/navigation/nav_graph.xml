@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/scanFragment">
+
+    <fragment
+        android:id="@+id/scanFragment"
+        android:name="com.undiknas.usadabali.ui.scan.ScanFragment"
+        android:label="@string/nav_scan">
+        <!-- Day 2 -->
+        <action
+            android:id="@+id/action_scan_to_result"
+            app:destination="@id/resultFragment" />
+    </fragment>
+
+    <!-- Day 2: stub only, shows the captured photo. Day 3 adds real TFLite classification. -->
+    <fragment
+        android:id="@+id/resultFragment"
+        android:name="com.undiknas.usadabali.ui.scan.ResultFragment"
+        android:label="@string/result_title">
+        <argument android:name="imageUri" app:argType="string" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/encyclopediaFragment"
+        android:name="com.undiknas.usadabali.ui.encyclopedia.EncyclopediaFragment"
+        android:label="@string/nav_encyclopedia" />
+
+    <fragment
+        android:id="@+id/historyFragment"
+        android:name="com.undiknas.usadabali.ui.history.HistoryFragment"
+        android:label="@string/nav_history" />
+
+</navigation>
