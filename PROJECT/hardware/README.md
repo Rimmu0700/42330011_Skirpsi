@@ -1,1 +1,0 @@
-# Folder Project Bagian Hardware

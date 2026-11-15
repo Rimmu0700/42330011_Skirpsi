@@ -13,7 +13,7 @@ from config import (
     DEVICE, NUM_EPOCHS, WEIGHT_DECAY,
     EARLY_STOP_PATIENCE, LR_PATIENCE, LR_FACTOR, LR_MIN,
     CUDNN_BENCHMARK, CLASS_NAMES, CLASS_RAW_COUNTS,
-    TARGET_TRAIN_PER_CLASS, # ADDED THIS IMPORT
+    TARGET_TRAIN_PER_CLASS,
     MODEL_LIST, MODEL_INFO, get_output_dirs, get_hyperparams,
     USE_CLASS_WEIGHTED_LOSS, COMPARISON_DIR,
     USE_AMP, AMP_DTYPE, RANDOM_SEED,
@@ -23,7 +23,6 @@ from model import build_model, get_model_summary, unfreeze_layer, get_unfreeze_s
 from profiler import GPUMemoryTracker, EpochTimer, get_gpu_info
 
 
-# --- FIX SEED: kunci semua sumber angka acak sebelum training dimulai ---
 def set_seed(seed: int = RANDOM_SEED):
     random.seed(seed)
     np.random.seed(seed)
@@ -33,7 +32,6 @@ def set_seed(seed: int = RANDOM_SEED):
     torch.backends.cudnn.benchmark = False
 
 
-# Initialize backend frameworks and verify required directories are generated
 def setup_environment(dirs: dict):
     for d in [dirs["log_dir"], dirs["checkpoint_dir"], dirs["metrics_dir"], dirs["plots_dir"]]:
         Path(d).mkdir(parents=True, exist_ok=True)
@@ -43,17 +41,13 @@ def autocast_ctx():
     return torch.autocast(device_type="cuda", dtype=AMP_DTYPE, enabled=USE_AMP)
 
 
-# Build custom target coefficient vectors corresponding to absolute category sizing variations
 def build_class_weights() -> torch.Tensor:
-    # UPDATED: Since the dataset is now EXACTLY TARGET_TRAIN_PER_CLASS (400) for all classes,
-    # the weights naturally balance out to be perfectly uniform.
     counts = torch.tensor([TARGET_TRAIN_PER_CLASS] * len(CLASS_NAMES), dtype=torch.float)
     weights = 1.0 / counts
     weights = weights / weights.sum()
     return weights.to(DEVICE)
 
 
-# Track processing performance variables via dummy array feedforward loops
 def benchmark_inference(model) -> float:
     model.eval()
     dummy_input = torch.randn(1, 3, 224, 224).to(DEVICE)
@@ -72,7 +66,6 @@ def benchmark_inference(model) -> float:
     return ((t1 - t0) / 50) * 1000
 
 
-# Execute forward processing and backpropagation update steps across isolated epoch cycles
 def train_one_epoch(model, loader, criterion, optimizer) -> dict:
     model.train()
     running_loss = 0.0
@@ -102,7 +95,6 @@ def train_one_epoch(model, loader, criterion, optimizer) -> dict:
     return {"loss": round(epoch_loss, 6), "accuracy": round(epoch_acc, 6), "f1": round(epoch_f1, 6)}
 
 
-# Run cross-validation evaluations to track precision behaviors without model updates
 def validate_one_epoch(model, loader, criterion) -> dict:
     model.eval()
     running_loss = 0.0
@@ -129,7 +121,6 @@ def validate_one_epoch(model, loader, criterion) -> dict:
     return {"loss": round(epoch_loss, 6), "accuracy": round(epoch_acc, 6), "f1": round(epoch_f1, 6)}
 
 
-# Unfreeze progressive target backbone blocks based on milestone intervals
 def maybe_unfreeze(model, model_name: str, epoch: int, base_lr: float):
     schedule = get_unfreeze_schedule(model_name)
     unfreeze_points = {5: 0, 10: 1, 15: 2}
@@ -148,7 +139,6 @@ def maybe_unfreeze(model, model_name: str, epoch: int, base_lr: float):
     return new_optimizer
 
 
-# Run absolute optimization, tracking and logging histories for a single architecture
 def train_single_model(model_name: str) -> dict:
     set_seed()
 
@@ -168,18 +158,13 @@ def train_single_model(model_name: str) -> dict:
     get_model_summary(model)
 
     params_m = sum(p.numel() for p in model.parameters()) / 1000000.0
-    # NOTE: these are rough published-reference figures only used for this console/log line.
-    # evaluate.py's measure_flops() (THOP, actually run against the built model) is the
-    # authoritative FLOPs figure used in reported results.
     flops_g = {"mobilenet": 0.06, "efficientnet_lite0": 0.39}.get(model_name, 0.0)
     inf_ms = benchmark_inference(model)
-    
-    # UPDATED: Track dataset state strictly by the forced augmentation amount
+
     dataset_state_current = {"classes": CLASS_NAMES, "counts": [TARGET_TRAIN_PER_CLASS] * len(CLASS_NAMES)}
     dataset_changed = False
     result_path = os.path.join(dirs["metrics_dir"], "train_result.json")
 
-    # Resume handling logic
     if os.path.exists(result_path):
         with open(result_path, "r") as f:
             res = json.load(f)
@@ -379,7 +364,6 @@ def train_single_model(model_name: str) -> dict:
     return result_json
 
 
-# Global supervisor to loop and trigger single tracking routines across all architecture lists
 def train_all_models():
     all_results = {}
     for i, model_name in enumerate(MODEL_LIST, start=1):
@@ -393,7 +377,6 @@ def train_all_models():
     return all_results
 
 
-# Export tracking history logs into static visualization charts saved locally
 def _save_plots(history: dict, plots_dir: str, display_name: str):
     try:
         import matplotlib.pyplot as plt

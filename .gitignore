@@ -15,6 +15,17 @@ Icon?
 .tmp.*
 *.tmp
 *.temp
+# Python virtual environment
+venv/
+.venv/
+env/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Model besar (opsional)
+*.pt
 
 # Icon must end with two \r
 Icon
@@ -62,3 +73,15 @@ $RECYCLE.BIN/
 
 # Windows shortcuts
 *.lnk
+
+# Dataset dan hasil training
+PROJECT/software/model-training/dataset_augmented/
+PROJECT/software/model-training/dataset_source/
+PROJECT/software/model-training/dataset_split/
+PROJECT/software/model-training/outputs/
+PROJECT/software/model-training/runs/
+PROJECT/software/model-training/yolo_leaf/
+
+# Flutter
+**/build/
+**/.dart_tool/

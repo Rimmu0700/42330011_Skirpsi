@@ -16,33 +16,13 @@ import numpy as np
 import cv2
 from torchvision import transforms
 
-# --- Import YOLO from ultralytics ---
 from ultralytics import YOLO
 
-# Import YOLO variables from config
 from config import MODEL_LIST, DEVICE, CLASS_NAMES, NUM_CLASSES, get_output_dirs, YOLO_WEIGHTS_PATH, YOLO_CONF_THRESHOLD
 from model import build_model
 
 app = Flask(__name__)
 
-
-# =====================================================================
-# GRAD-CAM (replaces the old vanilla saliency map)
-#
-# Selvaraju, R. R., Cogswell, M., Das, A., Vedantam, R., Parikh, D., &
-# Batra, D. (2017). Grad-CAM: Visual Explanations from Deep Networks via
-# Gradient-Based Localization. IEEE ICCV, 618-626.
-#
-# Works directly for both CNN backbones used here (MobileNetV3-Small and
-# EfficientNet-Lite0) since Grad-CAM only needs a convolutional feature map
-# to hook into — no reshape transform needed, unlike the ViT-Base/16 setup
-# this replaces.
-#
-# Safe to use even though every model.parameters() below gets
-# requires_grad=False for memory savings — __call__() makes the INPUT
-# tensor require grad instead, the same way the old saliency function did,
-# so gradients still reach the hooked layer regardless of frozen weights.
-# =====================================================================
 
 class GradCAM:
     def __init__(self, model, target_layer, reshape_transform=None):
@@ -84,9 +64,6 @@ class GradCAM:
 
 
 def infer_arch_name(m_name):
-    """Maps a MODEL_LIST entry to one of the two architecture keys below,
-    by substring match (case-insensitive). Edit directly if your MODEL_LIST
-    strings don't contain these keywords."""
     name = m_name.lower()
     if "efficientnet" in name:
         return "efficientnet_lite0"
@@ -96,15 +73,9 @@ def infer_arch_name(m_name):
 
 
 def get_gradcam(model, arch_name):
-    """Target layers assume standard torchvision/timm structure. Replacing only
-    the classifier head in build_model() should NOT affect these paths —
-    that happens after these layers. print(model) once if any architecture
-    fails to hook correctly."""
     if arch_name == "mobilenetv3_small":
         return GradCAM(model, target_layer=model.features[-1])
     elif arch_name == "efficientnet_lite0":
-        # timm's EfficientNet stem/blocks feed into conv_head (the last
-        # conv producing a spatial feature map) before global pooling.
         return GradCAM(model, target_layer=model.conv_head)
     else:
         raise ValueError(f"Unknown architecture: {arch_name!r}")
@@ -122,24 +93,22 @@ def generate_gradcam_map(gradcam, input_tensor, target_class, img_bgr):
     return f"data:image/jpeg;base64,{base64.b64encode(buffer).decode('utf-8')}"
 
 
-# =====================================================================
-# Load classification models (MobileNetV3-Small and EfficientNet-Lite0,
-# per MODEL_LIST in config.py)
-# =====================================================================
+USE_YOLO = os.environ.get("USE_YOLO", "1") == "1"
+USE_GRADCAM = os.environ.get("USE_GRADCAM", "1") == "1"
+_active = os.environ.get("ACTIVE_MODELS", "").strip()
+ACTIVE_MODELS = [m.strip() for m in _active.split(",") if m.strip()] if _active else list(MODEL_LIST)
 loaded_models = {}
-output_dirs = get_output_dirs(MODEL_LIST[0])  # Helper
+output_dirs = get_output_dirs(MODEL_LIST[0])
 
 print(f"Using Device: {DEVICE}")
-for m_name in MODEL_LIST:
+for m_name in ACTIVE_MODELS:
     dirs = get_output_dirs(m_name)
     checkpoint_path = dirs["best_model_path"]
     if os.path.exists(checkpoint_path):
         try:
-            # FIX: build_model only accepts 1 argument (model_name)
             model = build_model(m_name)
             checkpoint = torch.load(checkpoint_path, map_location=DEVICE, weights_only=False)
 
-            # --- FIX 1: CHECKPOINT KEY MATCHING ---
             if "model_state" in checkpoint:
                 model.load_state_dict(checkpoint["model_state"])
             elif "model_state_dict" in checkpoint:
@@ -150,8 +119,6 @@ for m_name in MODEL_LIST:
             model.to(DEVICE)
             model.eval()
 
-            # --- FIX 2: PREVENTION OF VRAM LEAK ON SALIENCY MAP ---
-            # Disable gradients for all weights to save memory during inference
             for param in model.parameters():
                 param.requires_grad = False
 
@@ -162,21 +129,16 @@ for m_name in MODEL_LIST:
     else:
         print(f"Checkpoint file not found for {m_name} at {checkpoint_path}")
 
-# --- Build one Grad-CAM wrapper per loaded model. Hooks are registered
-#     once here, NOT inside /predict — registering them per-request would
-#     accumulate hooks on every prediction and eventually leak memory /
-#     corrupt results.
 loaded_gradcams = {}
-for m_name, model in loaded_models.items():
+for m_name, model in (loaded_models.items() if USE_GRADCAM else []):
     try:
         loaded_gradcams[m_name] = get_gradcam(model, infer_arch_name(m_name))
         print(f"Grad-CAM ready for: {m_name}")
     except Exception as e:
         print(f"Grad-CAM setup failed for {m_name}: {str(e)} (heatmap will be skipped for this model)")
 
-# --- INITIALIZE YOLO11 MODEL FROM WEIGHT FOLDER (Via Config) ---
 print(f"Loading YOLO11 model from: {YOLO_WEIGHTS_PATH}")
-yolo_model = YOLO(YOLO_WEIGHTS_PATH)
+yolo_model = YOLO(YOLO_WEIGHTS_PATH) if USE_YOLO else None
 
 transform = transforms.Compose([
     transforms.ToPILImage(),
@@ -199,7 +161,7 @@ def check_green_ratio(img_bgr):
 def draw_yolo_box(img_bgr, x1, y1, x2, y2, label="YOLO: Area Crop"):
     """Draw red bounding box + label on the FULL image (not the cropped result)."""
     annotated = img_bgr.copy()
-    color = (0, 0, 255)  # red (BGR format)
+    color = (0, 0, 255)
     h, w = img_bgr.shape[:2]
     thickness = max(2, int(min(h, w) / 200))
 
@@ -238,15 +200,7 @@ def predict():
     nparr = np.frombuffer(img_data, np.uint8)
     original_img_np = cv2.imdecode(nparr, cv2.IMREAD_COLOR)
 
-    # -----------------------------------------------------------------
-    # DETECT LEAF AREA USING YOLO11
-    # -> Generates 2 separate images:
-    #    1. annotated_np : FULL image + red box (for display, Stage 1)
-    #    2. img_np       : CROPPED result near that area (for display Stage 2,
-    #                       and also used as input for the classification model)
-    # -----------------------------------------------------------------
-    yolo_results = yolo_model(original_img_np, conf=YOLO_CONF_THRESHOLD, verbose=False)
-    boxes = yolo_results[0].boxes
+    boxes = yolo_model(original_img_np, conf=YOLO_CONF_THRESHOLD, verbose=False)[0].boxes if USE_YOLO else []
 
     annotated_np = original_img_np.copy()
 
@@ -255,7 +209,6 @@ def predict():
         x1, y1, x2, y2 = map(int, box)
         cropped_np = original_img_np[y1:y2, x1:x2]
 
-        # --- FIX 3: PREVENT OPENCV CRASH (ZERO-DIMENSION) ---
         if cropped_np.size == 0:
             img_np = original_img_np.copy()
             yolo_status = "Leaf detected but dimensions are invalid. Using full image."
@@ -265,16 +218,13 @@ def predict():
             yolo_status = f"Leaf detected at coordinates ({x1}, {y1}) to ({x2}, {y2})."
     else:
         img_np = original_img_np.copy()
-        yolo_status = "Leaf not detected by YOLO11. Using full image as fallback."
+        yolo_status = ("Leaf not detected by YOLO11. Using full image as fallback." if USE_YOLO else "YOLO11 disabled. Using full image.")
 
-    # Image 1: full image + red box (Stage 1: Detection)
     _, annotated_buffer = cv2.imencode('.jpg', annotated_np)
     annotated_b64 = f"data:image/jpeg;base64,{base64.b64encode(annotated_buffer).decode('utf-8')}"
 
-    # Image 2: close-up crop result (Stage 2: Area Focus) -> also classification input
     _, crop_buffer = cv2.imencode('.jpg', img_np)
     cropped_b64 = f"data:image/jpeg;base64,{base64.b64encode(crop_buffer).decode('utf-8')}"
-    # -----------------------------------------------------------------
 
     green_ratio = check_green_ratio(img_np)
     if green_ratio < 0.15:
@@ -313,7 +263,7 @@ def predict():
         max_prob, predicted = torch.max(probs, 0)
 
         heatmap_b64 = None
-        if m_name in loaded_gradcams:
+        if USE_GRADCAM and m_name in loaded_gradcams:
             try:
                 heatmap_b64 = generate_gradcam_map(
                     loaded_gradcams[m_name], img_tensor, predicted.item(), img_np

@@ -1,53 +1,57 @@
----
-title: Undiknas Usada
-emoji: 🌿
-colorFrom: green
-colorTo: blue
-sdk: docker
-pinned: false
----
+model-training
+==============
 
-# model-training
+Training, evaluation and server code for comparing MobileNetV3-Small and
+EfficientNet-Lite0 on 17 Usada Bali medicinal plant species. The server runs
+the models, a Flutter app on the phone only sends photos and shows results.
+Lives at `PROJECT/software/model-training/`.
 
-Python side of the Usada Bali medicinal plant identification research.
-Lives at `PROJECT/software/model-training/` in the SKRIPSI repo.
+Files
+-----
 
-Trains and compares two lightweight architectures, MobileNetV3-Small and
-EfficientNet-Lite0, on 17 Usada Bali medicinal plant species, then exports
-the chosen checkpoints to TensorFlow Lite for the Android app at
-`../android-app/`.
+- `config.py` dataset paths, class names, model list, hyperparameters
+- `split_dataset.py`, `augmentation.py`, `dataset.py` dataset pipeline
+- `model.py` builders for both architectures
+- `train.py` trains every model in MODEL_LIST, no arguments needed
+- `evaluate.py` test metrics, confusion matrices, params, FLOPs, latency, GPU memory
+- `app.py` Flask server with `POST /predict` and `GET /models/status`
+- `Dockerfile` CPU image, `Dockerfile.gpu` GPU image, both listen on port 7860
+- `measure_server.py` throughput, CPU, RAM and power while the server answers requests
 
-## Contents
+Train and evaluate
+------------------
 
-- `config.py` — dataset paths, class names, model list, hyperparameters
-- `dataset.py`, `augmentation.py`, `split_dataset.py` — dataset pipeline
-- `model.py` — architecture builders (timm's `tf_efficientnet_lite0`,
-  torchvision's `mobilenet_v3_small`)
-- `train.py` — training loop, progressive unfreezing, early stopping
-- `evaluate.py` — test-set metrics, confusion matrices, comparison charts
-- `inference.py` — shared inference helpers
-- `export_tflite.py` — converts a trained checkpoint to `.tflite` for the
-  Android app (PyTorch -> ONNX -> TensorFlow Lite via `onnx2tf`)
-- `app.py`, `templates/` — the Flask web app from the Scopus-track research
-  (ResNet50/MobileNetV3-Small/ViT-Base/16 comparison); kept here as the
-  original deliverable, separate from the Android backup-article track
-- `requirements.txt` — training/web-app dependencies
-- `requirements-export.txt` — separate env for `export_tflite.py` (keeps
-  TensorFlow's dependency pins away from the PyTorch/ultralytics env)
+Put the images in `dataset_source/<class folder>/`, one folder per species,
+folder names equal to CLASS_NAMES. This folder is gitignored.
 
-## Running
+Create the venv with `python3 -m venv venv`, activate it with
+`source venv/bin/activate`, then run `pip install torch torchvision` and
+`pip install -r requirements.txt`. After that run, in this order,
+`python split_dataset.py`, `python augmentation.py`, `python train.py` and
+`python evaluate.py`.
 
-```bash
-python split_dataset.py
-python train.py mobilenet
-python train.py efficientnet_lite0
-python evaluate.py
-python export_tflite.py mobilenet --quantize dynamic
-python export_tflite.py efficientnet_lite0 --quantize dynamic
-```
+Checkpoints land in `outputs/<model>/checkpoints/best_model.pth`, with the model
+folders named `mobilenet` and `efficientnet_lite0`. The `outputs/` folder is
+gitignored because checkpoints are large binaries.
 
-Each `train.py`/`evaluate.py` run writes to `outputs/<model_name>/`,
-checkpoints, metrics, and confusion matrices, which is gitignored for the
-`.pth` files themselves (see `.gitignore`) but keeps the metrics/JSON/PDF
-output so progress is visible in the repo history without bloating it with
-binary weights.
+Server
+------
+
+Build the image with `docker build -t usada-server .` and start it with
+`docker run -d --name usada -p 7860:7860 usada-server`.
+
+The server expects the checkpoints and the YOLO weights inside the image. Run
+`ipconfig` or `ip a` on the laptop to find its address and give it to the phone.
+
+Request: `POST /predict` with JSON `{"image": "data:image/jpeg;base64,..."}`.
+Response: `global_status.accepted` plus `models.<name>.predicted`,
+`confidence` from 0 to 1, and `inference_ms`.
+
+Optional environment variables, all default to the full pipeline:
+`ACTIVE_MODELS=mobilenet`, `USE_YOLO=0`, `USE_GRADCAM=0`.
+
+Measuring
+---------
+
+The Dockerfile uses CPU-only PyTorch. For GPU measurements build `Dockerfile.gpu`
+and run with `--gpus all`. See the header of `measure_server.py`.
