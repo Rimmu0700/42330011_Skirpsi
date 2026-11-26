@@ -13,7 +13,7 @@ from config import (
     DEVICE, NUM_EPOCHS, WEIGHT_DECAY,
     EARLY_STOP_PATIENCE, LR_PATIENCE, LR_FACTOR, LR_MIN,
     CUDNN_BENCHMARK, CLASS_NAMES, CLASS_RAW_COUNTS,
-    TARGET_TRAIN_PER_CLASS,
+    TARGET_TRAIN_PER_CLASS, CV_FOLDS, CV_FOLD,
     MODEL_LIST, MODEL_INFO, get_output_dirs, get_hyperparams,
     USE_CLASS_WEIGHTED_LOSS, COMPARISON_DIR,
     USE_AMP, AMP_DTYPE, RANDOM_SEED,
@@ -161,7 +161,8 @@ def train_single_model(model_name: str) -> dict:
     flops_g = {"mobilenet": 0.06, "efficientnet_lite0": 0.39}.get(model_name, 0.0)
     inf_ms = benchmark_inference(model)
 
-    dataset_state_current = {"classes": CLASS_NAMES, "counts": [TARGET_TRAIN_PER_CLASS] * len(CLASS_NAMES)}
+    dataset_state_current = {"classes": CLASS_NAMES, "counts": [TARGET_TRAIN_PER_CLASS] * len(CLASS_NAMES),
+                             "split": "70:30", "cv_folds": CV_FOLDS, "cv_fold": CV_FOLD}
     dataset_changed = False
     result_path = os.path.join(dirs["metrics_dir"], "train_result.json")
 

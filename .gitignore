@@ -85,3 +85,4 @@ PROJECT/software/model-training/yolo_leaf/
 # Flutter
 **/build/
 **/.dart_tool/
+PROJECT/software/model-training/weight/

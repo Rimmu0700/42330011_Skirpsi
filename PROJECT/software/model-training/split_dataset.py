@@ -1,12 +1,18 @@
 import os
+import csv
+import json
 import shutil
 import random
+from collections import defaultdict
 from pathlib import Path
 from config import (
-    DATA_SOURCE, TRAIN_DIR, VAL_DIR, TEST_DIR,
-    TRAIN_RATIO, VAL_RATIO, TEST_RATIO,
+    DATA_SOURCE, DATA_SPLIT, TRAIN_DIR, TEST_DIR,
+    TRAIN_RATIO, TEST_RATIO, GROUPS_CSV,
     CLASS_NAMES, RANDOM_SEED
 )
+
+IMG_EXT = (".jpg", ".jpeg", ".png")
+
 
 def validate_source_folders():
     print("======================================================================")
@@ -19,75 +25,113 @@ def validate_source_folders():
     missing = expected_folders - actual_folders
     extra = actual_folders - expected_folders
     if missing:
-        print(f"\n[ERROR] The following folders are defined in CLASS_NAMES but MISSING in dataset_source:")
+        print("\n[ERROR] The following folders are defined in CLASS_NAMES but MISSING in dataset_source:")
         for f in missing:
             print(f"    - {f}")
         raise FileNotFoundError("Verify CLASS_NAMES spelling in config.py; it must be exact and case-sensitive.")
     if extra:
-        print(f"\n[INFO] The following folders EXIST in dataset_source but will be IGNORED:")
+        print("\n[INFO] The following folders EXIST in dataset_source but will be IGNORED:")
         for f in sorted(extra):
             print(f"    - {f} (skipped)")
     print(f"\n[OK] All {len(CLASS_NAMES)} class directories have been successfully located.\n")
 
+
 def create_split_dirs():
-    for split in [TRAIN_DIR, VAL_DIR, TEST_DIR]:
+    for split in [TRAIN_DIR, TEST_DIR]:
         for cls in CLASS_NAMES:
             Path(os.path.join(split, cls)).mkdir(parents=True, exist_ok=True)
     print("[INFO] Target split directories created successfully.")
 
+
+def load_groups() -> dict:
+    """Baca groups.csv (file,individu). Mengembalikan {(kelas, file): id_individu}."""
+    mapping = {}
+    if not os.path.exists(GROUPS_CSV):
+        return mapping
+    with open(GROUPS_CSV, newline="", encoding="utf-8") as f:
+        for row in csv.DictReader(f):
+            mapping[row["file"].strip()] = row["individu"].strip()
+    print(f"[INFO] groups.csv terbaca: {len(mapping)} citra memiliki identitas individu.")
+    return mapping
+
+
+def split_class(files: list, groups: dict, rng: random.Random):
+    """Stratified group split untuk satu kelas. Citra satu individu selalu berada di satu bagian."""
+    by_group = defaultdict(list)
+    for fname in files:
+        gid = groups.get(fname, f"__single__{fname}")
+        by_group[gid].append(fname)
+    group_ids = sorted(by_group)
+    rng.shuffle(group_ids)
+
+    n_total = len(files)
+    n_train_target = round(n_total * TRAIN_RATIO)
+    train_files, test_files = [], []
+    for gid in group_ids:
+        members = by_group[gid]
+        if len(train_files) < n_train_target:
+            train_files.extend(members)
+        else:
+            test_files.extend(members)
+    if not test_files and len(group_ids) > 1:
+        last = by_group[group_ids[-1]]
+        train_files = [f for f in train_files if f not in last]
+        test_files = list(last)
+    return train_files, test_files
+
+
 def split_dataset():
-    random.seed(RANDOM_SEED)
+    rng = random.Random(RANDOM_SEED)
+    groups = load_groups()
+    if not groups:
+        print("[WARNING] groups.csv tidak ditemukan. Setiap citra dianggap individu terpisah, "
+              "sehingga ada risiko kebocoran data antar bagian. Lengkapi groups.csv untuk split berkelompok.")
+
     total_per_class = {}
+    manifest = {"ratio": f"{int(TRAIN_RATIO*100)}:{int(TEST_RATIO*100)}", "seed": RANDOM_SEED, "classes": {}}
+
     for cls in CLASS_NAMES:
         source_cls_dir = os.path.join(DATA_SOURCE, cls)
         if not os.path.exists(source_cls_dir):
             print(f"[WARNING] Directory not found: {source_cls_dir}")
             continue
-        all_files = [f for f in os.listdir(source_cls_dir) if f.lower().endswith((".jpg", ".jpeg", ".png"))]
+        all_files = sorted(f for f in os.listdir(source_cls_dir) if f.lower().endswith(IMG_EXT))
         if len(all_files) == 0:
             print(f"[WARNING] No image assets found in: {source_cls_dir}")
             continue
-        random.shuffle(all_files)
 
-        n_total = len(all_files)
-        n_train = int(n_total * TRAIN_RATIO)
-        n_val = int(n_total * VAL_RATIO)
-        n_test = n_total - n_train - n_val
-
-        train_files = all_files[:n_train]
-        val_files = all_files[n_train:n_train + n_val]
-        test_files = all_files[n_train + n_val:]
+        train_files, test_files = split_class(all_files, groups, rng)
 
         for fname in train_files:
             shutil.copy(os.path.join(source_cls_dir, fname), os.path.join(TRAIN_DIR, cls, fname))
-        for fname in val_files:
-            shutil.copy(os.path.join(source_cls_dir, fname), os.path.join(VAL_DIR, cls, fname))
         for fname in test_files:
             shutil.copy(os.path.join(source_cls_dir, fname), os.path.join(TEST_DIR, cls, fname))
 
-        total_per_class[cls] = {"total": n_total, "train": n_train, "val": n_val, "test": n_test}
-        print(f"[SPLIT] {cls:28s} Total: {n_total:4d} | Train: {n_train:4d} | Val: {n_val:3d} | Test: {n_test:3d}")
+        total_per_class[cls] = {"total": len(all_files), "train": len(train_files), "test": len(test_files)}
+        manifest["classes"][cls] = {"train": sorted(train_files), "test": sorted(test_files)}
+        print(f"[SPLIT] {cls:38s} Total: {len(all_files):4d} | Train: {len(train_files):4d} | Test: {len(test_files):3d}")
 
     print("\n======================================================================")
     total_all = sum(v["total"] for v in total_per_class.values())
     total_train = sum(v["train"] for v in total_per_class.values())
-    total_val = sum(v["val"] for v in total_per_class.values())
     total_test = sum(v["test"] for v in total_per_class.values())
 
     print(f"[SUMMARY] Total dataset images : {total_all}")
     print(f"          Training subset      : {total_train} ({total_train/total_all*100:.1f}%)")
-    print(f"          Validation subset    : {total_val} ({total_val/total_all*100:.1f}%)")
     print(f"          Testing subset       : {total_test} ({total_test/total_all*100:.1f}%)")
 
-    min_val = min(v["val"] for v in total_per_class.values())
     min_test = min(v["test"] for v in total_per_class.values())
-    if min_val < 5 or min_test < 5:
-        print(f"\n[WARNING] Found target class with validation count {min_val} or testing count {min_test} under 5 samples.")
+    if min_test < 5:
+        print(f"\n[WARNING] Ada kelas dengan data uji hanya {min_test} citra, di bawah 5.")
 
-    print("[INFO] Dataset split operation concluded. Source files remain unchanged.")
-    print("[INFO] These subsets will be shared universally across MobileNetV3-Small and EfficientNet-Lite0.")
+    with open(os.path.join(DATA_SPLIT, "split_manifest.json"), "w", encoding="utf-8") as f:
+        json.dump(manifest, f, indent=2)
+
+    print("[INFO] Dataset split selesai. Berkas sumber tidak diubah. Daftar pembagian disimpan di split_manifest.json.")
+    print("[INFO] Pembagian yang sama dipakai oleh MobileNetV3-Small dan EfficientNet-Lite0.")
     print("======================================================================")
     return total_per_class
+
 
 if __name__ == "__main__":
     validate_source_folders()

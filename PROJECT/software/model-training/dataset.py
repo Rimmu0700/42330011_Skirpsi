@@ -1,10 +1,15 @@
 import os
+import re
+import csv
+import random
+from collections import defaultdict
 from PIL import Image
 import torch
 from torch.utils.data import Dataset, DataLoader, WeightedRandomSampler
 import torchvision.transforms as T
 from config import (
-    AUG_TRAIN_DIR, VAL_DIR, TEST_DIR,
+    AUG_TRAIN_DIR, TEST_DIR,
+    CV_FOLDS, CV_FOLD, GROUPS_CSV,
     IMAGE_SIZE, MEAN, STD,
     NUM_WORKERS, PIN_MEMORY,
     CLASS_NAMES, CLASS_TO_IDX,
@@ -40,14 +45,55 @@ test_transform = T.Compose([
 ])
 
 
+# Nama berkas hasil augmentasi: <asal>_orig.jpg atau <asal>_aug_0123.jpg. Fungsi ini mengembalikan <asal>.
+_AUG_SUFFIX = re.compile(r"(_orig|_aug_\d+)$")
+
+
+def source_stem(fname: str) -> str:
+    return _AUG_SUFFIX.sub("", os.path.splitext(fname)[0])
+
+
+def _group_by_stem() -> dict:
+    mapping = {}
+    if os.path.exists(GROUPS_CSV):
+        with open(GROUPS_CSV, newline="", encoding="utf-8") as f:
+            for row in csv.DictReader(f):
+                mapping[os.path.splitext(row["file"].strip())[0]] = row["individu"].strip()
+    return mapping
+
+
+def build_fold_map() -> dict:
+    """Peta {kelas: {stem_asal: nomor_lipatan}} dari 70% data latih, berstrata per kelas dan
+    berkelompok per individu bila groups.csv tersedia. Augmentasi dilakukan setelah pembagian,
+    jadi seluruh salinan satu citra asal berada pada lipatan yang sama dan tidak bocor ke validasi."""
+    group_of = _group_by_stem()
+    rng = random.Random(RANDOM_SEED)
+    fold_map = {}
+    for cls in CLASS_NAMES:
+        cls_dir = os.path.join(AUG_TRAIN_DIR, cls)
+        if not os.path.isdir(cls_dir):
+            fold_map[cls] = {}
+            continue
+        stems = sorted({source_stem(f) for f in os.listdir(cls_dir) if f.lower().endswith((".jpg", ".jpeg", ".png"))})
+        by_group = defaultdict(list)
+        for st in stems:
+            by_group[group_of.get(st, st)].append(st)
+        gids = sorted(by_group)
+        rng.shuffle(gids)
+        fold_map[cls] = {st: i % CV_FOLDS for i, gid in enumerate(gids) for st in by_group[gid]}
+    return fold_map
+
+
 # Core dataset loader parsing nested category layouts from storage arrays safely
 class PlantDataset(Dataset):
-    def __init__(self, root_dir: str, transform=None, split: str = ""):
+    def __init__(self, root_dir: str, transform=None, split: str = "", file_filter=None):
         self.root_dir = root_dir
         self.transform = transform
         self.split = split
+        self.file_filter = file_filter
         self.samples = []
         self._load_samples()
+        self.file_filter = None  # fungsi lokal tidak bisa di-pickle oleh worker DataLoader
 
     # Search directory structure to collect matching images and track integer label associations
     def _load_samples(self):
@@ -58,6 +104,8 @@ class PlantDataset(Dataset):
             label = CLASS_TO_IDX[cls_name]
             for fname in sorted(os.listdir(cls_dir)):
                 if fname.lower().endswith((".jpg", ".jpeg", ".png")):
+                    if self.file_filter is not None and not self.file_filter(cls_name, fname):
+                        continue
                     full_path = os.path.join(cls_dir, fname)
                     self.samples.append((full_path, label))
 
@@ -94,8 +142,18 @@ def get_dataloaders(batch_size: int = None):
         from config import BATCH_SIZE as _default_bs
         batch_size = _default_bs
 
-    train_dataset = PlantDataset(root_dir=AUG_TRAIN_DIR, transform=train_transform, split="train")
-    val_dataset = PlantDataset(root_dir=VAL_DIR, transform=val_transform, split="val")
+    # Validasi diambil dari dalam 70% data latih (lipatan CV_FOLD dari CV_FOLDS). Data uji 30% tidak disentuh.
+    fold_map = build_fold_map()
+
+    def in_train(cls, fname):
+        return fold_map[cls].get(source_stem(fname)) != CV_FOLD
+
+    def in_val(cls, fname):
+        # validasi hanya memakai citra asli, tanpa salinan hasil augmentasi
+        return fname.endswith("_orig.jpg") and fold_map[cls].get(source_stem(fname)) == CV_FOLD
+
+    train_dataset = PlantDataset(root_dir=AUG_TRAIN_DIR, transform=train_transform, split="train", file_filter=in_train)
+    val_dataset = PlantDataset(root_dir=AUG_TRAIN_DIR, transform=val_transform, split="val", file_filter=in_val)
     test_dataset = PlantDataset(root_dir=TEST_DIR, transform=test_transform, split="test")
 
     # --- FIX SEED: generator khusus supaya urutan shuffle/sampling deterministik ---

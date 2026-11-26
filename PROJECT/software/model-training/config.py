@@ -8,7 +8,6 @@ DATA_SPLIT = os.path.join(BASE_DIR, "dataset_split")
 DATA_AUGMENTED = os.path.join(BASE_DIR, "dataset_augmented")
 
 TRAIN_DIR = os.path.join(DATA_SPLIT, "train")
-VAL_DIR = os.path.join(DATA_SPLIT, "val")
 TEST_DIR = os.path.join(DATA_SPLIT, "test")
 AUG_TRAIN_DIR = os.path.join(DATA_AUGMENTED, "train")
 
@@ -66,9 +65,16 @@ CHANNELS = 3
 MEAN = [0.485, 0.456, 0.406]
 STD = [0.229, 0.224, 0.225]
 
+# Pembagian 70:30 (latih:uji) tanpa himpunan validasi terpisah, sesuai proposal subbab 3.3.4.
+# Data validasi untuk early stopping dan penjadwal learning rate diambil dari DALAM 70% data latih
+# lewat stratified K-fold (CV_FOLDS lipatan). CV_FOLD memilih lipatan yang dipakai sebagai validasi.
 TRAIN_RATIO = 0.70
-VAL_RATIO = 0.15
-TEST_RATIO = 0.15
+TEST_RATIO = 0.30
+CV_FOLDS = 5
+CV_FOLD = 0
+# Opsional: dataset_source/groups.csv dengan kolom "file,individu" agar citra dari satu individu
+# tanaman tidak terpisah antara data latih dan data uji (stratified group split).
+GROUPS_CSV = os.path.join(DATA_SOURCE, "groups.csv")
 RANDOM_SEED = 42
 
 TARGET_TRAIN_PER_CLASS = 400

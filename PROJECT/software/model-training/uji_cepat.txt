@@ -1,0 +1,47 @@
+[AUTO-DETECT] Found weights file at: /home/rim/Gandiva-Protocol-main/PROJECT/software/model-training/weight/yolo11x_leaf.pt
+
+======================================================================
+[INFO] Initializing Training Phase for Architecture: MobileNetV3-Small
+[INFO] Mixed Precision: BF16 autocast (CUDA)
+======================================================================
+[INFO] Entering Epoch Iteration Loop. Target: 1 Epochs.
+[AUTO-DETECT] Found weights file at: /home/rim/Gandiva-Protocol-main/PROJECT/software/model-training/weight/yolo11x_leaf.pt
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[EPOCH 01/1] Train Loss: 1.8781 | Train Acc: 0.5136 | Val Loss: 0.8628 | Val Acc: 0.8056 | LR: 0.000500 | Time: 30.8s
+  -> [SAVE] Checkpoint updated. Best Validation Loss: 0.8628
+
+[SUCCESS] Training sequence completed for MobileNetV3-Small. Total execution time: 30.98 seconds.
+
+[GPU HARDWARE ARCHITECTURE INFO]
+  available           : True
+  device_name         : NVIDIA GeForce RTX 2050
+  cuda_version        : 13.2
+  cudnn_version       : 92600
+  total_vram_gb       : 3.68
+  sm_count            : 16
+  cuda_cores_est      : 2048
+  compute_cap         : 8.6
+  pytorch_version     : 2.15.0+cu132
+
+======================================================================
+[INFO] Initializing Training Phase for Architecture: EfficientNet-Lite0
+[INFO] Mixed Precision: BF16 autocast (CUDA)
+======================================================================
+[INFO] Entering Epoch Iteration Loop. Target: 1 Epochs.
+[EPOCH 01/1] Train Loss: 2.0464 | Train Acc: 0.5504 | Val Loss: 1.1352 | Val Acc: 0.8500 | LR: 0.000300 | Time: 15.1s
+  -> [SAVE] Checkpoint updated. Best Validation Loss: 1.1352
+
+[SUCCESS] Training sequence completed for EfficientNet-Lite0. Total execution time: 15.97 seconds.
+
+[GPU HARDWARE ARCHITECTURE INFO]
+  available           : True
+  device_name         : NVIDIA GeForce RTX 2050
+  cuda_version        : 13.2
+  cudnn_version       : 92600
+  total_vram_gb       : 3.68
+  sm_count            : 16
+  cuda_cores_est      : 2048
+  compute_cap         : 8.6
+  pytorch_version     : 2.15.0+cu132
+
+[INFO] All model architectures processed successfully. Compilation matrix saved to: /home/rim/Gandiva-Protocol-main/PROJECT/software/model-training/outputs/comparison

@@ -135,7 +135,7 @@ def generate_augmented_dataset():
         balance_status = "PERFECTLY BALANCED" if ratio == 1.0 else "UNBALANCED - Manual review required"
         print(f"[SUMMARY] Post-augmentation imbalance ratio: {ratio:.2f}x ({balance_status})")
         
-    print("[INFO] Augmentation complete. Validation and test sets remain unaltered.")
+    print("[INFO] Augmentation complete. Data uji tidak diubah, validasi memakai citra asli.")
     print("======================================================================")
     return summary
 

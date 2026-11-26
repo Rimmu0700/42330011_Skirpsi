@@ -10,7 +10,7 @@ Files
 -----
 
 - `config.py` dataset paths, class names, model list, hyperparameters
-- `split_dataset.py`, `augmentation.py`, `dataset.py` dataset pipeline
+- `split_dataset.py`, `augmentation.py`, `dataset.py` dataset pipeline, split 70:30 (latih:uji)
 - `model.py` builders for both architectures
 - `train.py` trains every model in MODEL_LIST, no arguments needed
 - `evaluate.py` test metrics, confusion matrices, params, FLOPs, latency, GPU memory
@@ -29,6 +29,23 @@ Create the venv with `python3 -m venv venv`, activate it with
 `pip install -r requirements.txt`. After that run, in this order,
 `python split_dataset.py`, `python augmentation.py`, `python train.py` and
 `python evaluate.py`.
+
+Data split
+----------
+
+Data dibagi 70:30 (latih:uji) dan tidak ada himpunan validasi terpisah, sesuai proposal subbab 3.3.4.
+`split_dataset.py` memisahkan data per spesies dan, bila ada `dataset_source/groups.csv` dengan kolom
+`file,individu`, juga per individu tanaman sehingga satu individu tidak terbelah antara latih dan uji.
+Tanpa `groups.csv` setiap citra dianggap individu sendiri dan skrip memberi peringatan.
+Daftar pembagian tersimpan di `dataset_split/split_manifest.json`.
+
+Untuk early stopping dan penjadwal learning rate, `dataset.py` mengambil validasi dari DALAM 70% data latih
+dengan stratified K-fold (`CV_FOLDS = 5`, lipatan dipilih lewat `CV_FOLD` di `config.py`). Augmentasi offline
+dilakukan setelah pembagian, dan seluruh salinan satu citra asal berada pada lipatan yang sama, jadi tidak ada
+kebocoran ke validasi. Validasi hanya memakai citra asli. Data uji 30% hanya dipakai `evaluate.py`.
+
+Belum ada: loop penuh 5 lipatan untuk penyetelan learning rate, pelatihan ulang pada seluruh 70% data latih,
+dan pengulangan lima seed seperti pada subbab 3.3.8. Saat ini satu lipatan dipakai per pelatihan.
 
 Checkpoints land in `outputs/<model>/checkpoints/best_model.pth`, with the model
 folders named `mobilenet` and `efficientnet_lite0`. The `outputs/` folder is

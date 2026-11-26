@@ -5,17 +5,13 @@ import 'package:flutter/material.dart';
 
 import '../api/api_client.dart';
 import '../api/server_config.dart';
-import '../app_colors.dart';
 import '../data/history_entry.dart';
 import '../data/history_store.dart';
 import '../data/species_repository.dart';
+import '../theme/app_theme.dart';
+import '../widgets/common.dart';
+import 'history_detail_screen.dart';
 import 'server_dialog.dart';
-import 'species_detail_screen.dart';
-
-const Map<String, String> kModelNames = {
-  'mobilenet': 'MobileNetV3-Small',
-  'shufflenet_v2': 'ShuffleNetV2',
-};
 
 class ResultScreen extends StatefulWidget {
   const ResultScreen({super.key, required this.imagePath});
@@ -28,9 +24,9 @@ class ResultScreen extends StatefulWidget {
 
 class _ResultScreenState extends State<ResultScreen> {
   bool _loading = true;
-  bool _saving = false;
   bool _saved = false;
   ServerResult? _result;
+  HistoryEntry? _entry;
   String? _error;
 
   @override
@@ -43,6 +39,8 @@ class _ResultScreenState extends State<ResultScreen> {
     setState(() {
       _loading = true;
       _error = null;
+      _saved = false;
+      _entry = null;
     });
     ServerResult? result;
     String? error;
@@ -61,200 +59,200 @@ class _ResultScreenState extends State<ResultScreen> {
       _error = error;
       _loading = false;
     });
+    // Sesuai wireframe, hasil yang diterima langsung tersimpan ke riwayat.
+    if (result != null && result.accepted && result.best != null) {
+      await _save(result);
+    }
   }
 
-  Future<void> _save() async {
-    final result = _result;
-    if (_saving || _saved || result == null) return;
-    setState(() => _saving = true);
+  Future<void> _save(ServerResult result) async {
+    final mn = result.models['mobilenet'];
+    final en = result.models['efficientnet_lite0'];
+    final id = HistoryStore.newId();
+    var imagePath = widget.imagePath;
+    var saved = false;
     try {
       final store = HistoryStore();
       final images = await store.imagesDir();
-      final id = HistoryStore.newId();
       final target = File('${images.path}/$id.jpg');
       await File(widget.imagePath).copy(target.path);
-
-      final mn = result.models['mobilenet'];
-      final sn = result.models['shufflenet_v2'];
-      await store.add(
-        HistoryEntry(
-          id: id,
-          timestampMillis: DateTime.now().millisecondsSinceEpoch,
-          imagePath: target.path,
-          mobilenetLabel: mn?.predictedLabel ?? '',
-          mobilenetConfidencePercent: mn?.confidencePercent ?? -1,
-          shufflenetLabel: sn?.predictedLabel ?? '',
-          shufflenetConfidencePercent: sn?.confidencePercent ?? -1,
-        ),
+      imagePath = target.path;
+      final entry = HistoryEntry(
+        id: id,
+        timestampMillis: DateTime.now().millisecondsSinceEpoch,
+        imagePath: imagePath,
+        mobilenetLabel: mn?.predictedLabel ?? '',
+        mobilenetConfidencePercent: mn?.confidencePercent ?? -1,
+        efficientnetLabel: en?.predictedLabel ?? '',
+        efficientnetConfidencePercent: en?.confidencePercent ?? -1,
       );
-      if (mounted) setState(() => _saved = true);
+      await store.add(entry);
+      saved = true;
+      if (mounted) setState(() => _entry = entry);
     } catch (_) {
       if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('Gagal menyimpan gambar. Coba lagi.')),
-        );
+        ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Gagal menyimpan ke riwayat.')));
       }
-    } finally {
-      if (mounted) setState(() => _saving = false);
+    }
+    if (mounted) {
+      setState(() {
+        _saved = saved;
+        _entry ??= HistoryEntry(
+          id: id,
+          timestampMillis: DateTime.now().millisecondsSinceEpoch,
+          imagePath: imagePath,
+          mobilenetLabel: mn?.predictedLabel ?? '',
+          mobilenetConfidencePercent: mn?.confidencePercent ?? -1,
+          efficientnetLabel: en?.predictedLabel ?? '',
+          efficientnetConfidencePercent: en?.confidencePercent ?? -1,
+        );
+      });
     }
   }
 
-  void _openSpecies(String label) {
-    Navigator.of(context).push(
-      MaterialPageRoute(builder: (_) => SpeciesDetailScreen(classLabel: label)),
-    );
-  }
-
-  Widget _warning(String text) {
-    return Container(
-      padding: const EdgeInsets.all(12),
-      color: AppColors.warningBg,
-      child: Text(text),
-    );
+  String _friendlyReason(String? raw) {
+    final r = (raw ?? '').toLowerCase();
+    if (r.contains('green')) return 'Gambar ditolak karena area objek kurang hijau. Arahkan kamera ke daun dengan pencahayaan cukup.';
+    if (r.contains('confidence')) return 'Tanaman tidak dikenali. Keyakinan kedua model terlalu rendah, coba foto daun dari jarak lebih dekat dan jelas.';
+    return raw == null || raw.isEmpty ? 'Gambar tidak dapat diproses.' : raw;
   }
 
   @override
   Widget build(BuildContext context) {
-    final result = _result;
-    final cards = <Widget>[];
-    if (result != null) {
-      for (final entry in kModelNames.entries) {
-        final prediction = result.models[entry.key];
-        if (prediction == null) continue;
-        if (cards.isNotEmpty) cards.add(const SizedBox(width: 12));
-        cards.add(Expanded(
-          child: _ModelCard(
-            title: entry.value,
-            prediction: prediction,
-            onViewSpecies: _openSpecies,
-          ),
-        ));
-      }
-    }
-
     return Scaffold(
-      appBar: AppBar(title: const Text('Hasil Identifikasi')),
-      body: ListView(
-        padding: const EdgeInsets.all(16),
-        children: [
-          ClipRRect(
-            borderRadius: BorderRadius.circular(8),
-            child: Image.file(
-              File(widget.imagePath),
-              height: 220,
-              width: double.infinity,
-              fit: BoxFit.cover,
-            ),
-          ),
-          const SizedBox(height: 16),
-          if (_loading)
-            const Row(
-              children: [
-                SizedBox(
-                  width: 24,
-                  height: 24,
-                  child: CircularProgressIndicator(strokeWidth: 2),
-                ),
-                SizedBox(width: 12),
-                Expanded(
-                  child: Text(
-                    'Menunggu hasil dari server...',
-                    style: TextStyle(color: AppColors.textMuted),
+      bottomNavigationBar: const AppBottomNav(current: AppTab.scanner),
+      body: SafeArea(
+        child: Column(
+          children: [
+            ScreenHeader(title: 'Hasil scan', onBack: () => Navigator.of(context).pop()),
+            Expanded(
+              child: ListView(
+                padding: const EdgeInsets.fromLTRB(20, 8, 20, 16),
+                children: [
+                  ClipRRect(
+                    borderRadius: BorderRadius.circular(18),
+                    child: AspectRatio(aspectRatio: 4 / 3, child: Image.file(File(widget.imagePath), fit: BoxFit.cover)),
                   ),
-                ),
-              ],
-            ),
-          if (!_loading && _error != null) ...[
-            _warning(_error!),
-            const SizedBox(height: 12),
-            Row(
-              children: [
-                Expanded(
-                  child: OutlinedButton(
-                    onPressed: () async {
-                      await showServerDialog(context);
-                      if (mounted) _analyze();
-                    },
-                    child: const Text('Atur Alamat Server'),
-                  ),
-                ),
-                const SizedBox(width: 12),
-                Expanded(
-                  child: FilledButton(
-                    onPressed: _analyze,
-                    child: const Text('Coba Lagi'),
-                  ),
-                ),
-              ],
+                  const SizedBox(height: 16),
+                  ..._content(),
+                ],
+              ),
             ),
           ],
-          if (!_loading && result != null && !result.accepted && result.message != null) ...[
-            _warning(result.message!),
-            const SizedBox(height: 12),
-          ],
-          if (!_loading && cards.isNotEmpty)
-            Row(crossAxisAlignment: CrossAxisAlignment.start, children: cards),
-          if (!_loading && result != null) ...[
-            const SizedBox(height: 16),
-            FilledButton(
-              onPressed: (_saving || _saved) ? null : _save,
-              child: Text(_saved ? 'Tersimpan ke riwayat' : 'Simpan ke Riwayat'),
-            ),
-          ],
-        ],
+        ),
       ),
     );
   }
+
+  List<Widget> _content() {
+    if (_loading) {
+      return const [
+        SizedBox(height: 24),
+        Center(child: CircularProgressIndicator()),
+        SizedBox(height: 14),
+        Center(child: Text('Menunggu hasil dari server...', style: TextStyle(color: AppColors.muted))),
+      ];
+    }
+    if (_error != null) {
+      return [
+        WarningBox(_error!, error: true),
+        const SizedBox(height: 14),
+        FilledButton(onPressed: _analyze, child: const Text('Coba lagi')),
+        const SizedBox(height: 10),
+        OutlinedButton(
+          onPressed: () async {
+            await showServerDialog(context);
+            if (mounted) _analyze();
+          },
+          child: const Text('Atur alamat server'),
+        ),
+      ];
+    }
+    final result = _result!;
+    final best = result.best;
+    if (!result.accepted || best == null) {
+      return [
+        WarningBox(_friendlyReason(result.message)),
+        const SizedBox(height: 14),
+        FilledButton(onPressed: () => goToTab(context, AppTab.scanner), child: const Text('Scan lagi')),
+      ];
+    }
+    final species = SpeciesRepository.resolve(best.predictedLabel);
+    return [
+      const Text('Tanaman teridentifikasi', style: TextStyle(color: AppColors.muted, fontSize: 12)),
+      const SizedBox(height: 2),
+      Text(species.displayName, style: const TextStyle(fontSize: 30, fontWeight: FontWeight.w800)),
+      Text(species.scientificName, style: const TextStyle(fontSize: 15, fontStyle: FontStyle.italic, color: AppColors.muted)),
+      const SizedBox(height: 12),
+      _ConfidenceBox(result: result),
+      if (result.modelsDisagree) ...[
+        const SizedBox(height: 10),
+        const WarningBox('Kedua model memberi spesies berbeda. Nama di atas berasal dari model dengan keyakinan tertinggi.'),
+      ],
+      const SizedBox(height: 12),
+      MaybePlaceholderText(species.description),
+      const SizedBox(height: 14),
+      if (_saved) ...[
+        const Text('Hasil tersimpan di riwayat.', style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700)),
+        const Text('Buka detail untuk membaca fun fact tanaman.', style: TextStyle(fontSize: 12, color: AppColors.muted)),
+        const SizedBox(height: 14),
+      ],
+      FilledButton(
+        onPressed: _entry == null
+            ? null
+            : () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => HistoryDetailScreen(entry: _entry!))),
+        child: const Text('Lihat detail & fun fact'),
+      ),
+      const SizedBox(height: 10),
+      OutlinedButton(onPressed: () => goToTab(context, AppTab.scanner), child: const Text('Scan lagi')),
+      const SizedBox(height: 14),
+      const Center(child: Text('Hasil identifikasi bukan saran medis.', style: TextStyle(fontSize: 12, color: AppColors.muted))),
+    ];
+  }
 }
 
-class _ModelCard extends StatelessWidget {
-  const _ModelCard({
-    required this.title,
-    required this.prediction,
-    required this.onViewSpecies,
-  });
+/// Kotak keyakinan. Wireframe menampilkan satu baris, di sini satu baris per model agar perbandingan tetap terlihat.
+class _ConfidenceBox extends StatelessWidget {
+  const _ConfidenceBox({required this.result});
 
-  final String title;
-  final ModelPrediction prediction;
-  final void Function(String label) onViewSpecies;
+  final ServerResult result;
 
   @override
   Widget build(BuildContext context) {
-    final name = SpeciesRepository.findByLabel(prediction.predictedLabel)
-            ?.scientificName ??
-        prediction.predictedLabel;
-    return Card(
-      child: Padding(
-        padding: const EdgeInsets.all(12),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
+    final rows = <Widget>[];
+    for (final e in kModelNames.entries) {
+      final p = result.models[e.key];
+      if (p == null || p.predictedLabel.isEmpty) continue;
+      final name = SpeciesRepository.resolve(p.predictedLabel).displayName;
+      if (rows.isNotEmpty) rows.add(const SizedBox(height: 8));
+      rows.add(
+        Row(
           children: [
-            Text(
-              title,
-              style: const TextStyle(
-                fontWeight: FontWeight.bold,
-                color: AppColors.greenDark,
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(e.value, style: const TextStyle(fontSize: 12, color: AppColors.muted)),
+                  Text(name, style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w600)),
+                ],
               ),
             ),
-            const SizedBox(height: 6),
-            Text(
-              name,
-              style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
-            ),
-            Text(
-              'Keyakinan: ${prediction.confidencePercent.toStringAsFixed(1)}%',
-              style: const TextStyle(color: AppColors.textMuted),
-            ),
-            Text(
-              'Waktu di server: ${prediction.inferenceMs.toStringAsFixed(0)} ms',
-              style: const TextStyle(color: AppColors.textMuted, fontSize: 12),
-            ),
-            TextButton(
-              onPressed: () => onViewSpecies(prediction.predictedLabel),
-              child: const Text('Lihat Detail'),
-            ),
+            Text('${p.confidencePercent.toStringAsFixed(0)}%', style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w800, color: AppColors.green)),
           ],
         ),
+      );
+    }
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.all(14),
+      decoration: BoxDecoration(color: AppColors.greenSoft, borderRadius: BorderRadius.circular(14)),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          const Text('Keyakinan model', style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700)),
+          const SizedBox(height: 8),
+          ...rows,
+        ],
       ),
     );
   }
