@@ -21,6 +21,10 @@ import threading
 import time
 import urllib.request
 
+# Batas daya maksimum RTX 2050 laptop. Pembacaan nvidia-smi di atasnya dianggap glitch sensor.
+MAX_GPU_POWER_W = 45.0
+DISCARDED = {"gpu": 0}
+
 UNITS = {"B": 1, "KB": 1e3, "MB": 1e6, "GB": 1e9, "KIB": 1024, "MIB": 1024 ** 2, "GIB": 1024 ** 3}
 
 
@@ -49,6 +53,9 @@ def gpu_sample():
             capture_output=True, text=True, timeout=10,
         ).stdout.strip().split("\n")[0]
         power, mem, util = [float(x) for x in out.split(",")]
+        if power > MAX_GPU_POWER_W:
+            DISCARDED["gpu"] += 1
+            return None
         return power, mem, util
     except Exception:
         return None
@@ -61,6 +68,30 @@ def rapl_energy_uj():
             return int(f.read())
     except Exception:
         return None
+
+
+def pct(values, q):
+    ordered = sorted(values)
+    if not ordered:
+        return None
+    k = (len(ordered) - 1) * q / 100.0
+    lo, hi = int(k), min(int(k) + 1, len(ordered) - 1)
+    return ordered[lo] + (ordered[hi] - ordered[lo]) * (k - lo)
+
+
+def measure_idle(seconds, interval):
+    """Daya GPU dan paket CPU saat server hidup tanpa permintaan."""
+    gpu_p = []
+    e0, t0 = rapl_energy_uj(), time.perf_counter()
+    end = t0 + seconds
+    while time.perf_counter() < end:
+        g = gpu_sample()
+        if g:
+            gpu_p.append(g[0])
+        time.sleep(min(interval, max(0.0, end - time.perf_counter())))
+    e1, elapsed = rapl_energy_uj(), time.perf_counter() - t0
+    cpu_w = ((e1 - e0) / 1e6 / elapsed) if (e0 is not None and e1 is not None and e1 >= e0) else None
+    return (statistics.mean(gpu_p) if gpu_p else None), cpu_w
 
 
 def post(url, payload):
@@ -80,10 +111,16 @@ def main():
     ap.add_argument("--requests", type=int, default=200)
     ap.add_argument("--warmup", type=int, default=10)
     ap.add_argument("--interval", type=float, default=2.0, help="seconds between resource samples")
+    ap.add_argument("--idle-seconds", type=float, default=20.0, help="durasi pengukuran daya tanpa beban")
+    ap.add_argument("--sampler", choices=["full", "off"], default="full",
+                    help="off mematikan docker stats dan nvidia-smi supaya tidak mengganggu throughput dan latensi")
     args = ap.parse_args()
 
     with open(args.image, "rb") as f:
         payload = json.dumps({"image": "data:image/jpeg;base64," + base64.b64encode(f.read()).decode()}).encode()
+
+    print("Mengukur daya tanpa beban selama %.0f detik. Jangan jalankan proses lain." % args.idle_seconds)
+    idle_gpu_w, idle_cpu_w = measure_idle(args.idle_seconds, args.interval)
 
     for _ in range(args.warmup):
         post(args.url, payload)
@@ -106,22 +143,28 @@ def main():
 
     t = threading.Thread(target=sampler)
     e0 = rapl_energy_uj()
-    t.start()
+    if args.sampler == "full":
+        t.start()
     t0 = time.perf_counter()
     lat = [post(args.url, payload) for _ in range(args.requests)]
     elapsed = time.perf_counter() - t0
     e1 = rapl_energy_uj()
     stop.set()
-    t.join()
+    if args.sampler == "full":
+        t.join()
 
     result = {
         "label": args.label,
+        "sampler": args.sampler,
         "requests": args.requests,
         "throughput_img_per_s": args.requests / elapsed,
         "latency_ms_mean": statistics.mean(lat),
         "latency_ms_std": statistics.pstdev(lat),
         "latency_ms_min": min(lat),
         "latency_ms_max": max(lat),
+        "latency_ms_p50": pct(lat, 50),
+        "latency_ms_p95": pct(lat, 95),
+        "latency_ms_p99": pct(lat, 99),
         "container_cpu_percent_mean": statistics.mean(cpu_s) if cpu_s else None,
         "container_ram_mb_mean": statistics.mean(ram_s) if ram_s else None,
         "container_ram_mb_peak": max(ram_s) if ram_s else None,
@@ -129,8 +172,17 @@ def main():
         "gpu_memory_mb_peak": max(g[1] for g in gpu_s) if gpu_s else None,
         "gpu_util_percent_mean": statistics.mean(g[2] for g in gpu_s) if gpu_s else None,
         "cpu_package_power_w": ((e1 - e0) / 1e6 / elapsed) if (e0 is not None and e1 is not None and e1 >= e0) else None,
+        "gpu_power_idle_w": idle_gpu_w,
+        "cpu_package_power_idle_w": idle_cpu_w,
+        "gpu_samples_discarded_over_limit": DISCARDED["gpu"],
         "notes": "cpu_package_power_w is whole CPU package via RAPL, null if unreadable. Samples: %d" % len(cpu_s),
     }
+    try:
+        active = result["gpu_power_w_mean"] + result["cpu_package_power_w"]
+        idle = idle_gpu_w + idle_cpu_w
+        result["energy_per_image_j"] = (active - idle) / result["throughput_img_per_s"]
+    except Exception:
+        result["energy_per_image_j"] = None
     os.makedirs("outputs", exist_ok=True)
     out_path = os.path.join("outputs", "measure_%s.json" % args.label)
     with open(out_path, "w") as f:

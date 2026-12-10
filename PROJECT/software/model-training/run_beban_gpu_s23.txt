@@ -1,0 +1,60 @@
+09:31:48 gpu_mobilenet_s2 suhu_awal gpu=47 cpu=48
+09:37:19 gpu_mobilenet_s2 suhu_akhir gpu=60 cpu=67
+Berkas outputs/beban_gpu_mobilenet_s2 | berhenti karena: u250: p95 2449 ms lebih dari 3 kali nilai dasar 27 ms | container: {'running': 'true', 'oomkilled': 'false', 'restarts': '0'}
+tahap         n  galat%    img/s      p50      p95      p99    cpu%   ramMB    gpu% status
+baseline    833    0.00     41.7     23.8     26.6       27      95     784       4       
+u50        5417    0.00    108.3    461.3    478.1      487     368     884      12  lat3x
+u100       5227    0.00    104.5    957.1    977.9      991     367     901      12  lat3x
+u150       5205    0.00    104.1   1441.9   1466.9     1478     367     913      12  lat3x
+u200       5206    0.00    104.1   1919.4   1968.0     2027     366     908      12  lat3x
+u250       5190    0.00    103.8   2408.4   2448.8     2461     366     920      12  lat3x
+
+Nilai dasar p95 pada 1 koneksi : 26.6 ms
+C_stab, level tertinggi dengan galat maks 1 persen dan p95 maks 1000 ms : 100
+Titik gagal menurut salah satu syarat proposal : 50 koneksi, lat3x
+Titik gagal keras, galat 5 persen atau hang  : belum tercapai sampai level terakhir
+09:39:55 gpu_efficientnet_lite0_s2 suhu_awal gpu=49 cpu=51
+09:45:26 gpu_efficientnet_lite0_s2 suhu_akhir gpu=62 cpu=72
+Berkas outputs/beban_gpu_efficientnet_lite0_s2 | berhenti karena: u250: p95 2662 ms lebih dari 3 kali nilai dasar 25 ms | container: {'running': 'true', 'oomkilled': 'false', 'restarts': '0'}
+tahap         n  galat%    img/s      p50      p95      p99    cpu%   ramMB    gpu% status
+baseline    818    0.00     40.9     24.5     24.8       25      95     817      11       
+u50        5036    0.00    100.7    496.4    550.3      556     361     923      31  lat3x
+u100       5134    0.00    102.7    972.7   1057.5     1072     362     930      26  lat3x
+u150       5075    0.00    101.5   1480.8   1572.7     1603     363     936      31  lat3x
+u200       5032    0.00    100.6   1992.5   2088.2     2112     360     943      28  lat3x
+u250       4938    0.00     98.8   2548.8   2662.1     2688     354     955      28  lat3x
+
+Nilai dasar p95 pada 1 koneksi : 24.8 ms
+C_stab, level tertinggi dengan galat maks 1 persen dan p95 maks 1000 ms : 50
+Titik gagal menurut salah satu syarat proposal : 50 koneksi, lat3x
+Titik gagal keras, galat 5 persen atau hang  : belum tercapai sampai level terakhir
+09:47:58 gpu_mobilenet_s3 suhu_awal gpu=50 cpu=52
+09:53:29 gpu_mobilenet_s3 suhu_akhir gpu=62 cpu=77
+Berkas outputs/beban_gpu_mobilenet_s3 | berhenti karena: u250: p95 2427 ms lebih dari 3 kali nilai dasar 24 ms | container: {'running': 'true', 'oomkilled': 'false', 'restarts': '0'}
+tahap         n  galat%    img/s      p50      p95      p99    cpu%   ramMB    gpu% status
+baseline    845    0.00     42.2     23.8     24.0       24      95     783       5       
+u50        5637    0.00    112.7    443.7    459.7      468     374     890      12  lat3x
+u100       5444    0.00    108.9    919.2    939.3      949     368     898      12  lat3x
+u150       5441    0.00    108.8   1379.4   1403.6     1450     370     904      13  lat3x
+u200       5401    0.00    108.0   1849.2   1905.1     1938     370     914      13  lat3x
+u250       5203    0.00    104.1   2403.7   2427.1     2437     366     924      12  lat3x
+
+Nilai dasar p95 pada 1 koneksi : 24.0 ms
+C_stab, level tertinggi dengan galat maks 1 persen dan p95 maks 1000 ms : 100
+Titik gagal menurut salah satu syarat proposal : 50 koneksi, lat3x
+Titik gagal keras, galat 5 persen atau hang  : belum tercapai sampai level terakhir
+09:56:05 gpu_efficientnet_lite0_s3 suhu_awal gpu=51 cpu=56
+10:01:36 gpu_efficientnet_lite0_s3 suhu_akhir gpu=64 cpu=77
+Berkas outputs/beban_gpu_efficientnet_lite0_s3 | berhenti karena: u250: p95 2620 ms lebih dari 3 kali nilai dasar 25 ms | container: {'running': 'true', 'oomkilled': 'false', 'restarts': '0'}
+tahap         n  galat%    img/s      p50      p95      p99    cpu%   ramMB    gpu% status
+baseline    818    0.00     40.9     24.5     24.8       25      95     817      11       
+u50        5045    0.00    100.9    495.9    551.6      560     364     924      30  lat3x
+u100       5056    0.00    101.1    987.8   1063.3     1077     358     940      31  lat3x
+u150       5007    0.00    100.1   1491.0   1610.2     1632     363     946      31  lat3x
+u200       5012    0.00    100.2   1992.2   2134.6     2181     364     953      30  lat3x
+u250       5029    0.00    100.6   2485.0   2620.2     2647     359     960      30  lat3x
+
+Nilai dasar p95 pada 1 koneksi : 24.8 ms
+C_stab, level tertinggi dengan galat maks 1 persen dan p95 maks 1000 ms : 50
+Titik gagal menurut salah satu syarat proposal : 50 koneksi, lat3x
+Titik gagal keras, galat 5 persen atau hang  : belum tercapai sampai level terakhir

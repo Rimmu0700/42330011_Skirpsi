@@ -1,0 +1,1347 @@
+[AUTO-DETECT] Found weights file at: /home/rim/Gandiva-Protocol-main/PROJECT/software/model-training/weight/yolo11x_leaf.pt
+[   0.0 menit] Perangkat cuda, hasil ke hasil_final/smoke, uji 368 citra, eksternal tidak ada
+[   0.0 menit] === MobileNetV3-Small: penyetelan ===
+[   0.0 menit]   lr 0.0003 lipatan 0
+[AUTO-DETECT] Found weights file at: /home/rim/Gandiva-Protocol-main/PROJECT/software/model-training/weight/yolo11x_leaf.pt
+[   0.2 menit]     epoch 01 latih loss 2.0880 | val loss 2.0964 F1 0.3018
+[   0.3 menit]     epoch 02 latih loss 1.0780 | val loss 1.5414 F1 0.4255
+[   0.3 menit]   lr 0.0003 lipatan 1
+[   0.4 menit]     epoch 01 latih loss 2.1162 | val loss 2.0008 F1 0.3686
+[   0.5 menit]     epoch 02 latih loss 1.1148 | val loss 1.5240 F1 0.5597
+[   0.5 menit]   terpilih lr 0.0003, epoch akhir 2
+[   0.5 menit] === MobileNetV3-Small: pelatihan akhir, 1 seed ===
+[   0.5 menit]   seed 101, 2 epoch
+[   0.8 menit]     epoch 02 latih loss 1.0006
+[   1.2 menit]   seed 101 selesai, akurasi uji 0.6033
+[   1.2 menit] === EfficientNet-Lite0: penyetelan ===
+[   1.2 menit]   lr 0.0003 lipatan 0
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[   1.4 menit]     epoch 01 latih loss 1.9464 | val loss 1.7846 F1 0.5497
+[   1.5 menit]     epoch 02 latih loss 0.8573 | val loss 1.1272 F1 0.6136
+[   1.5 menit]   lr 0.0003 lipatan 1
+[   1.7 menit]     epoch 01 latih loss 2.0153 | val loss 1.8378 F1 0.5182
+[   1.8 menit]     epoch 02 latih loss 0.8866 | val loss 1.2093 F1 0.6582
+[   1.8 menit]   terpilih lr 0.0003, epoch akhir 2
+[   1.8 menit] === EfficientNet-Lite0: pelatihan akhir, 1 seed ===
+[   1.8 menit]   seed 101, 2 epoch
+[   2.2 menit]     epoch 02 latih loss 0.7214
+[   2.7 menit]   seed 101 selesai, akurasi uji 0.8234
+[   2.8 menit] EVALUASI SELESAI. Jalankan: python analisis_final.py --gap 10 --smoke
+[AUTO-DETECT] Found weights file at: /home/rim/Gandiva-Protocol-main/PROJECT/software/model-training/weight/yolo11x_leaf.pt
+[   0.0 menit] Perangkat cuda, hasil ke hasil_final/jeda10, uji 368 citra, eksternal tidak ada
+[   0.0 menit] === MobileNetV3-Small: penyetelan ===
+[   0.0 menit]   lr 0.001 lipatan 0
+[AUTO-DETECT] Found weights file at: /home/rim/Gandiva-Protocol-main/PROJECT/software/model-training/weight/yolo11x_leaf.pt
+[   0.2 menit]     epoch 01 latih loss 1.3156 | val loss 1.2143 F1 0.4969
+[   0.3 menit]     epoch 02 latih loss 0.5022 | val loss 1.1318 F1 0.5114
+[   0.4 menit]     epoch 03 latih loss 0.3567 | val loss 1.0027 F1 0.5850
+[   0.5 menit]     epoch 04 latih loss 0.2769 | val loss 1.0196 F1 0.5532
+[INFO] Unfreezing backbone layer: features.12. Adjusted learning rate to 0.0003
+[   0.6 menit]     epoch 05 latih loss 0.1962 | val loss 0.9854 F1 0.5858
+[   0.7 menit]     epoch 06 latih loss 0.1700 | val loss 1.0437 F1 0.5850
+[   0.8 menit]     epoch 07 latih loss 0.1493 | val loss 1.0402 F1 0.6211
+[   0.9 menit]     epoch 08 latih loss 0.1329 | val loss 0.9581 F1 0.5996
+[   1.0 menit]     epoch 09 latih loss 0.1067 | val loss 0.9232 F1 0.6520
+[INFO] Unfreezing backbone layer: features.11. Adjusted learning rate to 0.0001
+[   1.1 menit]     epoch 10 latih loss 0.0925 | val loss 0.8664 F1 0.6223
+[   1.2 menit]     epoch 11 latih loss 0.0618 | val loss 0.8578 F1 0.6388
+[   1.3 menit]     epoch 12 latih loss 0.0685 | val loss 0.9121 F1 0.6598
+[   1.4 menit]     epoch 13 latih loss 0.0597 | val loss 0.8226 F1 0.6608
+[   1.6 menit]     epoch 14 latih loss 0.0532 | val loss 0.9177 F1 0.6678
+[INFO] Unfreezing backbone layer: features.10. Adjusted learning rate to 3e-05
+[   1.7 menit]     epoch 15 latih loss 0.0486 | val loss 0.9085 F1 0.6465
+[   1.8 menit]     epoch 16 latih loss 0.0441 | val loss 0.9175 F1 0.6563
+[   1.9 menit]     epoch 17 latih loss 0.0404 | val loss 0.9708 F1 0.6422
+[   2.0 menit]     epoch 18 latih loss 0.0336 | val loss 0.9201 F1 0.6605
+[   2.1 menit]     epoch 19 latih loss 0.0319 | val loss 0.9762 F1 0.6560
+[   2.2 menit]     epoch 20 latih loss 0.0272 | val loss 0.9886 F1 0.6535
+[   2.3 menit]     epoch 21 latih loss 0.0259 | val loss 0.9464 F1 0.6622
+[   2.4 menit]     epoch 22 latih loss 0.0284 | val loss 0.9363 F1 0.6622
+[   2.5 menit]     epoch 23 latih loss 0.0342 | val loss 0.9054 F1 0.6699
+[   2.5 menit]   lr 0.001 lipatan 1
+[   2.6 menit]     epoch 01 latih loss 1.3556 | val loss 1.2768 F1 0.6453
+[   2.7 menit]     epoch 02 latih loss 0.5337 | val loss 1.1471 F1 0.6355
+[   2.8 menit]     epoch 03 latih loss 0.3619 | val loss 1.1134 F1 0.7697
+[   2.9 menit]     epoch 04 latih loss 0.2839 | val loss 0.9653 F1 0.7434
+[INFO] Unfreezing backbone layer: features.12. Adjusted learning rate to 0.0003
+[   3.0 menit]     epoch 05 latih loss 0.1995 | val loss 1.3175 F1 0.7693
+[   3.1 menit]     epoch 06 latih loss 0.1706 | val loss 1.3393 F1 0.7290
+[   3.2 menit]     epoch 07 latih loss 0.1554 | val loss 1.1509 F1 0.7690
+[   3.3 menit]     epoch 08 latih loss 0.1246 | val loss 1.4004 F1 0.7259
+[   3.4 menit]     epoch 09 latih loss 0.1285 | val loss 1.4095 F1 0.7762
+[INFO] Unfreezing backbone layer: features.11. Adjusted learning rate to 0.0001
+[   3.5 menit]     epoch 10 latih loss 0.0973 | val loss 1.5357 F1 0.7537
+[   3.6 menit]     epoch 11 latih loss 0.0816 | val loss 1.6898 F1 0.7489
+[   3.7 menit]     epoch 12 latih loss 0.0713 | val loss 1.4731 F1 0.7321
+[   3.8 menit]     epoch 13 latih loss 0.0609 | val loss 1.3894 F1 0.7068
+[   3.9 menit]     epoch 14 latih loss 0.0538 | val loss 1.4184 F1 0.7093
+[   3.9 menit]   lr 0.001 lipatan 2
+[   4.0 menit]     epoch 01 latih loss 1.2774 | val loss 1.2846 F1 0.5032
+[   4.1 menit]     epoch 02 latih loss 0.4787 | val loss 1.0474 F1 0.5327
+[   4.2 menit]     epoch 03 latih loss 0.3169 | val loss 1.2616 F1 0.5498
+[   4.3 menit]     epoch 04 latih loss 0.2588 | val loss 1.2197 F1 0.6088
+[INFO] Unfreezing backbone layer: features.12. Adjusted learning rate to 0.0003
+[   4.4 menit]     epoch 05 latih loss 0.1738 | val loss 1.1260 F1 0.6237
+[   4.6 menit]     epoch 06 latih loss 0.1442 | val loss 1.2092 F1 0.6132
+[   4.7 menit]     epoch 07 latih loss 0.1261 | val loss 1.1826 F1 0.6282
+[   4.8 menit]     epoch 08 latih loss 0.1042 | val loss 1.1951 F1 0.5945
+[   4.9 menit]     epoch 09 latih loss 0.1116 | val loss 1.3205 F1 0.5787
+[INFO] Unfreezing backbone layer: features.11. Adjusted learning rate to 0.0001
+[   5.0 menit]     epoch 10 latih loss 0.0722 | val loss 1.0291 F1 0.6784
+[   5.1 menit]     epoch 11 latih loss 0.0591 | val loss 1.1090 F1 0.6628
+[   5.2 menit]     epoch 12 latih loss 0.0519 | val loss 1.0887 F1 0.6880
+[   5.3 menit]     epoch 13 latih loss 0.0514 | val loss 1.0516 F1 0.6311
+[   5.4 menit]     epoch 14 latih loss 0.0447 | val loss 1.2695 F1 0.6388
+[INFO] Unfreezing backbone layer: features.10. Adjusted learning rate to 3e-05
+[   5.5 menit]     epoch 15 latih loss 0.0395 | val loss 1.3962 F1 0.6289
+[   5.7 menit]     epoch 16 latih loss 0.0307 | val loss 1.2754 F1 0.6300
+[   5.8 menit]     epoch 17 latih loss 0.0333 | val loss 1.2000 F1 0.6458
+[   5.9 menit]     epoch 18 latih loss 0.0307 | val loss 1.2310 F1 0.6320
+[   6.0 menit]     epoch 19 latih loss 0.0234 | val loss 1.2131 F1 0.6324
+[   6.1 menit]     epoch 20 latih loss 0.0230 | val loss 1.2697 F1 0.6430
+[   6.1 menit]   lr 0.001 lipatan 3
+[   6.2 menit]     epoch 01 latih loss 1.3095 | val loss 0.9955 F1 0.5616
+[   6.3 menit]     epoch 02 latih loss 0.4975 | val loss 0.8510 F1 0.6052
+[   6.4 menit]     epoch 03 latih loss 0.3602 | val loss 1.0156 F1 0.5763
+[   6.6 menit]     epoch 04 latih loss 0.2848 | val loss 1.0439 F1 0.6439
+[INFO] Unfreezing backbone layer: features.12. Adjusted learning rate to 0.0003
+[   6.7 menit]     epoch 05 latih loss 0.1960 | val loss 0.7130 F1 0.6762
+[   6.8 menit]     epoch 06 latih loss 0.1640 | val loss 0.6870 F1 0.6440
+[   6.9 menit]     epoch 07 latih loss 0.1499 | val loss 0.7720 F1 0.6796
+[   7.0 menit]     epoch 08 latih loss 0.1369 | val loss 0.7941 F1 0.6777
+[   7.1 menit]     epoch 09 latih loss 0.1067 | val loss 0.7402 F1 0.7388
+[INFO] Unfreezing backbone layer: features.11. Adjusted learning rate to 0.0001
+[   7.2 menit]     epoch 10 latih loss 0.0886 | val loss 0.8260 F1 0.6923
+[   7.3 menit]     epoch 11 latih loss 0.0774 | val loss 0.8555 F1 0.6992
+[   7.5 menit]     epoch 12 latih loss 0.0647 | val loss 0.8771 F1 0.7144
+[   7.6 menit]     epoch 13 latih loss 0.0615 | val loss 0.8830 F1 0.7144
+[   7.7 menit]     epoch 14 latih loss 0.0589 | val loss 0.8803 F1 0.6941
+[INFO] Unfreezing backbone layer: features.10. Adjusted learning rate to 3e-05
+[   7.8 menit]     epoch 15 latih loss 0.0392 | val loss 0.8579 F1 0.6978
+[   7.9 menit]     epoch 16 latih loss 0.0400 | val loss 0.8969 F1 0.7191
+[   7.9 menit]   lr 0.001 lipatan 4
+[   8.0 menit]     epoch 01 latih loss 1.3411 | val loss 1.5086 F1 0.4433
+[   8.1 menit]     epoch 02 latih loss 0.5437 | val loss 0.8869 F1 0.6221
+[   8.3 menit]     epoch 03 latih loss 0.3973 | val loss 0.9761 F1 0.6091
+[   8.4 menit]     epoch 04 latih loss 0.2906 | val loss 0.9469 F1 0.6621
+[INFO] Unfreezing backbone layer: features.12. Adjusted learning rate to 0.0003
+[   8.5 menit]     epoch 05 latih loss 0.2131 | val loss 0.8435 F1 0.7273
+[   8.6 menit]     epoch 06 latih loss 0.1744 | val loss 0.8940 F1 0.7574
+[   8.7 menit]     epoch 07 latih loss 0.1636 | val loss 0.7567 F1 0.7484
+[   8.8 menit]     epoch 08 latih loss 0.1439 | val loss 0.8831 F1 0.6983
+[   8.9 menit]     epoch 09 latih loss 0.1198 | val loss 0.8790 F1 0.7687
+[INFO] Unfreezing backbone layer: features.11. Adjusted learning rate to 0.0001
+[   9.1 menit]     epoch 10 latih loss 0.1041 | val loss 0.8128 F1 0.7625
+[   9.2 menit]     epoch 11 latih loss 0.0888 | val loss 0.6993 F1 0.8030
+[   9.3 menit]     epoch 12 latih loss 0.0645 | val loss 0.7833 F1 0.7920
+[   9.4 menit]     epoch 13 latih loss 0.0620 | val loss 0.7002 F1 0.8161
+[   9.5 menit]     epoch 14 latih loss 0.0546 | val loss 0.8733 F1 0.7507
+[INFO] Unfreezing backbone layer: features.10. Adjusted learning rate to 3e-05
+[   9.6 menit]     epoch 15 latih loss 0.0493 | val loss 0.7763 F1 0.8246
+[   9.8 menit]     epoch 16 latih loss 0.0437 | val loss 0.7647 F1 0.8111
+[   9.9 menit]     epoch 17 latih loss 0.0363 | val loss 0.7346 F1 0.8257
+[  10.0 menit]     epoch 18 latih loss 0.0355 | val loss 0.6782 F1 0.8408
+[  10.1 menit]     epoch 19 latih loss 0.0328 | val loss 0.7419 F1 0.8325
+[  10.2 menit]     epoch 20 latih loss 0.0302 | val loss 0.6996 F1 0.8305
+[  10.4 menit]     epoch 21 latih loss 0.0312 | val loss 0.7774 F1 0.7978
+[  10.5 menit]     epoch 22 latih loss 0.0251 | val loss 0.7266 F1 0.8339
+[  10.6 menit]     epoch 23 latih loss 0.0235 | val loss 0.8314 F1 0.7870
+[  10.7 menit]     epoch 24 latih loss 0.0282 | val loss 0.8623 F1 0.7986
+[  10.8 menit]     epoch 25 latih loss 0.0261 | val loss 0.8477 F1 0.7983
+[  10.9 menit]     epoch 26 latih loss 0.0273 | val loss 0.7659 F1 0.8137
+[  11.1 menit]     epoch 27 latih loss 0.0288 | val loss 0.7772 F1 0.8077
+[  11.2 menit]     epoch 28 latih loss 0.0196 | val loss 0.7713 F1 0.8160
+[  11.2 menit]   lr 0.0005 lipatan 0
+[  11.3 menit]     epoch 01 latih loss 1.7481 | val loss 1.6159 F1 0.4070
+[  11.4 menit]     epoch 02 latih loss 0.7664 | val loss 1.3014 F1 0.4712
+[  11.5 menit]     epoch 03 latih loss 0.5330 | val loss 0.9396 F1 0.6447
+[  11.6 menit]     epoch 04 latih loss 0.4106 | val loss 0.9367 F1 0.5337
+[INFO] Unfreezing backbone layer: features.12. Adjusted learning rate to 0.00015
+[  11.7 menit]     epoch 05 latih loss 0.3175 | val loss 0.9328 F1 0.5993
+[  11.8 menit]     epoch 06 latih loss 0.2855 | val loss 0.8697 F1 0.6093
+[  11.9 menit]     epoch 07 latih loss 0.2513 | val loss 0.8664 F1 0.6475
+[  12.0 menit]     epoch 08 latih loss 0.2318 | val loss 0.8582 F1 0.6172
+[  12.1 menit]     epoch 09 latih loss 0.1920 | val loss 0.8123 F1 0.6334
+[INFO] Unfreezing backbone layer: features.11. Adjusted learning rate to 5e-05
+[  12.2 menit]     epoch 10 latih loss 0.1717 | val loss 0.8012 F1 0.6112
+[  12.4 menit]     epoch 11 latih loss 0.1325 | val loss 0.7805 F1 0.6237
+[  12.5 menit]     epoch 12 latih loss 0.1253 | val loss 0.8015 F1 0.6715
+[  12.6 menit]     epoch 13 latih loss 0.1189 | val loss 0.7534 F1 0.6763
+[  12.7 menit]     epoch 14 latih loss 0.1038 | val loss 0.7972 F1 0.6687
+[INFO] Unfreezing backbone layer: features.10. Adjusted learning rate to 1.5e-05
+[  12.8 menit]     epoch 15 latih loss 0.0979 | val loss 0.8128 F1 0.6619
+[  12.9 menit]     epoch 16 latih loss 0.0914 | val loss 0.7975 F1 0.6571
+[  13.0 menit]     epoch 17 latih loss 0.0869 | val loss 0.8271 F1 0.6616
+[  13.1 menit]     epoch 18 latih loss 0.0784 | val loss 0.8064 F1 0.6767
+[  13.2 menit]     epoch 19 latih loss 0.0747 | val loss 0.8302 F1 0.6802
+[  13.3 menit]     epoch 20 latih loss 0.0665 | val loss 0.8271 F1 0.6668
+[  13.4 menit]     epoch 21 latih loss 0.0643 | val loss 0.8310 F1 0.6783
+[  13.5 menit]     epoch 22 latih loss 0.0657 | val loss 0.8209 F1 0.6852
+[  13.6 menit]     epoch 23 latih loss 0.0701 | val loss 0.8056 F1 0.6889
+[  13.6 menit]   lr 0.0005 lipatan 1
+[  13.7 menit]     epoch 01 latih loss 1.7793 | val loss 1.6183 F1 0.5168
+[  13.8 menit]     epoch 02 latih loss 0.7997 | val loss 1.2083 F1 0.6559
+[  13.9 menit]     epoch 03 latih loss 0.5402 | val loss 1.1808 F1 0.7447
+[  14.0 menit]     epoch 04 latih loss 0.4116 | val loss 1.0451 F1 0.7099
+[INFO] Unfreezing backbone layer: features.12. Adjusted learning rate to 0.00015
+[  14.1 menit]     epoch 05 latih loss 0.3249 | val loss 1.1902 F1 0.7326
+[  14.2 menit]     epoch 06 latih loss 0.2895 | val loss 1.1267 F1 0.7399
+[  14.4 menit]     epoch 07 latih loss 0.2630 | val loss 1.1314 F1 0.7505
+[  14.5 menit]     epoch 08 latih loss 0.2212 | val loss 1.2262 F1 0.7302
+[  14.6 menit]     epoch 09 latih loss 0.2132 | val loss 1.2172 F1 0.7704
+[INFO] Unfreezing backbone layer: features.11. Adjusted learning rate to 5e-05
+[  14.7 menit]     epoch 10 latih loss 0.1768 | val loss 1.3057 F1 0.7612
+[  14.8 menit]     epoch 11 latih loss 0.1506 | val loss 1.3775 F1 0.7423
+[  14.9 menit]     epoch 12 latih loss 0.1305 | val loss 1.2511 F1 0.7480
+[  15.0 menit]     epoch 13 latih loss 0.1164 | val loss 1.2544 F1 0.7379
+[  15.1 menit]     epoch 14 latih loss 0.1061 | val loss 1.2879 F1 0.7305
+[  15.1 menit]   lr 0.0005 lipatan 2
+[  15.2 menit]     epoch 01 latih loss 1.6973 | val loss 1.5530 F1 0.4336
+[  15.3 menit]     epoch 02 latih loss 0.7165 | val loss 1.0877 F1 0.5677
+[  15.4 menit]     epoch 03 latih loss 0.4788 | val loss 1.1927 F1 0.6008
+[  15.5 menit]     epoch 04 latih loss 0.3814 | val loss 1.0874 F1 0.5974
+[INFO] Unfreezing backbone layer: features.12. Adjusted learning rate to 0.00015
+[  15.7 menit]     epoch 05 latih loss 0.2876 | val loss 1.0470 F1 0.6120
+[  15.8 menit]     epoch 06 latih loss 0.2483 | val loss 1.0627 F1 0.5993
+[  15.9 menit]     epoch 07 latih loss 0.2189 | val loss 0.9478 F1 0.6507
+[  16.0 menit]     epoch 08 latih loss 0.1899 | val loss 1.0323 F1 0.6009
+[  16.1 menit]     epoch 09 latih loss 0.1891 | val loss 1.1358 F1 0.5943
+[INFO] Unfreezing backbone layer: features.11. Adjusted learning rate to 5e-05
+[  16.2 menit]     epoch 10 latih loss 0.1405 | val loss 0.9590 F1 0.6502
+[  16.3 menit]     epoch 11 latih loss 0.1193 | val loss 0.9712 F1 0.6537
+[  16.4 menit]     epoch 12 latih loss 0.1023 | val loss 0.9817 F1 0.6539
+[  16.6 menit]     epoch 13 latih loss 0.1015 | val loss 0.9912 F1 0.6454
+[  16.7 menit]     epoch 14 latih loss 0.0923 | val loss 1.0402 F1 0.6576
+[INFO] Unfreezing backbone layer: features.10. Adjusted learning rate to 1.5e-05
+[  16.8 menit]     epoch 15 latih loss 0.0848 | val loss 1.0570 F1 0.6594
+[  16.9 menit]     epoch 16 latih loss 0.0673 | val loss 1.0481 F1 0.6505
+[  17.0 menit]     epoch 17 latih loss 0.0704 | val loss 1.0028 F1 0.6702
+[  17.0 menit]   lr 0.0005 lipatan 3
+[  17.1 menit]     epoch 01 latih loss 1.7218 | val loss 1.3874 F1 0.5034
+[  17.2 menit]     epoch 02 latih loss 0.7504 | val loss 0.9112 F1 0.5820
+[  17.4 menit]     epoch 03 latih loss 0.5298 | val loss 0.9448 F1 0.6000
+[  17.5 menit]     epoch 04 latih loss 0.4160 | val loss 0.8481 F1 0.5977
+[INFO] Unfreezing backbone layer: features.12. Adjusted learning rate to 0.00015
+[  17.6 menit]     epoch 05 latih loss 0.3166 | val loss 0.7172 F1 0.6751
+[  17.7 menit]     epoch 06 latih loss 0.2795 | val loss 0.6967 F1 0.6386
+[  17.8 menit]     epoch 07 latih loss 0.2511 | val loss 0.6659 F1 0.6739
+[  17.9 menit]     epoch 08 latih loss 0.2289 | val loss 0.7071 F1 0.6818
+[  18.0 menit]     epoch 09 latih loss 0.1903 | val loss 0.6532 F1 0.7043
+[INFO] Unfreezing backbone layer: features.11. Adjusted learning rate to 5e-05
+[  18.1 menit]     epoch 10 latih loss 0.1645 | val loss 0.7121 F1 0.6766
+[  18.2 menit]     epoch 11 latih loss 0.1489 | val loss 0.7153 F1 0.6930
+[  18.4 menit]     epoch 12 latih loss 0.1239 | val loss 0.6675 F1 0.7251
+[  18.5 menit]     epoch 13 latih loss 0.1138 | val loss 0.6751 F1 0.7170
+[  18.6 menit]     epoch 14 latih loss 0.1116 | val loss 0.6606 F1 0.6941
+[INFO] Unfreezing backbone layer: features.10. Adjusted learning rate to 1.5e-05
+[  18.7 menit]     epoch 15 latih loss 0.0833 | val loss 0.6905 F1 0.6736
+[  18.8 menit]     epoch 16 latih loss 0.0856 | val loss 0.6512 F1 0.7113
+[  18.9 menit]     epoch 17 latih loss 0.0787 | val loss 0.7242 F1 0.7113
+[  19.0 menit]     epoch 18 latih loss 0.0701 | val loss 0.6947 F1 0.7069
+[  19.2 menit]     epoch 19 latih loss 0.0625 | val loss 0.7185 F1 0.7198
+[  19.3 menit]     epoch 20 latih loss 0.0680 | val loss 0.6981 F1 0.7198
+[  19.4 menit]     epoch 21 latih loss 0.0606 | val loss 0.7272 F1 0.7091
+[  19.5 menit]     epoch 22 latih loss 0.0626 | val loss 0.7001 F1 0.7169
+[  19.6 menit]     epoch 23 latih loss 0.0560 | val loss 0.6943 F1 0.7305
+[  19.7 menit]     epoch 24 latih loss 0.0596 | val loss 0.6879 F1 0.7198
+[  19.8 menit]     epoch 25 latih loss 0.0526 | val loss 0.7178 F1 0.7198
+[  20.0 menit]     epoch 26 latih loss 0.0517 | val loss 0.7127 F1 0.7169
+[  20.0 menit]   lr 0.0005 lipatan 4
+[  20.1 menit]     epoch 01 latih loss 1.7382 | val loss 1.9247 F1 0.4072
+[  20.2 menit]     epoch 02 latih loss 0.7910 | val loss 1.1890 F1 0.5761
+[  20.3 menit]     epoch 03 latih loss 0.5619 | val loss 1.0710 F1 0.6013
+[  20.4 menit]     epoch 04 latih loss 0.4216 | val loss 1.0227 F1 0.6179
+[INFO] Unfreezing backbone layer: features.12. Adjusted learning rate to 0.00015
+[  20.5 menit]     epoch 05 latih loss 0.3378 | val loss 0.8745 F1 0.6385
+[  20.7 menit]     epoch 06 latih loss 0.2963 | val loss 0.7989 F1 0.7431
+[  20.8 menit]     epoch 07 latih loss 0.2721 | val loss 0.7790 F1 0.7368
+[  20.9 menit]     epoch 08 latih loss 0.2467 | val loss 0.8626 F1 0.6867
+[  21.0 menit]     epoch 09 latih loss 0.2138 | val loss 0.7967 F1 0.7011
+[INFO] Unfreezing backbone layer: features.11. Adjusted learning rate to 5e-05
+[  21.1 menit]     epoch 10 latih loss 0.1851 | val loss 0.7092 F1 0.8030
+[  21.2 menit]     epoch 11 latih loss 0.1601 | val loss 0.6635 F1 0.7998
+[  21.4 menit]     epoch 12 latih loss 0.1308 | val loss 0.6884 F1 0.7989
+[  21.5 menit]     epoch 13 latih loss 0.1233 | val loss 0.6281 F1 0.7660
+[  21.6 menit]     epoch 14 latih loss 0.1094 | val loss 0.7314 F1 0.7605
+[INFO] Unfreezing backbone layer: features.10. Adjusted learning rate to 1.5e-05
+[  21.7 menit]     epoch 15 latih loss 0.1003 | val loss 0.7000 F1 0.7990
+[  21.8 menit]     epoch 16 latih loss 0.0904 | val loss 0.6942 F1 0.7778
+[  21.9 menit]     epoch 17 latih loss 0.0821 | val loss 0.6531 F1 0.7778
+[  22.1 menit]     epoch 18 latih loss 0.0807 | val loss 0.6188 F1 0.8022
+[  22.2 menit]     epoch 19 latih loss 0.0734 | val loss 0.6610 F1 0.7890
+[  22.3 menit]     epoch 20 latih loss 0.0710 | val loss 0.6363 F1 0.8134
+[  22.4 menit]     epoch 21 latih loss 0.0648 | val loss 0.6532 F1 0.7854
+[  22.5 menit]     epoch 22 latih loss 0.0604 | val loss 0.6186 F1 0.8134
+[  22.6 menit]     epoch 23 latih loss 0.0559 | val loss 0.6674 F1 0.7854
+[  22.8 menit]     epoch 24 latih loss 0.0610 | val loss 0.6836 F1 0.7708
+[  22.9 menit]     epoch 25 latih loss 0.0630 | val loss 0.6888 F1 0.7610
+[  23.0 menit]     epoch 26 latih loss 0.0619 | val loss 0.6347 F1 0.7854
+[  23.1 menit]     epoch 27 latih loss 0.0629 | val loss 0.6579 F1 0.7854
+[  23.3 menit]     epoch 28 latih loss 0.0487 | val loss 0.6493 F1 0.8022
+[  23.4 menit]     epoch 29 latih loss 0.0547 | val loss 0.6353 F1 0.8022
+[  23.5 menit]     epoch 30 latih loss 0.0424 | val loss 0.6317 F1 0.8134
+[  23.6 menit]     epoch 31 latih loss 0.0474 | val loss 0.6389 F1 0.8134
+[  23.8 menit]     epoch 32 latih loss 0.0472 | val loss 0.6380 F1 0.8134
+[  23.8 menit]   lr 0.0003 lipatan 0
+[  23.9 menit]     epoch 01 latih loss 2.0880 | val loss 2.0964 F1 0.3018
+[  24.0 menit]     epoch 02 latih loss 1.0780 | val loss 1.5414 F1 0.4255
+[  24.1 menit]     epoch 03 latih loss 0.7417 | val loss 1.1091 F1 0.5895
+[  24.2 menit]     epoch 04 latih loss 0.5755 | val loss 1.0193 F1 0.5629
+[INFO] Unfreezing backbone layer: features.12. Adjusted learning rate to 8.999999999999999e-05
+[  24.3 menit]     epoch 05 latih loss 0.4685 | val loss 1.0056 F1 0.5604
+[  24.4 menit]     epoch 06 latih loss 0.4269 | val loss 0.9241 F1 0.6231
+[  24.5 menit]     epoch 07 latih loss 0.3816 | val loss 0.8950 F1 0.6248
+[  24.6 menit]     epoch 08 latih loss 0.3543 | val loss 0.8800 F1 0.6073
+[  24.7 menit]     epoch 09 latih loss 0.3034 | val loss 0.8461 F1 0.5876
+[INFO] Unfreezing backbone layer: features.11. Adjusted learning rate to 2.9999999999999997e-05
+[  24.9 menit]     epoch 10 latih loss 0.2760 | val loss 0.8292 F1 0.6068
+[  25.0 menit]     epoch 11 latih loss 0.2280 | val loss 0.7877 F1 0.6130
+[  25.1 menit]     epoch 12 latih loss 0.2092 | val loss 0.7886 F1 0.6637
+[  25.2 menit]     epoch 13 latih loss 0.2006 | val loss 0.7719 F1 0.6597
+[  25.3 menit]     epoch 14 latih loss 0.1774 | val loss 0.7805 F1 0.6464
+[INFO] Unfreezing backbone layer: features.10. Adjusted learning rate to 8.999999999999999e-06
+[  25.4 menit]     epoch 15 latih loss 0.1689 | val loss 0.7942 F1 0.6451
+[  25.5 menit]     epoch 16 latih loss 0.1588 | val loss 0.7724 F1 0.6396
+[  25.6 menit]     epoch 17 latih loss 0.1540 | val loss 0.7940 F1 0.6321
+[  25.7 menit]     epoch 18 latih loss 0.1418 | val loss 0.7792 F1 0.6429
+[  25.8 menit]     epoch 19 latih loss 0.1345 | val loss 0.7906 F1 0.6395
+[  26.0 menit]     epoch 20 latih loss 0.1249 | val loss 0.7847 F1 0.6346
+[  26.1 menit]     epoch 21 latih loss 0.1237 | val loss 0.7837 F1 0.6499
+[  26.2 menit]     epoch 22 latih loss 0.1201 | val loss 0.7784 F1 0.6462
+[  26.3 menit]     epoch 23 latih loss 0.1268 | val loss 0.7662 F1 0.6582
+[  26.4 menit]     epoch 24 latih loss 0.1084 | val loss 0.7884 F1 0.6451
+[  26.5 menit]     epoch 25 latih loss 0.1129 | val loss 0.7775 F1 0.6451
+[  26.6 menit]     epoch 26 latih loss 0.1109 | val loss 0.7802 F1 0.6522
+[  26.7 menit]     epoch 27 latih loss 0.1039 | val loss 0.7780 F1 0.6571
+[  26.9 menit]     epoch 28 latih loss 0.1072 | val loss 0.7682 F1 0.6552
+[  27.0 menit]     epoch 29 latih loss 0.1023 | val loss 0.7709 F1 0.6552
+[  27.1 menit]     epoch 30 latih loss 0.1027 | val loss 0.7782 F1 0.6608
+[  27.2 menit]     epoch 31 latih loss 0.1028 | val loss 0.7819 F1 0.6542
+[  27.3 menit]     epoch 32 latih loss 0.1026 | val loss 0.7950 F1 0.6571
+[  27.4 menit]     epoch 33 latih loss 0.0968 | val loss 0.7787 F1 0.6680
+[  27.4 menit]   lr 0.0003 lipatan 1
+[  27.5 menit]     epoch 01 latih loss 2.1162 | val loss 2.0008 F1 0.3686
+[  27.6 menit]     epoch 02 latih loss 1.1148 | val loss 1.5240 F1 0.5597
+[  27.7 menit]     epoch 03 latih loss 0.7615 | val loss 1.3383 F1 0.6556
+[  27.9 menit]     epoch 04 latih loss 0.5805 | val loss 1.1533 F1 0.6848
+[INFO] Unfreezing backbone layer: features.12. Adjusted learning rate to 8.999999999999999e-05
+[  28.0 menit]     epoch 05 latih loss 0.4785 | val loss 1.1658 F1 0.6998
+[  28.1 menit]     epoch 06 latih loss 0.4338 | val loss 1.0877 F1 0.7224
+[  28.2 menit]     epoch 07 latih loss 0.3987 | val loss 1.1016 F1 0.7481
+[  28.3 menit]     epoch 08 latih loss 0.3482 | val loss 1.1313 F1 0.7145
+[  28.4 menit]     epoch 09 latih loss 0.3278 | val loss 1.1073 F1 0.7552
+[INFO] Unfreezing backbone layer: features.11. Adjusted learning rate to 2.9999999999999997e-05
+[  28.5 menit]     epoch 10 latih loss 0.2825 | val loss 1.1391 F1 0.7535
+[  28.6 menit]     epoch 11 latih loss 0.2440 | val loss 1.1929 F1 0.7326
+[  28.7 menit]     epoch 12 latih loss 0.2138 | val loss 1.1250 F1 0.7147
+[  28.8 menit]     epoch 13 latih loss 0.1958 | val loss 1.1432 F1 0.6979
+[  28.9 menit]     epoch 14 latih loss 0.1796 | val loss 1.1579 F1 0.7219
+[INFO] Unfreezing backbone layer: features.10. Adjusted learning rate to 8.999999999999999e-06
+[  29.0 menit]     epoch 15 latih loss 0.1661 | val loss 1.1460 F1 0.7419
+[  29.1 menit]     epoch 16 latih loss 0.1554 | val loss 1.1472 F1 0.7218
+[  29.2 menit]   lr 0.0003 lipatan 2
+[  29.3 menit]     epoch 01 latih loss 2.0484 | val loss 1.9176 F1 0.3645
+[  29.4 menit]     epoch 02 latih loss 1.0070 | val loss 1.2670 F1 0.5432
+[  29.5 menit]     epoch 03 latih loss 0.6746 | val loss 1.1955 F1 0.5889
+[  29.6 menit]     epoch 04 latih loss 0.5377 | val loss 1.1015 F1 0.5795
+[INFO] Unfreezing backbone layer: features.12. Adjusted learning rate to 8.999999999999999e-05
+[  29.7 menit]     epoch 05 latih loss 0.4299 | val loss 1.0516 F1 0.5756
+[  29.9 menit]     epoch 06 latih loss 0.3813 | val loss 1.0244 F1 0.5704
+[  30.0 menit]     epoch 07 latih loss 0.3390 | val loss 0.9050 F1 0.6112
+[  30.1 menit]     epoch 08 latih loss 0.3019 | val loss 0.9801 F1 0.5835
+[  30.2 menit]     epoch 09 latih loss 0.2911 | val loss 1.0358 F1 0.6052
+[INFO] Unfreezing backbone layer: features.11. Adjusted learning rate to 2.9999999999999997e-05
+[  30.3 menit]     epoch 10 latih loss 0.2362 | val loss 0.9213 F1 0.6485
+[  30.4 menit]     epoch 11 latih loss 0.2046 | val loss 0.9024 F1 0.6550
+[  30.6 menit]     epoch 12 latih loss 0.1797 | val loss 0.9340 F1 0.6532
+[  30.7 menit]     epoch 13 latih loss 0.1726 | val loss 0.9383 F1 0.6398
+[  30.8 menit]     epoch 14 latih loss 0.1573 | val loss 0.9462 F1 0.6673
+[INFO] Unfreezing backbone layer: features.10. Adjusted learning rate to 8.999999999999999e-06
+[  30.9 menit]     epoch 15 latih loss 0.1473 | val loss 0.9224 F1 0.6716
+[  31.0 menit]     epoch 16 latih loss 0.1242 | val loss 0.9185 F1 0.6709
+[  31.2 menit]     epoch 17 latih loss 0.1252 | val loss 0.8904 F1 0.6757
+[  31.3 menit]     epoch 18 latih loss 0.1184 | val loss 0.8796 F1 0.6749
+[  31.4 menit]     epoch 19 latih loss 0.1074 | val loss 0.8901 F1 0.6664
+[  31.5 menit]     epoch 20 latih loss 0.1080 | val loss 0.8864 F1 0.6715
+[  31.7 menit]     epoch 21 latih loss 0.0999 | val loss 0.8946 F1 0.6764
+[  31.8 menit]     epoch 22 latih loss 0.0918 | val loss 0.9032 F1 0.6537
+[  31.9 menit]     epoch 23 latih loss 0.0886 | val loss 0.8930 F1 0.6798
+[  32.0 menit]     epoch 24 latih loss 0.0861 | val loss 0.9133 F1 0.6795
+[  32.1 menit]     epoch 25 latih loss 0.0939 | val loss 0.9032 F1 0.6631
+[  32.3 menit]     epoch 26 latih loss 0.0792 | val loss 0.9333 F1 0.6611
+[  32.4 menit]     epoch 27 latih loss 0.0867 | val loss 0.9205 F1 0.6547
+[  32.5 menit]     epoch 28 latih loss 0.0769 | val loss 0.9204 F1 0.6616
+[  32.5 menit]   lr 0.0003 lipatan 3
+[  32.6 menit]     epoch 01 latih loss 2.0648 | val loss 1.8041 F1 0.4277
+[  32.7 menit]     epoch 02 latih loss 1.0468 | val loss 1.1322 F1 0.5289
+[  32.9 menit]     epoch 03 latih loss 0.7304 | val loss 1.0062 F1 0.5910
+[  33.0 menit]     epoch 04 latih loss 0.5834 | val loss 0.8643 F1 0.5776
+[INFO] Unfreezing backbone layer: features.12. Adjusted learning rate to 8.999999999999999e-05
+[  33.1 menit]     epoch 05 latih loss 0.4695 | val loss 0.7709 F1 0.6532
+[  33.2 menit]     epoch 06 latih loss 0.4215 | val loss 0.7535 F1 0.6297
+[  33.3 menit]     epoch 07 latih loss 0.3785 | val loss 0.6983 F1 0.6677
+[  33.5 menit]     epoch 08 latih loss 0.3469 | val loss 0.7388 F1 0.6448
+[  33.6 menit]     epoch 09 latih loss 0.2991 | val loss 0.6630 F1 0.6710
+[INFO] Unfreezing backbone layer: features.11. Adjusted learning rate to 2.9999999999999997e-05
+[  33.7 menit]     epoch 10 latih loss 0.2654 | val loss 0.6982 F1 0.6391
+[  33.8 menit]     epoch 11 latih loss 0.2432 | val loss 0.6818 F1 0.6584
+[  33.9 menit]     epoch 12 latih loss 0.2077 | val loss 0.6310 F1 0.6800
+[  34.1 menit]     epoch 13 latih loss 0.1907 | val loss 0.6280 F1 0.6887
+[  34.2 menit]     epoch 14 latih loss 0.1858 | val loss 0.6089 F1 0.6806
+[INFO] Unfreezing backbone layer: features.10. Adjusted learning rate to 8.999999999999999e-06
+[  34.3 menit]     epoch 15 latih loss 0.1500 | val loss 0.6490 F1 0.6663
+[  34.4 menit]     epoch 16 latih loss 0.1534 | val loss 0.6056 F1 0.6889
+[  34.5 menit]     epoch 17 latih loss 0.1427 | val loss 0.6475 F1 0.7113
+[  34.7 menit]     epoch 18 latih loss 0.1306 | val loss 0.6233 F1 0.6978
+[  34.8 menit]     epoch 19 latih loss 0.1194 | val loss 0.6429 F1 0.7113
+[  34.9 menit]     epoch 20 latih loss 0.1230 | val loss 0.6069 F1 0.7085
+[  35.0 menit]     epoch 21 latih loss 0.1126 | val loss 0.6392 F1 0.6978
+[  35.1 menit]     epoch 22 latih loss 0.1140 | val loss 0.6087 F1 0.6978
+[  35.3 menit]     epoch 23 latih loss 0.1086 | val loss 0.5988 F1 0.7085
+[  35.4 menit]     epoch 24 latih loss 0.1104 | val loss 0.6034 F1 0.7230
+[  35.5 menit]     epoch 25 latih loss 0.1013 | val loss 0.6136 F1 0.7063
+[  35.6 menit]     epoch 26 latih loss 0.1014 | val loss 0.6164 F1 0.7091
+[  35.8 menit]     epoch 27 latih loss 0.1027 | val loss 0.6013 F1 0.7063
+[  35.9 menit]     epoch 28 latih loss 0.0990 | val loss 0.5765 F1 0.7176
+[  36.0 menit]     epoch 29 latih loss 0.0904 | val loss 0.6044 F1 0.7198
+[  36.1 menit]     epoch 30 latih loss 0.0923 | val loss 0.6048 F1 0.7191
+[  36.3 menit]     epoch 31 latih loss 0.0943 | val loss 0.6003 F1 0.7169
+[  36.4 menit]     epoch 32 latih loss 0.0896 | val loss 0.5975 F1 0.7276
+[  36.5 menit]     epoch 33 latih loss 0.0902 | val loss 0.6099 F1 0.7305
+[  36.6 menit]     epoch 34 latih loss 0.0909 | val loss 0.6120 F1 0.7305
+[  36.7 menit]     epoch 35 latih loss 0.0854 | val loss 0.6028 F1 0.7305
+[  36.9 menit]     epoch 36 latih loss 0.0909 | val loss 0.6074 F1 0.7394
+[  37.0 menit]     epoch 37 latih loss 0.0908 | val loss 0.6258 F1 0.7305
+[  37.1 menit]     epoch 38 latih loss 0.0809 | val loss 0.5865 F1 0.7362
+[  37.1 menit]   lr 0.0003 lipatan 4
+[  37.3 menit]     epoch 01 latih loss 2.0710 | val loss 2.0795 F1 0.3376
+[  37.4 menit]     epoch 02 latih loss 1.0731 | val loss 1.4949 F1 0.4279
+[  37.5 menit]     epoch 03 latih loss 0.7626 | val loss 1.3077 F1 0.5547
+[  37.6 menit]     epoch 04 latih loss 0.5873 | val loss 1.2263 F1 0.6045
+[INFO] Unfreezing backbone layer: features.12. Adjusted learning rate to 8.999999999999999e-05
+[  37.7 menit]     epoch 05 latih loss 0.4899 | val loss 1.0390 F1 0.6097
+[  37.9 menit]     epoch 06 latih loss 0.4417 | val loss 0.9202 F1 0.6449
+[  38.0 menit]     epoch 07 latih loss 0.4049 | val loss 0.9255 F1 0.6417
+[  38.1 menit]     epoch 08 latih loss 0.3726 | val loss 0.9768 F1 0.5831
+[  38.2 menit]     epoch 09 latih loss 0.3314 | val loss 0.9195 F1 0.6447
+[INFO] Unfreezing backbone layer: features.11. Adjusted learning rate to 2.9999999999999997e-05
+[  38.3 menit]     epoch 10 latih loss 0.2934 | val loss 0.8145 F1 0.6627
+[  38.5 menit]     epoch 11 latih loss 0.2534 | val loss 0.7694 F1 0.6940
+[  38.6 menit]     epoch 12 latih loss 0.2256 | val loss 0.7564 F1 0.6787
+[  38.7 menit]     epoch 13 latih loss 0.2073 | val loss 0.7033 F1 0.7054
+[  38.8 menit]     epoch 14 latih loss 0.1874 | val loss 0.7464 F1 0.6798
+[INFO] Unfreezing backbone layer: features.10. Adjusted learning rate to 8.999999999999999e-06
+[  38.9 menit]     epoch 15 latih loss 0.1743 | val loss 0.7228 F1 0.7305
+[  39.1 menit]     epoch 16 latih loss 0.1612 | val loss 0.7137 F1 0.7400
+[  39.2 menit]     epoch 17 latih loss 0.1492 | val loss 0.6819 F1 0.7102
+[  39.3 menit]     epoch 18 latih loss 0.1478 | val loss 0.6472 F1 0.7606
+[  39.4 menit]     epoch 19 latih loss 0.1367 | val loss 0.6711 F1 0.7519
+[  39.5 menit]     epoch 20 latih loss 0.1312 | val loss 0.6488 F1 0.7715
+[  39.7 menit]     epoch 21 latih loss 0.1183 | val loss 0.6518 F1 0.7540
+[  39.8 menit]     epoch 22 latih loss 0.1159 | val loss 0.6337 F1 0.7606
+[  39.9 menit]     epoch 23 latih loss 0.1070 | val loss 0.6630 F1 0.7153
+[  40.0 menit]     epoch 24 latih loss 0.1128 | val loss 0.6540 F1 0.7437
+[  40.1 menit]     epoch 25 latih loss 0.1161 | val loss 0.6605 F1 0.7570
+[  40.3 menit]     epoch 26 latih loss 0.1120 | val loss 0.6299 F1 0.7748
+[  40.4 menit]     epoch 27 latih loss 0.1121 | val loss 0.6468 F1 0.7681
+[  40.5 menit]     epoch 28 latih loss 0.0950 | val loss 0.6367 F1 0.7814
+[  40.6 menit]     epoch 29 latih loss 0.1008 | val loss 0.6236 F1 0.7881
+[  40.8 menit]     epoch 30 latih loss 0.0859 | val loss 0.6178 F1 0.7881
+[  40.9 menit]     epoch 31 latih loss 0.0889 | val loss 0.6248 F1 0.7783
+[  41.0 menit]     epoch 32 latih loss 0.0860 | val loss 0.6208 F1 0.8030
+[  41.1 menit]     epoch 33 latih loss 0.0813 | val loss 0.6121 F1 0.7876
+[  41.2 menit]     epoch 34 latih loss 0.0789 | val loss 0.6141 F1 0.7814
+[  41.4 menit]     epoch 35 latih loss 0.0877 | val loss 0.6394 F1 0.7814
+[  41.5 menit]     epoch 36 latih loss 0.0796 | val loss 0.6231 F1 0.7881
+[  41.6 menit]     epoch 37 latih loss 0.0806 | val loss 0.6376 F1 0.7881
+[  41.7 menit]     epoch 38 latih loss 0.0709 | val loss 0.6171 F1 0.7570
+[  41.9 menit]     epoch 39 latih loss 0.0710 | val loss 0.6142 F1 0.7881
+[  42.0 menit]     epoch 40 latih loss 0.0682 | val loss 0.6091 F1 0.7814
+[  42.0 menit]   lr 0.0001 lipatan 0
+[  42.1 menit]     epoch 01 latih loss 2.5896 | val loss 2.7088 F1 0.1682
+[  42.2 menit]     epoch 02 latih loss 2.0306 | val loss 2.3742 F1 0.2527
+[  42.3 menit]     epoch 03 latih loss 1.5496 | val loss 2.0760 F1 0.3274
+[  42.4 menit]     epoch 04 latih loss 1.2289 | val loss 1.8395 F1 0.4217
+[INFO] Unfreezing backbone layer: features.12. Adjusted learning rate to 3e-05
+[  42.5 menit]     epoch 05 latih loss 1.0488 | val loss 1.6969 F1 0.4305
+[  42.6 menit]     epoch 06 latih loss 0.9735 | val loss 1.5984 F1 0.4283
+[  42.7 menit]     epoch 07 latih loss 0.8948 | val loss 1.4892 F1 0.4404
+[  42.8 menit]     epoch 08 latih loss 0.8324 | val loss 1.4164 F1 0.5014
+[  42.9 menit]     epoch 09 latih loss 0.7562 | val loss 1.3495 F1 0.4973
+[INFO] Unfreezing backbone layer: features.11. Adjusted learning rate to 1e-05
+[  43.0 menit]     epoch 10 latih loss 0.7017 | val loss 1.2770 F1 0.5143
+[  43.1 menit]     epoch 11 latih loss 0.6412 | val loss 1.2233 F1 0.5134
+[  43.3 menit]     epoch 12 latih loss 0.6060 | val loss 1.1947 F1 0.5244
+[  43.4 menit]     epoch 13 latih loss 0.5692 | val loss 1.1528 F1 0.5526
+[  43.5 menit]     epoch 14 latih loss 0.5346 | val loss 1.1293 F1 0.5612
+[INFO] Unfreezing backbone layer: features.10. Adjusted learning rate to 3e-06
+[  43.6 menit]     epoch 15 latih loss 0.5130 | val loss 1.1136 F1 0.5550
+[  43.7 menit]     epoch 16 latih loss 0.4966 | val loss 1.0835 F1 0.5530
+[  43.8 menit]     epoch 17 latih loss 0.4791 | val loss 1.0824 F1 0.5518
+[  43.9 menit]     epoch 18 latih loss 0.4627 | val loss 1.0728 F1 0.5559
+[  44.0 menit]     epoch 19 latih loss 0.4430 | val loss 1.0578 F1 0.5514
+[  44.1 menit]     epoch 20 latih loss 0.4209 | val loss 1.0457 F1 0.5602
+[  44.2 menit]     epoch 21 latih loss 0.4180 | val loss 1.0413 F1 0.5728
+[  44.3 menit]     epoch 22 latih loss 0.4062 | val loss 1.0273 F1 0.5788
+[  44.5 menit]     epoch 23 latih loss 0.4087 | val loss 1.0061 F1 0.5694
+[  44.6 menit]     epoch 24 latih loss 0.3854 | val loss 1.0031 F1 0.5655
+[  44.7 menit]     epoch 25 latih loss 0.3773 | val loss 0.9879 F1 0.5813
+[  44.8 menit]     epoch 26 latih loss 0.3650 | val loss 0.9797 F1 0.5859
+[  44.9 menit]     epoch 27 latih loss 0.3538 | val loss 0.9681 F1 0.5757
+[  45.0 menit]     epoch 28 latih loss 0.3569 | val loss 0.9650 F1 0.5693
+[  45.1 menit]     epoch 29 latih loss 0.3411 | val loss 0.9482 F1 0.5882
+[  45.2 menit]     epoch 30 latih loss 0.3322 | val loss 0.9447 F1 0.5961
+[  45.3 menit]     epoch 31 latih loss 0.3307 | val loss 0.9407 F1 0.5874
+[  45.4 menit]     epoch 32 latih loss 0.3194 | val loss 0.9470 F1 0.5883
+[  45.5 menit]     epoch 33 latih loss 0.3091 | val loss 0.9301 F1 0.5868
+[  45.6 menit]     epoch 34 latih loss 0.3128 | val loss 0.9165 F1 0.5770
+[  45.8 menit]     epoch 35 latih loss 0.2992 | val loss 0.9006 F1 0.5976
+[  45.9 menit]     epoch 36 latih loss 0.2870 | val loss 0.9107 F1 0.5884
+[  46.0 menit]     epoch 37 latih loss 0.2883 | val loss 0.9062 F1 0.5917
+[  46.1 menit]     epoch 38 latih loss 0.2902 | val loss 0.9029 F1 0.5856
+[  46.2 menit]     epoch 39 latih loss 0.2751 | val loss 0.8997 F1 0.5783
+[  46.3 menit]     epoch 40 latih loss 0.2834 | val loss 0.8891 F1 0.5967
+[  46.3 menit]   lr 0.0001 lipatan 1
+[  46.4 menit]     epoch 01 latih loss 2.5895 | val loss 2.6908 F1 0.1279
+[  46.5 menit]     epoch 02 latih loss 2.0504 | val loss 2.3752 F1 0.2264
+[  46.6 menit]     epoch 03 latih loss 1.5843 | val loss 2.0923 F1 0.3375
+[  46.7 menit]     epoch 04 latih loss 1.2641 | val loss 1.8676 F1 0.3985
+[INFO] Unfreezing backbone layer: features.12. Adjusted learning rate to 3e-05
+[  46.8 menit]     epoch 05 latih loss 1.0865 | val loss 1.7483 F1 0.5009
+[  46.9 menit]     epoch 06 latih loss 0.9965 | val loss 1.6689 F1 0.5032
+[  47.0 menit]     epoch 07 latih loss 0.9320 | val loss 1.5822 F1 0.5721
+[  47.2 menit]     epoch 08 latih loss 0.8560 | val loss 1.5233 F1 0.5760
+[  47.3 menit]     epoch 09 latih loss 0.8009 | val loss 1.4455 F1 0.5980
+[INFO] Unfreezing backbone layer: features.11. Adjusted learning rate to 1e-05
+[  47.4 menit]     epoch 10 latih loss 0.7307 | val loss 1.3949 F1 0.5835
+[  47.5 menit]     epoch 11 latih loss 0.6724 | val loss 1.3610 F1 0.6148
+[  47.6 menit]     epoch 12 latih loss 0.6192 | val loss 1.3085 F1 0.6221
+[  47.7 menit]     epoch 13 latih loss 0.5884 | val loss 1.2837 F1 0.6304
+[  47.8 menit]     epoch 14 latih loss 0.5506 | val loss 1.2670 F1 0.6418
+[INFO] Unfreezing backbone layer: features.10. Adjusted learning rate to 3e-06
+[  47.9 menit]     epoch 15 latih loss 0.5265 | val loss 1.2416 F1 0.6266
+[  48.0 menit]     epoch 16 latih loss 0.5034 | val loss 1.2312 F1 0.6332
+[  48.1 menit]     epoch 17 latih loss 0.4788 | val loss 1.2247 F1 0.6344
+[  48.2 menit]     epoch 18 latih loss 0.4665 | val loss 1.2238 F1 0.6070
+[  48.3 menit]     epoch 19 latih loss 0.4487 | val loss 1.2039 F1 0.6194
+[  48.4 menit]     epoch 20 latih loss 0.4338 | val loss 1.2036 F1 0.6193
+[  48.5 menit]     epoch 21 latih loss 0.4353 | val loss 1.2017 F1 0.6099
+[  48.6 menit]     epoch 22 latih loss 0.4063 | val loss 1.1986 F1 0.6102
+[  48.7 menit]     epoch 23 latih loss 0.3984 | val loss 1.1842 F1 0.6248
+[  48.8 menit]     epoch 24 latih loss 0.3926 | val loss 1.1872 F1 0.6217
+[  48.9 menit]     epoch 25 latih loss 0.3767 | val loss 1.1848 F1 0.6185
+[  49.0 menit]     epoch 26 latih loss 0.3772 | val loss 1.1893 F1 0.6185
+[  49.2 menit]     epoch 27 latih loss 0.3624 | val loss 1.1746 F1 0.6126
+[  49.3 menit]     epoch 28 latih loss 0.3509 | val loss 1.1658 F1 0.6150
+[  49.4 menit]     epoch 29 latih loss 0.3396 | val loss 1.1684 F1 0.6237
+[  49.5 menit]     epoch 30 latih loss 0.3408 | val loss 1.1633 F1 0.6268
+[  49.6 menit]     epoch 31 latih loss 0.3347 | val loss 1.1557 F1 0.6318
+[  49.7 menit]     epoch 32 latih loss 0.3165 | val loss 1.1389 F1 0.6191
+[  49.8 menit]     epoch 33 latih loss 0.3214 | val loss 1.1480 F1 0.6256
+[  49.9 menit]     epoch 34 latih loss 0.3066 | val loss 1.1393 F1 0.6279
+[  50.0 menit]     epoch 35 latih loss 0.3083 | val loss 1.1490 F1 0.6334
+[  50.1 menit]     epoch 36 latih loss 0.2902 | val loss 1.1410 F1 0.6222
+[  50.2 menit]     epoch 37 latih loss 0.2738 | val loss 1.1260 F1 0.6233
+[  50.3 menit]     epoch 38 latih loss 0.2791 | val loss 1.1331 F1 0.6268
+[  50.4 menit]     epoch 39 latih loss 0.2749 | val loss 1.1342 F1 0.6281
+[  50.5 menit]     epoch 40 latih loss 0.2724 | val loss 1.1375 F1 0.6406
+[  50.6 menit]   lr 0.0001 lipatan 2
+[  50.7 menit]     epoch 01 latih loss 2.5803 | val loss 2.6058 F1 0.1145
+[  50.8 menit]     epoch 02 latih loss 1.9675 | val loss 2.1554 F1 0.2895
+[  50.9 menit]     epoch 03 latih loss 1.4641 | val loss 1.7688 F1 0.4130
+[  51.0 menit]     epoch 04 latih loss 1.1642 | val loss 1.5550 F1 0.4771
+[INFO] Unfreezing backbone layer: features.12. Adjusted learning rate to 3e-05
+[  51.1 menit]     epoch 05 latih loss 0.9873 | val loss 1.4340 F1 0.4823
+[  51.2 menit]     epoch 06 latih loss 0.9055 | val loss 1.3400 F1 0.5038
+[  51.4 menit]     epoch 07 latih loss 0.8245 | val loss 1.2451 F1 0.5290
+[  51.5 menit]     epoch 08 latih loss 0.7647 | val loss 1.2200 F1 0.5413
+[  51.6 menit]     epoch 09 latih loss 0.7150 | val loss 1.1672 F1 0.5440
+[INFO] Unfreezing backbone layer: features.11. Adjusted learning rate to 1e-05
+[  51.7 menit]     epoch 10 latih loss 0.6463 | val loss 1.1113 F1 0.5356
+[  51.8 menit]     epoch 11 latih loss 0.5893 | val loss 1.0749 F1 0.5669
+[  51.9 menit]     epoch 12 latih loss 0.5511 | val loss 1.0704 F1 0.5646
+[  52.0 menit]     epoch 13 latih loss 0.5226 | val loss 1.0447 F1 0.5925
+[  52.2 menit]     epoch 14 latih loss 0.4876 | val loss 1.0243 F1 0.5792
+[INFO] Unfreezing backbone layer: features.10. Adjusted learning rate to 3e-06
+[  52.3 menit]     epoch 15 latih loss 0.4626 | val loss 1.0012 F1 0.5936
+[  52.4 menit]     epoch 16 latih loss 0.4275 | val loss 0.9904 F1 0.6170
+[  52.5 menit]     epoch 17 latih loss 0.4218 | val loss 0.9702 F1 0.6222
+[  52.6 menit]     epoch 18 latih loss 0.4039 | val loss 0.9592 F1 0.6227
+[  52.7 menit]     epoch 19 latih loss 0.3895 | val loss 0.9652 F1 0.6304
+[  52.9 menit]     epoch 20 latih loss 0.3876 | val loss 0.9350 F1 0.6418
+[  53.0 menit]     epoch 21 latih loss 0.3702 | val loss 0.9371 F1 0.6471
+[  53.1 menit]     epoch 22 latih loss 0.3489 | val loss 0.9303 F1 0.6599
+[  53.2 menit]     epoch 23 latih loss 0.3461 | val loss 0.9110 F1 0.6436
+[  53.3 menit]     epoch 24 latih loss 0.3386 | val loss 0.9060 F1 0.6469
+[  53.4 menit]     epoch 25 latih loss 0.3380 | val loss 0.9005 F1 0.6562
+[  53.6 menit]     epoch 26 latih loss 0.3118 | val loss 0.9047 F1 0.6660
+[  53.7 menit]     epoch 27 latih loss 0.3201 | val loss 0.9006 F1 0.6623
+[  53.8 menit]     epoch 28 latih loss 0.3019 | val loss 0.8892 F1 0.6762
+[  53.9 menit]     epoch 29 latih loss 0.2961 | val loss 0.8843 F1 0.6694
+[  54.0 menit]     epoch 30 latih loss 0.2864 | val loss 0.8730 F1 0.6602
+[  54.1 menit]     epoch 31 latih loss 0.2766 | val loss 0.8690 F1 0.6545
+[  54.3 menit]     epoch 32 latih loss 0.2777 | val loss 0.8825 F1 0.6435
+[  54.4 menit]     epoch 33 latih loss 0.2676 | val loss 0.8668 F1 0.6604
+[  54.5 menit]     epoch 34 latih loss 0.2588 | val loss 0.8713 F1 0.6531
+[  54.6 menit]     epoch 35 latih loss 0.2593 | val loss 0.8601 F1 0.6583
+[  54.7 menit]     epoch 36 latih loss 0.2540 | val loss 0.8659 F1 0.6557
+[  54.8 menit]     epoch 37 latih loss 0.2381 | val loss 0.8602 F1 0.6644
+[  55.0 menit]     epoch 38 latih loss 0.2373 | val loss 0.8610 F1 0.6528
+[  55.1 menit]     epoch 39 latih loss 0.2305 | val loss 0.8540 F1 0.6553
+[  55.2 menit]     epoch 40 latih loss 0.2222 | val loss 0.8433 F1 0.6539
+[  55.2 menit]   lr 0.0001 lipatan 3
+[  55.3 menit]     epoch 01 latih loss 2.5779 | val loss 2.5677 F1 0.1785
+[  55.4 menit]     epoch 02 latih loss 1.9834 | val loss 2.1017 F1 0.3923
+[  55.5 menit]     epoch 03 latih loss 1.5098 | val loss 1.7549 F1 0.4823
+[  55.7 menit]     epoch 04 latih loss 1.2211 | val loss 1.4124 F1 0.4909
+[INFO] Unfreezing backbone layer: features.12. Adjusted learning rate to 3e-05
+[  55.8 menit]     epoch 05 latih loss 1.0487 | val loss 1.2994 F1 0.5170
+[  55.9 menit]     epoch 06 latih loss 0.9649 | val loss 1.2328 F1 0.5633
+[  56.0 menit]     epoch 07 latih loss 0.8798 | val loss 1.1510 F1 0.5587
+[  56.1 menit]     epoch 08 latih loss 0.8167 | val loss 1.1178 F1 0.5782
+[  56.2 menit]     epoch 09 latih loss 0.7546 | val loss 1.0356 F1 0.5821
+[INFO] Unfreezing backbone layer: features.11. Adjusted learning rate to 1e-05
+[  56.3 menit]     epoch 10 latih loss 0.6978 | val loss 1.0080 F1 0.5653
+[  56.5 menit]     epoch 11 latih loss 0.6569 | val loss 0.9585 F1 0.6148
+[  56.6 menit]     epoch 12 latih loss 0.6013 | val loss 0.9253 F1 0.6060
+[  56.7 menit]     epoch 13 latih loss 0.5660 | val loss 0.8953 F1 0.6183
+[  56.8 menit]     epoch 14 latih loss 0.5459 | val loss 0.8646 F1 0.6206
+[INFO] Unfreezing backbone layer: features.10. Adjusted learning rate to 3e-06
+[  56.9 menit]     epoch 15 latih loss 0.4930 | val loss 0.8913 F1 0.6244
+[  57.0 menit]     epoch 16 latih loss 0.4954 | val loss 0.8402 F1 0.6317
+[  57.1 menit]     epoch 17 latih loss 0.4696 | val loss 0.8543 F1 0.6413
+[  57.3 menit]     epoch 18 latih loss 0.4473 | val loss 0.8347 F1 0.6433
+[  57.4 menit]     epoch 19 latih loss 0.4304 | val loss 0.8514 F1 0.6244
+[  57.5 menit]     epoch 20 latih loss 0.4199 | val loss 0.7991 F1 0.6534
+[  57.6 menit]     epoch 21 latih loss 0.4076 | val loss 0.8259 F1 0.6427
+[  57.7 menit]     epoch 22 latih loss 0.4001 | val loss 0.7910 F1 0.6607
+[  57.8 menit]     epoch 23 latih loss 0.3927 | val loss 0.7621 F1 0.6551
+[  57.9 menit]     epoch 24 latih loss 0.3777 | val loss 0.7639 F1 0.6447
+[  58.1 menit]     epoch 25 latih loss 0.3620 | val loss 0.7535 F1 0.6551
+[  58.2 menit]     epoch 26 latih loss 0.3580 | val loss 0.7483 F1 0.6596
+[  58.3 menit]     epoch 27 latih loss 0.3513 | val loss 0.7373 F1 0.6568
+[  58.4 menit]     epoch 28 latih loss 0.3409 | val loss 0.7227 F1 0.6618
+[  58.5 menit]     epoch 29 latih loss 0.3242 | val loss 0.7191 F1 0.6570
+[  58.6 menit]     epoch 30 latih loss 0.3230 | val loss 0.7104 F1 0.6713
+[  58.8 menit]     epoch 31 latih loss 0.3247 | val loss 0.7160 F1 0.6735
+[  58.9 menit]     epoch 32 latih loss 0.3049 | val loss 0.6947 F1 0.6691
+[  59.0 menit]     epoch 33 latih loss 0.3061 | val loss 0.6919 F1 0.6678
+[  59.1 menit]     epoch 34 latih loss 0.3048 | val loss 0.6735 F1 0.6802
+[  59.2 menit]     epoch 35 latih loss 0.2878 | val loss 0.6640 F1 0.6731
+[  59.3 menit]     epoch 36 latih loss 0.2898 | val loss 0.6701 F1 0.6604
+[  59.5 menit]     epoch 37 latih loss 0.2945 | val loss 0.6730 F1 0.6711
+[  59.6 menit]     epoch 38 latih loss 0.2732 | val loss 0.6456 F1 0.6974
+[  59.7 menit]     epoch 39 latih loss 0.2622 | val loss 0.6469 F1 0.6802
+[  59.8 menit]     epoch 40 latih loss 0.2657 | val loss 0.6543 F1 0.6727
+[  59.8 menit]   lr 0.0001 lipatan 4
+[  59.9 menit]     epoch 01 latih loss 2.5837 | val loss 2.6553 F1 0.1777
+[  60.1 menit]     epoch 02 latih loss 1.9952 | val loss 2.3344 F1 0.1968
+[  60.2 menit]     epoch 03 latih loss 1.5164 | val loss 2.0575 F1 0.3363
+[  60.3 menit]     epoch 04 latih loss 1.1964 | val loss 1.8418 F1 0.4415
+[INFO] Unfreezing backbone layer: features.12. Adjusted learning rate to 3e-05
+[  60.4 menit]     epoch 05 latih loss 1.0366 | val loss 1.7298 F1 0.4101
+[  60.5 menit]     epoch 06 latih loss 0.9588 | val loss 1.6072 F1 0.4751
+[  60.6 menit]     epoch 07 latih loss 0.8875 | val loss 1.5651 F1 0.4353
+[  60.8 menit]     epoch 08 latih loss 0.8361 | val loss 1.5412 F1 0.4785
+[  60.9 menit]     epoch 09 latih loss 0.7695 | val loss 1.4992 F1 0.4856
+[INFO] Unfreezing backbone layer: features.11. Adjusted learning rate to 1e-05
+[  61.0 menit]     epoch 10 latih loss 0.7151 | val loss 1.4130 F1 0.5513
+[  61.1 menit]     epoch 11 latih loss 0.6451 | val loss 1.3600 F1 0.5508
+[  61.2 menit]     epoch 12 latih loss 0.6205 | val loss 1.3129 F1 0.5618
+[  61.4 menit]     epoch 13 latih loss 0.5714 | val loss 1.2598 F1 0.5900
+[  61.5 menit]     epoch 14 latih loss 0.5394 | val loss 1.2301 F1 0.6011
+[INFO] Unfreezing backbone layer: features.10. Adjusted learning rate to 3e-06
+[  61.6 menit]     epoch 15 latih loss 0.5161 | val loss 1.2100 F1 0.6062
+[  61.7 menit]     epoch 16 latih loss 0.4928 | val loss 1.1776 F1 0.6215
+[  61.8 menit]     epoch 17 latih loss 0.4714 | val loss 1.1490 F1 0.6294
+[  62.0 menit]     epoch 18 latih loss 0.4698 | val loss 1.1199 F1 0.6417
+[  62.1 menit]     epoch 19 latih loss 0.4499 | val loss 1.1085 F1 0.6381
+[  62.2 menit]     epoch 20 latih loss 0.4411 | val loss 1.0944 F1 0.6449
+[  62.3 menit]     epoch 21 latih loss 0.4100 | val loss 1.0830 F1 0.6559
+[  62.4 menit]     epoch 22 latih loss 0.4033 | val loss 1.0722 F1 0.6559
+[  62.6 menit]     epoch 23 latih loss 0.3864 | val loss 1.0598 F1 0.6591
+[  62.7 menit]     epoch 24 latih loss 0.3931 | val loss 1.0367 F1 0.6523
+[  62.8 menit]     epoch 25 latih loss 0.3863 | val loss 1.0274 F1 0.6523
+[  62.9 menit]     epoch 26 latih loss 0.3780 | val loss 1.0142 F1 0.6559
+[  63.1 menit]     epoch 27 latih loss 0.3735 | val loss 1.0077 F1 0.6591
+[  63.2 menit]     epoch 28 latih loss 0.3485 | val loss 0.9918 F1 0.6591
+[  63.3 menit]     epoch 29 latih loss 0.3499 | val loss 0.9962 F1 0.6591
+[  63.4 menit]     epoch 30 latih loss 0.3350 | val loss 0.9838 F1 0.6555
+[  63.5 menit]     epoch 31 latih loss 0.3356 | val loss 0.9672 F1 0.6591
+[  63.7 menit]     epoch 32 latih loss 0.3191 | val loss 0.9567 F1 0.6591
+[  63.8 menit]     epoch 33 latih loss 0.3055 | val loss 0.9487 F1 0.6555
+[  63.9 menit]     epoch 34 latih loss 0.3041 | val loss 0.9362 F1 0.6591
+[  64.0 menit]     epoch 35 latih loss 0.3084 | val loss 0.9531 F1 0.6591
+[  64.2 menit]     epoch 36 latih loss 0.2951 | val loss 0.9450 F1 0.6591
+[  64.3 menit]     epoch 37 latih loss 0.2943 | val loss 0.9471 F1 0.6555
+[  64.4 menit]     epoch 38 latih loss 0.2817 | val loss 0.9304 F1 0.6555
+[  64.5 menit]     epoch 39 latih loss 0.2784 | val loss 0.9206 F1 0.6591
+[  64.6 menit]     epoch 40 latih loss 0.2707 | val loss 0.9078 F1 0.6591
+[  64.6 menit]   terpilih lr 0.001, epoch akhir 10
+[  64.6 menit] === MobileNetV3-Small: pelatihan akhir, 5 seed ===
+[  64.6 menit]   seed 101, 10 epoch
+[INFO] Unfreezing backbone layer: features.12. Adjusted learning rate to 0.0003
+[  65.3 menit]     epoch 05 latih loss 0.1994
+[INFO] Unfreezing backbone layer: features.11. Adjusted learning rate to 0.0001
+[  66.0 menit]     epoch 10 latih loss 0.0864
+[  66.4 menit]   seed 101 selesai, akurasi uji 0.8342
+[  66.4 menit]   seed 202, 10 epoch
+[INFO] Unfreezing backbone layer: features.12. Adjusted learning rate to 0.0003
+[  67.0 menit]     epoch 05 latih loss 0.2125
+[INFO] Unfreezing backbone layer: features.11. Adjusted learning rate to 0.0001
+[  67.7 menit]     epoch 10 latih loss 0.0944
+[  68.0 menit]   seed 202 selesai, akurasi uji 0.8533
+[  68.0 menit]   seed 303, 10 epoch
+[INFO] Unfreezing backbone layer: features.12. Adjusted learning rate to 0.0003
+[  68.7 menit]     epoch 05 latih loss 0.1984
+[INFO] Unfreezing backbone layer: features.11. Adjusted learning rate to 0.0001
+[  69.3 menit]     epoch 10 latih loss 0.0964
+[  69.7 menit]   seed 303 selesai, akurasi uji 0.8152
+[  69.7 menit]   seed 404, 10 epoch
+[INFO] Unfreezing backbone layer: features.12. Adjusted learning rate to 0.0003
+[  70.3 menit]     epoch 05 latih loss 0.2038
+[INFO] Unfreezing backbone layer: features.11. Adjusted learning rate to 0.0001
+[  71.0 menit]     epoch 10 latih loss 0.0876
+[  71.3 menit]   seed 404 selesai, akurasi uji 0.8533
+[  71.3 menit]   seed 505, 10 epoch
+[INFO] Unfreezing backbone layer: features.12. Adjusted learning rate to 0.0003
+[  72.0 menit]     epoch 05 latih loss 0.2024
+[INFO] Unfreezing backbone layer: features.11. Adjusted learning rate to 0.0001
+[  72.6 menit]     epoch 10 latih loss 0.0956
+[  72.9 menit]   seed 505 selesai, akurasi uji 0.8424
+[  73.0 menit] === EfficientNet-Lite0: penyetelan ===
+[  73.0 menit]   lr 0.001 lipatan 0
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[  73.1 menit]     epoch 01 latih loss 1.2336 | val loss 0.8943 F1 0.6723
+[  73.2 menit]     epoch 02 latih loss 0.3888 | val loss 0.6490 F1 0.6977
+[  73.4 menit]     epoch 03 latih loss 0.2608 | val loss 0.5330 F1 0.7372
+[  73.5 menit]     epoch 04 latih loss 0.1905 | val loss 0.5255 F1 0.7690
+[INFO] Unfreezing backbone layer: blocks.6. Adjusted learning rate to 0.0003
+[  73.7 menit]     epoch 05 latih loss 0.1090 | val loss 0.5729 F1 0.7553
+[  73.8 menit]     epoch 06 latih loss 0.0676 | val loss 0.3818 F1 0.8055
+[  74.0 menit]     epoch 07 latih loss 0.0430 | val loss 0.5862 F1 0.7365
+[  74.1 menit]     epoch 08 latih loss 0.0346 | val loss 0.5213 F1 0.7945
+[  74.3 menit]     epoch 09 latih loss 0.0257 | val loss 0.6421 F1 0.7576
+[INFO] Unfreezing backbone layer: blocks.5. Adjusted learning rate to 0.0001
+[  74.5 menit]     epoch 10 latih loss 0.0211 | val loss 0.5675 F1 0.7943
+[  74.7 menit]     epoch 11 latih loss 0.0149 | val loss 0.4757 F1 0.7834
+[  74.9 menit]     epoch 12 latih loss 0.0101 | val loss 0.5461 F1 0.7774
+[  75.1 menit]     epoch 13 latih loss 0.0087 | val loss 0.5647 F1 0.7547
+[  75.3 menit]     epoch 14 latih loss 0.0078 | val loss 0.4582 F1 0.7812
+[INFO] Unfreezing backbone layer: blocks.4. Adjusted learning rate to 3e-05
+[  75.5 menit]     epoch 15 latih loss 0.0066 | val loss 0.4191 F1 0.8280
+[  75.8 menit]     epoch 16 latih loss 0.0074 | val loss 0.4171 F1 0.8020
+[  75.8 menit]   lr 0.001 lipatan 1
+[  75.9 menit]     epoch 01 latih loss 1.2958 | val loss 0.9665 F1 0.7234
+[  76.1 menit]     epoch 02 latih loss 0.3893 | val loss 0.7929 F1 0.7573
+[  76.2 menit]     epoch 03 latih loss 0.2452 | val loss 0.6249 F1 0.8152
+[  76.3 menit]     epoch 04 latih loss 0.2116 | val loss 0.7338 F1 0.7748
+[INFO] Unfreezing backbone layer: blocks.6. Adjusted learning rate to 0.0003
+[  76.5 menit]     epoch 05 latih loss 0.1134 | val loss 0.6017 F1 0.8249
+[  76.6 menit]     epoch 06 latih loss 0.0556 | val loss 0.6347 F1 0.8211
+[  76.8 menit]     epoch 07 latih loss 0.0502 | val loss 0.6638 F1 0.8199
+[  76.9 menit]     epoch 08 latih loss 0.0350 | val loss 0.7145 F1 0.8546
+[  77.1 menit]     epoch 09 latih loss 0.0278 | val loss 0.5695 F1 0.8050
+[INFO] Unfreezing backbone layer: blocks.5. Adjusted learning rate to 0.0001
+[  77.3 menit]     epoch 10 latih loss 0.0234 | val loss 0.6453 F1 0.8173
+[  77.5 menit]     epoch 11 latih loss 0.0198 | val loss 0.6219 F1 0.8100
+[  77.7 menit]     epoch 12 latih loss 0.0151 | val loss 0.6153 F1 0.8489
+[  77.9 menit]     epoch 13 latih loss 0.0094 | val loss 0.5828 F1 0.8640
+[  78.1 menit]     epoch 14 latih loss 0.0079 | val loss 0.5529 F1 0.8456
+[INFO] Unfreezing backbone layer: blocks.4. Adjusted learning rate to 3e-05
+[  78.3 menit]     epoch 15 latih loss 0.0099 | val loss 0.5950 F1 0.8548
+[  78.6 menit]     epoch 16 latih loss 0.0040 | val loss 0.4941 F1 0.8676
+[  78.8 menit]     epoch 17 latih loss 0.0047 | val loss 0.4994 F1 0.8720
+[  79.0 menit]     epoch 18 latih loss 0.0044 | val loss 0.5099 F1 0.8635
+[  79.3 menit]     epoch 19 latih loss 0.0036 | val loss 0.5268 F1 0.8628
+[  79.5 menit]     epoch 20 latih loss 0.0027 | val loss 0.5552 F1 0.8932
+[  79.7 menit]     epoch 21 latih loss 0.0031 | val loss 0.6026 F1 0.8749
+[  80.0 menit]     epoch 22 latih loss 0.0020 | val loss 0.6410 F1 0.8780
+[  80.2 menit]     epoch 23 latih loss 0.0039 | val loss 0.5409 F1 0.8885
+[  80.5 menit]     epoch 24 latih loss 0.0013 | val loss 0.5702 F1 0.8860
+[  80.7 menit]     epoch 25 latih loss 0.0024 | val loss 0.7320 F1 0.8659
+[  80.9 menit]     epoch 26 latih loss 0.0016 | val loss 0.6829 F1 0.8550
+[  80.9 menit]   lr 0.001 lipatan 2
+[  81.1 menit]     epoch 01 latih loss 1.1902 | val loss 1.2577 F1 0.5643
+[  81.3 menit]     epoch 02 latih loss 0.3391 | val loss 0.8549 F1 0.7427
+[  81.4 menit]     epoch 03 latih loss 0.2254 | val loss 1.1656 F1 0.6121
+[  81.6 menit]     epoch 04 latih loss 0.1849 | val loss 1.2395 F1 0.6903
+[INFO] Unfreezing backbone layer: blocks.6. Adjusted learning rate to 0.0003
+[  81.7 menit]     epoch 05 latih loss 0.0968 | val loss 1.1428 F1 0.6930
+[  81.9 menit]     epoch 06 latih loss 0.0632 | val loss 1.9551 F1 0.6219
+[  82.0 menit]     epoch 07 latih loss 0.0434 | val loss 1.1914 F1 0.7321
+[  82.2 menit]     epoch 08 latih loss 0.0319 | val loss 1.1946 F1 0.7010
+[  82.4 menit]     epoch 09 latih loss 0.0258 | val loss 1.3719 F1 0.6980
+[INFO] Unfreezing backbone layer: blocks.5. Adjusted learning rate to 0.0001
+[  82.6 menit]     epoch 10 latih loss 0.0135 | val loss 1.2346 F1 0.7008
+[  82.8 menit]     epoch 11 latih loss 0.0082 | val loss 1.0930 F1 0.7226
+[  83.0 menit]     epoch 12 latih loss 0.0108 | val loss 1.1202 F1 0.7625
+[  83.0 menit]   lr 0.001 lipatan 3
+[  83.2 menit]     epoch 01 latih loss 1.2129 | val loss 0.7368 F1 0.6565
+[  83.3 menit]     epoch 02 latih loss 0.3469 | val loss 0.4400 F1 0.7994
+[  83.5 menit]     epoch 03 latih loss 0.2589 | val loss 0.4551 F1 0.7848
+[  83.6 menit]     epoch 04 latih loss 0.2101 | val loss 0.5422 F1 0.7407
+[INFO] Unfreezing backbone layer: blocks.6. Adjusted learning rate to 0.0003
+[  83.8 menit]     epoch 05 latih loss 0.1069 | val loss 0.4047 F1 0.8555
+[  84.0 menit]     epoch 06 latih loss 0.0593 | val loss 0.3783 F1 0.8549
+[  84.1 menit]     epoch 07 latih loss 0.0508 | val loss 0.3349 F1 0.8638
+[  84.3 menit]     epoch 08 latih loss 0.0395 | val loss 0.3655 F1 0.8484
+[  84.4 menit]     epoch 09 latih loss 0.0227 | val loss 0.2492 F1 0.8943
+[INFO] Unfreezing backbone layer: blocks.5. Adjusted learning rate to 0.0001
+[  84.6 menit]     epoch 10 latih loss 0.0213 | val loss 0.4214 F1 0.8546
+[  84.9 menit]     epoch 11 latih loss 0.0167 | val loss 0.3654 F1 0.8722
+[  85.1 menit]     epoch 12 latih loss 0.0080 | val loss 0.4462 F1 0.8602
+[  85.3 menit]     epoch 13 latih loss 0.0086 | val loss 0.2881 F1 0.9116
+[  85.5 menit]     epoch 14 latih loss 0.0079 | val loss 0.2511 F1 0.9075
+[INFO] Unfreezing backbone layer: blocks.4. Adjusted learning rate to 3e-05
+[  85.8 menit]     epoch 15 latih loss 0.0046 | val loss 0.2795 F1 0.9032
+[  86.0 menit]     epoch 16 latih loss 0.0046 | val loss 0.2725 F1 0.9138
+[  86.3 menit]     epoch 17 latih loss 0.0070 | val loss 0.2883 F1 0.9004
+[  86.5 menit]     epoch 18 latih loss 0.0037 | val loss 0.2978 F1 0.8902
+[  86.8 menit]     epoch 19 latih loss 0.0036 | val loss 0.3499 F1 0.8832
+[  86.8 menit]   lr 0.001 lipatan 4
+[  87.0 menit]     epoch 01 latih loss 1.2526 | val loss 1.2813 F1 0.5059
+[  87.1 menit]     epoch 02 latih loss 0.3913 | val loss 0.9759 F1 0.6017
+[  87.3 menit]     epoch 03 latih loss 0.2845 | val loss 0.8214 F1 0.6254
+[  87.4 menit]     epoch 04 latih loss 0.2008 | val loss 0.8357 F1 0.5684
+[INFO] Unfreezing backbone layer: blocks.6. Adjusted learning rate to 0.0003
+[  87.6 menit]     epoch 05 latih loss 0.1240 | val loss 0.9494 F1 0.6956
+[  87.8 menit]     epoch 06 latih loss 0.0607 | val loss 0.8786 F1 0.5975
+[  87.9 menit]     epoch 07 latih loss 0.0503 | val loss 1.0894 F1 0.6288
+[  88.1 menit]     epoch 08 latih loss 0.0381 | val loss 0.8298 F1 0.6677
+[  88.3 menit]     epoch 09 latih loss 0.0346 | val loss 0.8216 F1 0.7478
+[INFO] Unfreezing backbone layer: blocks.5. Adjusted learning rate to 0.0001
+[  88.5 menit]     epoch 10 latih loss 0.0285 | val loss 0.7796 F1 0.7113
+[  88.7 menit]     epoch 11 latih loss 0.0173 | val loss 0.7380 F1 0.6917
+[  88.9 menit]     epoch 12 latih loss 0.0115 | val loss 0.8817 F1 0.6656
+[  89.2 menit]     epoch 13 latih loss 0.0106 | val loss 0.8346 F1 0.7513
+[  89.4 menit]     epoch 14 latih loss 0.0051 | val loss 0.8627 F1 0.7112
+[INFO] Unfreezing backbone layer: blocks.4. Adjusted learning rate to 3e-05
+[  89.6 menit]     epoch 15 latih loss 0.0050 | val loss 0.6448 F1 0.7477
+[  89.9 menit]     epoch 16 latih loss 0.0054 | val loss 0.6233 F1 0.7511
+[  90.2 menit]     epoch 17 latih loss 0.0034 | val loss 0.5554 F1 0.7559
+[  90.5 menit]     epoch 18 latih loss 0.0063 | val loss 0.4738 F1 0.8237
+[  90.7 menit]     epoch 19 latih loss 0.0065 | val loss 0.4617 F1 0.8398
+[  91.0 menit]     epoch 20 latih loss 0.0039 | val loss 0.4613 F1 0.8095
+[  91.3 menit]     epoch 21 latih loss 0.0025 | val loss 0.4871 F1 0.7153
+[  91.5 menit]     epoch 22 latih loss 0.0026 | val loss 0.4268 F1 0.8275
+[  91.8 menit]     epoch 23 latih loss 0.0036 | val loss 0.6156 F1 0.7315
+[  92.1 menit]     epoch 24 latih loss 0.0036 | val loss 0.6694 F1 0.6995
+[  92.4 menit]     epoch 25 latih loss 0.0034 | val loss 0.8184 F1 0.5967
+[  92.6 menit]     epoch 26 latih loss 0.0019 | val loss 0.5715 F1 0.7213
+[  92.9 menit]     epoch 27 latih loss 0.0034 | val loss 0.6509 F1 0.6830
+[  93.2 menit]     epoch 28 latih loss 0.0037 | val loss 0.6555 F1 0.6919
+[  93.4 menit]     epoch 29 latih loss 0.0018 | val loss 0.6133 F1 0.7563
+[  93.7 menit]     epoch 30 latih loss 0.0018 | val loss 0.5921 F1 0.7146
+[  94.0 menit]     epoch 31 latih loss 0.0028 | val loss 0.5007 F1 0.7683
+[  94.3 menit]     epoch 32 latih loss 0.0026 | val loss 0.6329 F1 0.7083
+[  94.3 menit]   lr 0.0005 lipatan 0
+[  94.4 menit]     epoch 01 latih loss 1.6422 | val loss 1.3867 F1 0.6314
+[  94.6 menit]     epoch 02 latih loss 0.6080 | val loss 0.8500 F1 0.6254
+[  94.7 menit]     epoch 03 latih loss 0.3687 | val loss 0.6074 F1 0.7340
+[  94.8 menit]     epoch 04 latih loss 0.2600 | val loss 0.5799 F1 0.7201
+[INFO] Unfreezing backbone layer: blocks.6. Adjusted learning rate to 0.00015
+[  95.0 menit]     epoch 05 latih loss 0.1447 | val loss 0.4921 F1 0.7777
+[  95.1 menit]     epoch 06 latih loss 0.0944 | val loss 0.3258 F1 0.8329
+[  95.3 menit]     epoch 07 latih loss 0.0627 | val loss 0.4005 F1 0.7932
+[  95.4 menit]     epoch 08 latih loss 0.0483 | val loss 0.3236 F1 0.8383
+[  95.6 menit]     epoch 09 latih loss 0.0397 | val loss 0.3671 F1 0.8069
+[INFO] Unfreezing backbone layer: blocks.5. Adjusted learning rate to 5e-05
+[  95.8 menit]     epoch 10 latih loss 0.0267 | val loss 0.3838 F1 0.8162
+[  96.0 menit]     epoch 11 latih loss 0.0198 | val loss 0.3470 F1 0.8327
+[  96.2 menit]     epoch 12 latih loss 0.0148 | val loss 0.3514 F1 0.8430
+[  96.4 menit]     epoch 13 latih loss 0.0131 | val loss 0.3545 F1 0.8299
+[  96.6 menit]     epoch 14 latih loss 0.0117 | val loss 0.3365 F1 0.8367
+[INFO] Unfreezing backbone layer: blocks.4. Adjusted learning rate to 1.5e-05
+[  96.8 menit]     epoch 15 latih loss 0.0107 | val loss 0.3275 F1 0.8089
+[  97.1 menit]     epoch 16 latih loss 0.0119 | val loss 0.3351 F1 0.8264
+[  97.3 menit]     epoch 17 latih loss 0.0105 | val loss 0.3342 F1 0.8327
+[  97.6 menit]     epoch 18 latih loss 0.0068 | val loss 0.3309 F1 0.8184
+[  97.6 menit]   lr 0.0005 lipatan 1
+[  97.7 menit]     epoch 01 latih loss 1.6809 | val loss 1.4007 F1 0.6256
+[  97.9 menit]     epoch 02 latih loss 0.5920 | val loss 0.9470 F1 0.7624
+[  98.0 menit]     epoch 03 latih loss 0.3398 | val loss 0.7219 F1 0.7654
+[  98.2 menit]     epoch 04 latih loss 0.2672 | val loss 0.7228 F1 0.7494
+[INFO] Unfreezing backbone layer: blocks.6. Adjusted learning rate to 0.00015
+[  98.3 menit]     epoch 05 latih loss 0.1453 | val loss 0.5473 F1 0.8506
+[  98.5 menit]     epoch 06 latih loss 0.0813 | val loss 0.5909 F1 0.8141
+[  98.6 menit]     epoch 07 latih loss 0.0642 | val loss 0.5749 F1 0.8254
+[  98.8 menit]     epoch 08 latih loss 0.0444 | val loss 0.5641 F1 0.8670
+[  98.9 menit]     epoch 09 latih loss 0.0340 | val loss 0.5306 F1 0.8251
+[INFO] Unfreezing backbone layer: blocks.5. Adjusted learning rate to 5e-05
+[  99.1 menit]     epoch 10 latih loss 0.0299 | val loss 0.6121 F1 0.8190
+[  99.3 menit]     epoch 11 latih loss 0.0243 | val loss 0.5553 F1 0.8205
+[  99.5 menit]     epoch 12 latih loss 0.0214 | val loss 0.5462 F1 0.8338
+[  99.7 menit]     epoch 13 latih loss 0.0116 | val loss 0.5275 F1 0.8760
+[  99.9 menit]     epoch 14 latih loss 0.0099 | val loss 0.5411 F1 0.8563
+[INFO] Unfreezing backbone layer: blocks.4. Adjusted learning rate to 1.5e-05
+[ 100.1 menit]     epoch 15 latih loss 0.0123 | val loss 0.6057 F1 0.8506
+[ 100.4 menit]     epoch 16 latih loss 0.0090 | val loss 0.4983 F1 0.8778
+[ 100.6 menit]     epoch 17 latih loss 0.0082 | val loss 0.5436 F1 0.8429
+[ 100.9 menit]     epoch 18 latih loss 0.0068 | val loss 0.5652 F1 0.8567
+[ 101.1 menit]     epoch 19 latih loss 0.0057 | val loss 0.5540 F1 0.8456
+[ 101.3 menit]     epoch 20 latih loss 0.0055 | val loss 0.5845 F1 0.8713
+[ 101.6 menit]     epoch 21 latih loss 0.0060 | val loss 0.6089 F1 0.8713
+[ 101.8 menit]     epoch 22 latih loss 0.0048 | val loss 0.6291 F1 0.8715
+[ 102.1 menit]     epoch 23 latih loss 0.0049 | val loss 0.5432 F1 0.8857
+[ 102.3 menit]     epoch 24 latih loss 0.0041 | val loss 0.5703 F1 0.8732
+[ 102.5 menit]     epoch 25 latih loss 0.0044 | val loss 0.6594 F1 0.8658
+[ 102.8 menit]     epoch 26 latih loss 0.0040 | val loss 0.6595 F1 0.8580
+[ 102.8 menit]   lr 0.0005 lipatan 2
+[ 102.9 menit]     epoch 01 latih loss 1.5905 | val loss 1.4456 F1 0.5380
+[ 103.1 menit]     epoch 02 latih loss 0.5249 | val loss 0.9413 F1 0.7023
+[ 103.3 menit]     epoch 03 latih loss 0.3145 | val loss 1.1245 F1 0.6328
+[ 103.4 menit]     epoch 04 latih loss 0.2360 | val loss 1.0346 F1 0.6354
+[INFO] Unfreezing backbone layer: blocks.6. Adjusted learning rate to 0.00015
+[ 103.6 menit]     epoch 05 latih loss 0.1297 | val loss 1.0330 F1 0.6852
+[ 103.7 menit]     epoch 06 latih loss 0.0807 | val loss 1.3719 F1 0.6383
+[ 103.9 menit]     epoch 07 latih loss 0.0565 | val loss 1.1689 F1 0.6745
+[ 104.1 menit]     epoch 08 latih loss 0.0404 | val loss 1.0539 F1 0.6572
+[ 104.2 menit]     epoch 09 latih loss 0.0333 | val loss 1.1131 F1 0.6857
+[INFO] Unfreezing backbone layer: blocks.5. Adjusted learning rate to 5e-05
+[ 104.4 menit]     epoch 10 latih loss 0.0208 | val loss 1.1958 F1 0.6498
+[ 104.6 menit]     epoch 11 latih loss 0.0130 | val loss 1.1025 F1 0.6961
+[ 104.9 menit]     epoch 12 latih loss 0.0139 | val loss 1.2252 F1 0.6957
+[ 104.9 menit]   lr 0.0005 lipatan 3
+[ 105.0 menit]     epoch 01 latih loss 1.6121 | val loss 1.0958 F1 0.5717
+[ 105.2 menit]     epoch 02 latih loss 0.5338 | val loss 0.5920 F1 0.7269
+[ 105.3 menit]     epoch 03 latih loss 0.3442 | val loss 0.5177 F1 0.7948
+[ 105.5 menit]     epoch 04 latih loss 0.2627 | val loss 0.5345 F1 0.7648
+[INFO] Unfreezing backbone layer: blocks.6. Adjusted learning rate to 0.00015
+[ 105.6 menit]     epoch 05 latih loss 0.1376 | val loss 0.4177 F1 0.8304
+[ 105.8 menit]     epoch 06 latih loss 0.0842 | val loss 0.3025 F1 0.8801
+[ 106.0 menit]     epoch 07 latih loss 0.0668 | val loss 0.3256 F1 0.8493
+[ 106.1 menit]     epoch 08 latih loss 0.0520 | val loss 0.3083 F1 0.8725
+[ 106.3 menit]     epoch 09 latih loss 0.0319 | val loss 0.2585 F1 0.8900
+[INFO] Unfreezing backbone layer: blocks.5. Adjusted learning rate to 5e-05
+[ 106.5 menit]     epoch 10 latih loss 0.0267 | val loss 0.3208 F1 0.8613
+[ 106.7 menit]     epoch 11 latih loss 0.0219 | val loss 0.3448 F1 0.8556
+[ 106.9 menit]     epoch 12 latih loss 0.0142 | val loss 0.3697 F1 0.8613
+[ 107.1 menit]     epoch 13 latih loss 0.0124 | val loss 0.3245 F1 0.8722
+[ 107.4 menit]     epoch 14 latih loss 0.0102 | val loss 0.3314 F1 0.8723
+[INFO] Unfreezing backbone layer: blocks.4. Adjusted learning rate to 1.5e-05
+[ 107.6 menit]     epoch 15 latih loss 0.0081 | val loss 0.3378 F1 0.8894
+[ 107.9 menit]     epoch 16 latih loss 0.0077 | val loss 0.3063 F1 0.8988
+[ 108.1 menit]     epoch 17 latih loss 0.0089 | val loss 0.3153 F1 0.8783
+[ 108.4 menit]     epoch 18 latih loss 0.0063 | val loss 0.3512 F1 0.8788
+[ 108.6 menit]     epoch 19 latih loss 0.0076 | val loss 0.3439 F1 0.8892
+[ 108.6 menit]   lr 0.0005 lipatan 4
+[ 108.8 menit]     epoch 01 latih loss 1.6051 | val loss 1.4983 F1 0.5094
+[ 109.0 menit]     epoch 02 latih loss 0.5507 | val loss 1.0028 F1 0.6016
+[ 109.1 menit]     epoch 03 latih loss 0.3563 | val loss 0.7876 F1 0.6318
+[ 109.3 menit]     epoch 04 latih loss 0.2482 | val loss 0.8031 F1 0.5675
+[INFO] Unfreezing backbone layer: blocks.6. Adjusted learning rate to 0.00015
+[ 109.5 menit]     epoch 05 latih loss 0.1506 | val loss 0.7975 F1 0.5927
+[ 109.6 menit]     epoch 06 latih loss 0.0802 | val loss 0.7116 F1 0.5968
+[ 109.8 menit]     epoch 07 latih loss 0.0637 | val loss 0.7705 F1 0.6148
+[ 110.0 menit]     epoch 08 latih loss 0.0496 | val loss 0.7678 F1 0.6608
+[ 110.1 menit]     epoch 09 latih loss 0.0425 | val loss 0.6681 F1 0.7414
+[INFO] Unfreezing backbone layer: blocks.5. Adjusted learning rate to 5e-05
+[ 110.4 menit]     epoch 10 latih loss 0.0322 | val loss 0.6361 F1 0.7147
+[ 110.6 menit]     epoch 11 latih loss 0.0238 | val loss 0.6910 F1 0.6743
+[ 110.8 menit]     epoch 12 latih loss 0.0165 | val loss 0.8164 F1 0.6615
+[ 111.0 menit]     epoch 13 latih loss 0.0134 | val loss 0.7854 F1 0.6466
+[ 111.2 menit]     epoch 14 latih loss 0.0087 | val loss 0.8076 F1 0.6887
+[INFO] Unfreezing backbone layer: blocks.4. Adjusted learning rate to 1.5e-05
+[ 111.5 menit]     epoch 15 latih loss 0.0082 | val loss 0.7461 F1 0.6860
+[ 111.8 menit]     epoch 16 latih loss 0.0078 | val loss 0.7651 F1 0.7061
+[ 112.1 menit]     epoch 17 latih loss 0.0071 | val loss 0.6182 F1 0.6989
+[ 112.3 menit]     epoch 18 latih loss 0.0095 | val loss 0.5331 F1 0.7952
+[ 112.6 menit]     epoch 19 latih loss 0.0089 | val loss 0.6137 F1 0.6962
+[ 112.9 menit]     epoch 20 latih loss 0.0069 | val loss 0.5841 F1 0.7502
+[ 113.1 menit]     epoch 21 latih loss 0.0052 | val loss 0.5398 F1 0.7156
+[ 113.4 menit]     epoch 22 latih loss 0.0047 | val loss 0.4754 F1 0.7822
+[ 113.7 menit]     epoch 23 latih loss 0.0049 | val loss 0.6358 F1 0.6900
+[ 114.0 menit]     epoch 24 latih loss 0.0047 | val loss 0.5260 F1 0.6795
+[ 114.2 menit]     epoch 25 latih loss 0.0056 | val loss 0.6144 F1 0.7068
+[ 114.5 menit]     epoch 26 latih loss 0.0044 | val loss 0.5104 F1 0.7009
+[ 114.8 menit]     epoch 27 latih loss 0.0059 | val loss 0.5855 F1 0.6817
+[ 115.0 menit]     epoch 28 latih loss 0.0064 | val loss 0.5543 F1 0.6865
+[ 115.3 menit]     epoch 29 latih loss 0.0029 | val loss 0.5636 F1 0.6980
+[ 115.6 menit]     epoch 30 latih loss 0.0030 | val loss 0.5607 F1 0.6868
+[ 115.9 menit]     epoch 31 latih loss 0.0041 | val loss 0.4841 F1 0.7340
+[ 116.1 menit]     epoch 32 latih loss 0.0049 | val loss 0.5883 F1 0.7039
+[ 116.1 menit]   lr 0.0003 lipatan 0
+[ 116.3 menit]     epoch 01 latih loss 1.9464 | val loss 1.7846 F1 0.5497
+[ 116.4 menit]     epoch 02 latih loss 0.8573 | val loss 1.1272 F1 0.6136
+[ 116.6 menit]     epoch 03 latih loss 0.5128 | val loss 0.7753 F1 0.7069
+[ 116.7 menit]     epoch 04 latih loss 0.3544 | val loss 0.6785 F1 0.7103
+[INFO] Unfreezing backbone layer: blocks.6. Adjusted learning rate to 8.999999999999999e-05
+[ 116.9 menit]     epoch 05 latih loss 0.2041 | val loss 0.5131 F1 0.7548
+[ 117.0 menit]     epoch 06 latih loss 0.1405 | val loss 0.3643 F1 0.8206
+[ 117.2 menit]     epoch 07 latih loss 0.0968 | val loss 0.4250 F1 0.7719
+[ 117.3 menit]     epoch 08 latih loss 0.0734 | val loss 0.3152 F1 0.8347
+[ 117.5 menit]     epoch 09 latih loss 0.0613 | val loss 0.3536 F1 0.8336
+[INFO] Unfreezing backbone layer: blocks.5. Adjusted learning rate to 2.9999999999999997e-05
+[ 117.7 menit]     epoch 10 latih loss 0.0416 | val loss 0.3725 F1 0.8233
+[ 117.9 menit]     epoch 11 latih loss 0.0331 | val loss 0.3344 F1 0.8320
+[ 118.1 menit]     epoch 12 latih loss 0.0258 | val loss 0.3231 F1 0.8430
+[ 118.3 menit]     epoch 13 latih loss 0.0221 | val loss 0.3344 F1 0.8446
+[ 118.5 menit]     epoch 14 latih loss 0.0205 | val loss 0.3078 F1 0.8166
+[INFO] Unfreezing backbone layer: blocks.4. Adjusted learning rate to 8.999999999999999e-06
+[ 118.7 menit]     epoch 15 latih loss 0.0185 | val loss 0.2929 F1 0.8144
+[ 119.0 menit]     epoch 16 latih loss 0.0174 | val loss 0.3151 F1 0.8405
+[ 119.2 menit]     epoch 17 latih loss 0.0167 | val loss 0.3200 F1 0.8138
+[ 119.5 menit]     epoch 18 latih loss 0.0133 | val loss 0.3195 F1 0.8176
+[ 119.7 menit]     epoch 19 latih loss 0.0144 | val loss 0.2554 F1 0.8475
+[ 119.9 menit]     epoch 20 latih loss 0.0088 | val loss 0.2906 F1 0.8417
+[ 120.2 menit]     epoch 21 latih loss 0.0121 | val loss 0.3059 F1 0.8285
+[ 120.4 menit]     epoch 22 latih loss 0.0101 | val loss 0.2638 F1 0.8136
+[ 120.7 menit]     epoch 23 latih loss 0.0095 | val loss 0.2667 F1 0.8254
+[ 120.9 menit]     epoch 24 latih loss 0.0088 | val loss 0.2705 F1 0.8254
+[ 121.1 menit]     epoch 25 latih loss 0.0099 | val loss 0.2841 F1 0.8254
+[ 121.4 menit]     epoch 26 latih loss 0.0106 | val loss 0.2990 F1 0.8410
+[ 121.6 menit]     epoch 27 latih loss 0.0064 | val loss 0.2777 F1 0.8327
+[ 121.9 menit]     epoch 28 latih loss 0.0064 | val loss 0.3143 F1 0.8337
+[ 122.1 menit]     epoch 29 latih loss 0.0076 | val loss 0.2702 F1 0.8254
+[ 122.1 menit]   lr 0.0003 lipatan 1
+[ 122.3 menit]     epoch 01 latih loss 2.0153 | val loss 1.8378 F1 0.5182
+[ 122.4 menit]     epoch 02 latih loss 0.8866 | val loss 1.2093 F1 0.6582
+[ 122.5 menit]     epoch 03 latih loss 0.5005 | val loss 0.8752 F1 0.7673
+[ 122.7 menit]     epoch 04 latih loss 0.3652 | val loss 0.8031 F1 0.7543
+[INFO] Unfreezing backbone layer: blocks.6. Adjusted learning rate to 8.999999999999999e-05
+[ 122.8 menit]     epoch 05 latih loss 0.2141 | val loss 0.5943 F1 0.8407
+[ 123.0 menit]     epoch 06 latih loss 0.1290 | val loss 0.6329 F1 0.8029
+[ 123.1 menit]     epoch 07 latih loss 0.0961 | val loss 0.5712 F1 0.8223
+[ 123.3 menit]     epoch 08 latih loss 0.0675 | val loss 0.5605 F1 0.8398
+[ 123.4 menit]     epoch 09 latih loss 0.0550 | val loss 0.5208 F1 0.8323
+[INFO] Unfreezing backbone layer: blocks.5. Adjusted learning rate to 2.9999999999999997e-05
+[ 123.6 menit]     epoch 10 latih loss 0.0449 | val loss 0.5859 F1 0.8112
+[ 123.8 menit]     epoch 11 latih loss 0.0388 | val loss 0.5368 F1 0.8101
+[ 124.0 menit]     epoch 12 latih loss 0.0334 | val loss 0.5340 F1 0.8183
+[ 124.2 menit]     epoch 13 latih loss 0.0205 | val loss 0.5020 F1 0.8660
+[ 124.4 menit]     epoch 14 latih loss 0.0181 | val loss 0.5011 F1 0.8797
+[INFO] Unfreezing backbone layer: blocks.4. Adjusted learning rate to 8.999999999999999e-06
+[ 124.7 menit]     epoch 15 latih loss 0.0202 | val loss 0.5710 F1 0.8663
+[ 124.9 menit]     epoch 16 latih loss 0.0154 | val loss 0.4911 F1 0.8659
+[ 125.1 menit]     epoch 17 latih loss 0.0145 | val loss 0.5130 F1 0.8217
+[ 125.4 menit]     epoch 18 latih loss 0.0129 | val loss 0.5477 F1 0.8199
+[ 125.6 menit]     epoch 19 latih loss 0.0120 | val loss 0.5315 F1 0.8458
+[ 125.8 menit]     epoch 20 latih loss 0.0115 | val loss 0.5378 F1 0.8744
+[ 126.1 menit]     epoch 21 latih loss 0.0099 | val loss 0.5604 F1 0.8500
+[ 126.3 menit]     epoch 22 latih loss 0.0098 | val loss 0.5672 F1 0.8624
+[ 126.6 menit]     epoch 23 latih loss 0.0088 | val loss 0.5153 F1 0.8820
+[ 126.8 menit]     epoch 24 latih loss 0.0088 | val loss 0.5362 F1 0.8544
+[ 127.0 menit]     epoch 25 latih loss 0.0086 | val loss 0.5895 F1 0.8581
+[ 127.3 menit]     epoch 26 latih loss 0.0094 | val loss 0.6039 F1 0.8439
+[ 127.3 menit]   lr 0.0003 lipatan 2
+[ 127.5 menit]     epoch 01 latih loss 1.9144 | val loss 1.7668 F1 0.5020
+[ 127.6 menit]     epoch 02 latih loss 0.7787 | val loss 1.1204 F1 0.6434
+[ 127.8 menit]     epoch 03 latih loss 0.4483 | val loss 1.0967 F1 0.6098
+[ 127.9 menit]     epoch 04 latih loss 0.3225 | val loss 0.9602 F1 0.6016
+[INFO] Unfreezing backbone layer: blocks.6. Adjusted learning rate to 8.999999999999999e-05
+[ 128.1 menit]     epoch 05 latih loss 0.1869 | val loss 0.9368 F1 0.6858
+[ 128.2 menit]     epoch 06 latih loss 0.1178 | val loss 1.1176 F1 0.6272
+[ 128.4 menit]     epoch 07 latih loss 0.0841 | val loss 1.0354 F1 0.6743
+[ 128.6 menit]     epoch 08 latih loss 0.0606 | val loss 1.0380 F1 0.6666
+[ 128.7 menit]     epoch 09 latih loss 0.0507 | val loss 1.0316 F1 0.6597
+[INFO] Unfreezing backbone layer: blocks.5. Adjusted learning rate to 2.9999999999999997e-05
+[ 128.9 menit]     epoch 10 latih loss 0.0347 | val loss 1.0688 F1 0.6436
+[ 129.1 menit]     epoch 11 latih loss 0.0239 | val loss 1.0735 F1 0.6779
+[ 129.4 menit]     epoch 12 latih loss 0.0232 | val loss 1.0339 F1 0.7005
+[ 129.6 menit]     epoch 13 latih loss 0.0184 | val loss 1.0827 F1 0.6837
+[ 129.8 menit]     epoch 14 latih loss 0.0168 | val loss 1.1774 F1 0.6602
+[INFO] Unfreezing backbone layer: blocks.4. Adjusted learning rate to 8.999999999999999e-06
+[ 130.0 menit]     epoch 15 latih loss 0.0144 | val loss 1.1339 F1 0.6920
+[ 130.1 menit]   lr 0.0003 lipatan 3
+[ 130.2 menit]     epoch 01 latih loss 1.9425 | val loss 1.4930 F1 0.4342
+[ 130.4 menit]     epoch 02 latih loss 0.7975 | val loss 0.8238 F1 0.6708
+[ 130.5 menit]     epoch 03 latih loss 0.4816 | val loss 0.6285 F1 0.7413
+[ 130.7 menit]     epoch 04 latih loss 0.3508 | val loss 0.5841 F1 0.7676
+[INFO] Unfreezing backbone layer: blocks.6. Adjusted learning rate to 8.999999999999999e-05
+[ 130.8 menit]     epoch 05 latih loss 0.2010 | val loss 0.4107 F1 0.8281
+[ 131.0 menit]     epoch 06 latih loss 0.1276 | val loss 0.2884 F1 0.8847
+[ 131.1 menit]     epoch 07 latih loss 0.0987 | val loss 0.3308 F1 0.8429
+[ 131.3 menit]     epoch 08 latih loss 0.0773 | val loss 0.2966 F1 0.8434
+[ 131.5 menit]     epoch 09 latih loss 0.0513 | val loss 0.2434 F1 0.8900
+[INFO] Unfreezing backbone layer: blocks.5. Adjusted learning rate to 2.9999999999999997e-05
+[ 131.7 menit]     epoch 10 latih loss 0.0412 | val loss 0.2836 F1 0.8766
+[ 131.9 menit]     epoch 11 latih loss 0.0339 | val loss 0.2932 F1 0.8690
+[ 132.1 menit]     epoch 12 latih loss 0.0256 | val loss 0.3195 F1 0.8662
+[ 132.3 menit]     epoch 13 latih loss 0.0220 | val loss 0.2875 F1 0.8774
+[ 132.5 menit]     epoch 14 latih loss 0.0177 | val loss 0.3074 F1 0.8766
+[INFO] Unfreezing backbone layer: blocks.4. Adjusted learning rate to 8.999999999999999e-06
+[ 132.8 menit]     epoch 15 latih loss 0.0147 | val loss 0.3039 F1 0.8883
+[ 133.0 menit]     epoch 16 latih loss 0.0138 | val loss 0.2917 F1 0.9032
+[ 133.3 menit]     epoch 17 latih loss 0.0151 | val loss 0.2778 F1 0.8988
+[ 133.6 menit]     epoch 18 latih loss 0.0121 | val loss 0.3125 F1 0.8662
+[ 133.8 menit]     epoch 19 latih loss 0.0138 | val loss 0.3127 F1 0.8832
+[ 133.8 menit]   lr 0.0003 lipatan 4
+[ 134.0 menit]     epoch 01 latih loss 1.9109 | val loss 1.7934 F1 0.4189
+[ 134.1 menit]     epoch 02 latih loss 0.7948 | val loss 1.1864 F1 0.5248
+[ 134.3 menit]     epoch 03 latih loss 0.4893 | val loss 0.9505 F1 0.6111
+[ 134.5 menit]     epoch 04 latih loss 0.3380 | val loss 0.8674 F1 0.6106
+[INFO] Unfreezing backbone layer: blocks.6. Adjusted learning rate to 8.999999999999999e-05
+[ 134.6 menit]     epoch 05 latih loss 0.2120 | val loss 0.8092 F1 0.6128
+[ 134.8 menit]     epoch 06 latih loss 0.1234 | val loss 0.6483 F1 0.6426
+[ 135.0 menit]     epoch 07 latih loss 0.0928 | val loss 0.6467 F1 0.6904
+[ 135.1 menit]     epoch 08 latih loss 0.0735 | val loss 0.7008 F1 0.6660
+[ 135.3 menit]     epoch 09 latih loss 0.0620 | val loss 0.5942 F1 0.6847
+[INFO] Unfreezing backbone layer: blocks.5. Adjusted learning rate to 2.9999999999999997e-05
+[ 135.5 menit]     epoch 10 latih loss 0.0463 | val loss 0.5572 F1 0.6715
+[ 135.7 menit]     epoch 11 latih loss 0.0354 | val loss 0.6279 F1 0.6753
+[ 136.0 menit]     epoch 12 latih loss 0.0277 | val loss 0.6919 F1 0.6724
+[ 136.2 menit]     epoch 13 latih loss 0.0225 | val loss 0.6869 F1 0.6648
+[ 136.4 menit]     epoch 14 latih loss 0.0155 | val loss 0.6522 F1 0.6945
+[INFO] Unfreezing backbone layer: blocks.4. Adjusted learning rate to 8.999999999999999e-06
+[ 136.7 menit]     epoch 15 latih loss 0.0141 | val loss 0.6536 F1 0.6940
+[ 137.0 menit]     epoch 16 latih loss 0.0136 | val loss 0.6965 F1 0.6748
+[ 137.2 menit]     epoch 17 latih loss 0.0140 | val loss 0.5921 F1 0.6804
+[ 137.5 menit]     epoch 18 latih loss 0.0152 | val loss 0.5230 F1 0.7278
+[ 137.8 menit]     epoch 19 latih loss 0.0141 | val loss 0.5805 F1 0.6957
+[ 138.0 menit]     epoch 20 latih loss 0.0119 | val loss 0.5929 F1 0.7101
+[ 138.3 menit]     epoch 21 latih loss 0.0089 | val loss 0.5694 F1 0.7107
+[ 138.6 menit]     epoch 22 latih loss 0.0092 | val loss 0.5002 F1 0.7264
+[ 138.9 menit]     epoch 23 latih loss 0.0087 | val loss 0.6348 F1 0.6742
+[ 139.1 menit]     epoch 24 latih loss 0.0082 | val loss 0.5129 F1 0.6720
+[ 139.4 menit]     epoch 25 latih loss 0.0097 | val loss 0.5998 F1 0.6938
+[ 139.7 menit]     epoch 26 latih loss 0.0083 | val loss 0.5239 F1 0.6867
+[ 139.9 menit]     epoch 27 latih loss 0.0092 | val loss 0.5957 F1 0.6913
+[ 140.2 menit]     epoch 28 latih loss 0.0108 | val loss 0.5764 F1 0.6808
+[ 140.5 menit]     epoch 29 latih loss 0.0061 | val loss 0.6076 F1 0.6798
+[ 140.7 menit]     epoch 30 latih loss 0.0054 | val loss 0.5789 F1 0.6715
+[ 141.0 menit]     epoch 31 latih loss 0.0080 | val loss 0.5105 F1 0.7384
+[ 141.3 menit]     epoch 32 latih loss 0.0085 | val loss 0.5954 F1 0.7097
+[ 141.3 menit]   lr 0.0001 lipatan 0
+[ 141.4 menit]     epoch 01 latih loss 2.5068 | val loss 2.5154 F1 0.3759
+[ 141.6 menit]     epoch 02 latih loss 1.7806 | val loss 2.0822 F1 0.3991
+[ 141.7 menit]     epoch 03 latih loss 1.2554 | val loss 1.7251 F1 0.5064
+[ 141.9 menit]     epoch 04 latih loss 0.9229 | val loss 1.4591 F1 0.5330
+[INFO] Unfreezing backbone layer: blocks.6. Adjusted learning rate to 3e-05
+[ 142.0 menit]     epoch 05 latih loss 0.6470 | val loss 1.0950 F1 0.6423
+[ 142.2 menit]     epoch 06 latih loss 0.4902 | val loss 0.8664 F1 0.7140
+[ 142.3 menit]     epoch 07 latih loss 0.3780 | val loss 0.7431 F1 0.7266
+[ 142.5 menit]     epoch 08 latih loss 0.2952 | val loss 0.5745 F1 0.7924
+[ 142.6 menit]     epoch 09 latih loss 0.2365 | val loss 0.5539 F1 0.7824
+[INFO] Unfreezing backbone layer: blocks.5. Adjusted learning rate to 1e-05
+[ 142.8 menit]     epoch 10 latih loss 0.1830 | val loss 0.5218 F1 0.8067
+[ 143.0 menit]     epoch 11 latih loss 0.1564 | val loss 0.4791 F1 0.7994
+[ 143.2 menit]     epoch 12 latih loss 0.1317 | val loss 0.4405 F1 0.8130
+[ 143.4 menit]     epoch 13 latih loss 0.1127 | val loss 0.4396 F1 0.7930
+[ 143.6 menit]     epoch 14 latih loss 0.1046 | val loss 0.4000 F1 0.7733
+[INFO] Unfreezing backbone layer: blocks.4. Adjusted learning rate to 3e-06
+[ 143.9 menit]     epoch 15 latih loss 0.0949 | val loss 0.3929 F1 0.7788
+[ 144.1 menit]     epoch 16 latih loss 0.0892 | val loss 0.3956 F1 0.7658
+[ 144.4 menit]     epoch 17 latih loss 0.0842 | val loss 0.3909 F1 0.7810
+[ 144.6 menit]     epoch 18 latih loss 0.0795 | val loss 0.3828 F1 0.7874
+[ 144.9 menit]     epoch 19 latih loss 0.0748 | val loss 0.3351 F1 0.8286
+[ 145.1 menit]     epoch 20 latih loss 0.0645 | val loss 0.3670 F1 0.7950
+[ 145.3 menit]     epoch 21 latih loss 0.0665 | val loss 0.3722 F1 0.8004
+[ 145.6 menit]     epoch 22 latih loss 0.0613 | val loss 0.3477 F1 0.7928
+[ 145.8 menit]     epoch 23 latih loss 0.0621 | val loss 0.3314 F1 0.8153
+[ 146.1 menit]     epoch 24 latih loss 0.0573 | val loss 0.3401 F1 0.7886
+[ 146.3 menit]     epoch 25 latih loss 0.0566 | val loss 0.3351 F1 0.8032
+[ 146.6 menit]     epoch 26 latih loss 0.0555 | val loss 0.3547 F1 0.8017
+[ 146.8 menit]     epoch 27 latih loss 0.0460 | val loss 0.3344 F1 0.7889
+[ 147.0 menit]     epoch 28 latih loss 0.0460 | val loss 0.3461 F1 0.8020
+[ 147.3 menit]     epoch 29 latih loss 0.0463 | val loss 0.3191 F1 0.7875
+[ 147.5 menit]     epoch 30 latih loss 0.0435 | val loss 0.3302 F1 0.8100
+[ 147.8 menit]     epoch 31 latih loss 0.0441 | val loss 0.3009 F1 0.7972
+[ 148.0 menit]     epoch 32 latih loss 0.0430 | val loss 0.3120 F1 0.8129
+[ 148.3 menit]     epoch 33 latih loss 0.0374 | val loss 0.3362 F1 0.7831
+[ 148.5 menit]     epoch 34 latih loss 0.0399 | val loss 0.3240 F1 0.7917
+[ 148.8 menit]     epoch 35 latih loss 0.0355 | val loss 0.3065 F1 0.7809
+[ 149.0 menit]     epoch 36 latih loss 0.0350 | val loss 0.3071 F1 0.8191
+[ 149.2 menit]     epoch 37 latih loss 0.0299 | val loss 0.2828 F1 0.8286
+[ 149.5 menit]     epoch 38 latih loss 0.0301 | val loss 0.2948 F1 0.8052
+[ 149.7 menit]     epoch 39 latih loss 0.0304 | val loss 0.2895 F1 0.8250
+[ 150.0 menit]     epoch 40 latih loss 0.0301 | val loss 0.2804 F1 0.8136
+[ 150.0 menit]   lr 0.0001 lipatan 1
+[ 150.1 menit]     epoch 01 latih loss 2.5453 | val loss 2.5394 F1 0.1943
+[ 150.3 menit]     epoch 02 latih loss 1.8423 | val loss 2.1050 F1 0.3969
+[ 150.4 menit]     epoch 03 latih loss 1.2943 | val loss 1.7217 F1 0.5683
+[ 150.5 menit]     epoch 04 latih loss 0.9669 | val loss 1.4653 F1 0.5713
+[INFO] Unfreezing backbone layer: blocks.6. Adjusted learning rate to 3e-05
+[ 150.7 menit]     epoch 05 latih loss 0.6660 | val loss 1.1024 F1 0.6888
+[ 150.8 menit]     epoch 06 latih loss 0.4800 | val loss 0.9726 F1 0.7179
+[ 151.0 menit]     epoch 07 latih loss 0.3683 | val loss 0.8265 F1 0.7796
+[ 151.2 menit]     epoch 08 latih loss 0.2806 | val loss 0.7553 F1 0.7828
+[ 151.3 menit]     epoch 09 latih loss 0.2356 | val loss 0.6896 F1 0.8093
+[INFO] Unfreezing backbone layer: blocks.5. Adjusted learning rate to 1e-05
+[ 151.5 menit]     epoch 10 latih loss 0.1872 | val loss 0.6841 F1 0.7840
+[ 151.7 menit]     epoch 11 latih loss 0.1541 | val loss 0.6315 F1 0.7995
+[ 151.9 menit]     epoch 12 latih loss 0.1383 | val loss 0.5929 F1 0.7878
+[ 152.1 menit]     epoch 13 latih loss 0.1086 | val loss 0.5493 F1 0.8060
+[ 152.3 menit]     epoch 14 latih loss 0.0970 | val loss 0.5264 F1 0.8414
+[INFO] Unfreezing backbone layer: blocks.4. Adjusted learning rate to 3e-06
+[ 152.5 menit]     epoch 15 latih loss 0.0909 | val loss 0.5703 F1 0.8121
+[ 152.8 menit]     epoch 16 latih loss 0.0791 | val loss 0.5063 F1 0.8344
+[ 153.0 menit]     epoch 17 latih loss 0.0751 | val loss 0.5126 F1 0.7906
+[ 153.3 menit]     epoch 18 latih loss 0.0758 | val loss 0.5477 F1 0.7730
+[ 153.5 menit]     epoch 19 latih loss 0.0742 | val loss 0.5098 F1 0.8250
+[ 153.7 menit]     epoch 20 latih loss 0.0693 | val loss 0.5099 F1 0.8393
+[ 154.0 menit]     epoch 21 latih loss 0.0626 | val loss 0.5240 F1 0.8242
+[ 154.2 menit]     epoch 22 latih loss 0.0619 | val loss 0.5237 F1 0.8242
+[ 154.5 menit]     epoch 23 latih loss 0.0574 | val loss 0.4832 F1 0.8390
+[ 154.7 menit]     epoch 24 latih loss 0.0554 | val loss 0.4993 F1 0.8204
+[ 154.9 menit]     epoch 25 latih loss 0.0570 | val loss 0.5201 F1 0.8252
+[ 155.2 menit]     epoch 26 latih loss 0.0593 | val loss 0.5325 F1 0.8068
+[ 155.4 menit]     epoch 27 latih loss 0.0506 | val loss 0.5259 F1 0.8277
+[ 155.7 menit]     epoch 28 latih loss 0.0521 | val loss 0.4984 F1 0.8502
+[ 155.9 menit]     epoch 29 latih loss 0.0488 | val loss 0.4625 F1 0.8544
+[ 156.1 menit]     epoch 30 latih loss 0.0562 | val loss 0.5060 F1 0.8264
+[ 156.4 menit]     epoch 31 latih loss 0.0518 | val loss 0.5127 F1 0.8276
+[ 156.6 menit]     epoch 32 latih loss 0.0512 | val loss 0.5064 F1 0.8307
+[ 156.9 menit]     epoch 33 latih loss 0.0480 | val loss 0.4944 F1 0.8290
+[ 157.1 menit]     epoch 34 latih loss 0.0443 | val loss 0.5060 F1 0.8117
+[ 157.3 menit]     epoch 35 latih loss 0.0436 | val loss 0.4875 F1 0.8353
+[ 157.6 menit]     epoch 36 latih loss 0.0499 | val loss 0.5117 F1 0.8281
+[ 157.8 menit]     epoch 37 latih loss 0.0449 | val loss 0.5052 F1 0.8210
+[ 158.1 menit]     epoch 38 latih loss 0.0439 | val loss 0.4830 F1 0.8265
+[ 158.3 menit]     epoch 39 latih loss 0.0432 | val loss 0.4931 F1 0.8147
+[ 158.3 menit]   lr 0.0001 lipatan 2
+[ 158.5 menit]     epoch 01 latih loss 2.4942 | val loss 2.4966 F1 0.3559
+[ 158.6 menit]     epoch 02 latih loss 1.7321 | val loss 2.0113 F1 0.4919
+[ 158.8 menit]     epoch 03 latih loss 1.1923 | val loss 1.6239 F1 0.5831
+[ 158.9 menit]     epoch 04 latih loss 0.8665 | val loss 1.3417 F1 0.5872
+[INFO] Unfreezing backbone layer: blocks.6. Adjusted learning rate to 3e-05
+[ 159.1 menit]     epoch 05 latih loss 0.5981 | val loss 1.1307 F1 0.6481
+[ 159.3 menit]     epoch 06 latih loss 0.4202 | val loss 1.0095 F1 0.6670
+[ 159.4 menit]     epoch 07 latih loss 0.3191 | val loss 0.9352 F1 0.6898
+[ 159.6 menit]     epoch 08 latih loss 0.2440 | val loss 0.9003 F1 0.7009
+[ 159.7 menit]     epoch 09 latih loss 0.1945 | val loss 0.8836 F1 0.6661
+[INFO] Unfreezing backbone layer: blocks.5. Adjusted learning rate to 1e-05
+[ 160.0 menit]     epoch 10 latih loss 0.1521 | val loss 0.8111 F1 0.6831
+[ 160.2 menit]     epoch 11 latih loss 0.1243 | val loss 0.8353 F1 0.6766
+[ 160.4 menit]     epoch 12 latih loss 0.1105 | val loss 0.8094 F1 0.6802
+[ 160.6 menit]     epoch 13 latih loss 0.0935 | val loss 0.7936 F1 0.6812
+[ 160.8 menit]     epoch 14 latih loss 0.0784 | val loss 0.8596 F1 0.6704
+[INFO] Unfreezing backbone layer: blocks.4. Adjusted learning rate to 3e-06
+[ 161.1 menit]     epoch 15 latih loss 0.0762 | val loss 0.8249 F1 0.6799
+[ 161.3 menit]     epoch 16 latih loss 0.0683 | val loss 0.7819 F1 0.7001
+[ 161.6 menit]     epoch 17 latih loss 0.0671 | val loss 0.8358 F1 0.6662
+[ 161.9 menit]     epoch 18 latih loss 0.0634 | val loss 0.8720 F1 0.6778
+[ 162.1 menit]     epoch 19 latih loss 0.0605 | val loss 0.8576 F1 0.6710
+[ 162.4 menit]     epoch 20 latih loss 0.0559 | val loss 0.9154 F1 0.6550
+[ 162.7 menit]     epoch 21 latih loss 0.0521 | val loss 0.8801 F1 0.6684
+[ 162.9 menit]     epoch 22 latih loss 0.0491 | val loss 0.8072 F1 0.6742
+[ 163.2 menit]     epoch 23 latih loss 0.0458 | val loss 0.7882 F1 0.6840
+[ 163.4 menit]     epoch 24 latih loss 0.0514 | val loss 0.8843 F1 0.6807
+[ 163.7 menit]     epoch 25 latih loss 0.0491 | val loss 0.8714 F1 0.6857
+[ 164.0 menit]     epoch 26 latih loss 0.0400 | val loss 0.9100 F1 0.6666
+[ 164.0 menit]   lr 0.0001 lipatan 3
+[ 164.1 menit]     epoch 01 latih loss 2.5075 | val loss 2.3584 F1 0.3489
+[ 164.3 menit]     epoch 02 latih loss 1.7429 | val loss 1.7718 F1 0.4916
+[ 164.4 menit]     epoch 03 latih loss 1.2233 | val loss 1.3632 F1 0.5882
+[ 164.6 menit]     epoch 04 latih loss 0.9124 | val loss 1.1033 F1 0.5988
+[INFO] Unfreezing backbone layer: blocks.6. Adjusted learning rate to 3e-05
+[ 164.7 menit]     epoch 05 latih loss 0.6282 | val loss 0.7961 F1 0.7167
+[ 164.9 menit]     epoch 06 latih loss 0.4551 | val loss 0.6018 F1 0.8092
+[ 165.1 menit]     epoch 07 latih loss 0.3574 | val loss 0.5126 F1 0.7958
+[ 165.2 menit]     epoch 08 latih loss 0.2839 | val loss 0.4407 F1 0.8402
+[ 165.4 menit]     epoch 09 latih loss 0.2151 | val loss 0.4074 F1 0.8547
+[INFO] Unfreezing backbone layer: blocks.5. Adjusted learning rate to 1e-05
+[ 165.6 menit]     epoch 10 latih loss 0.1798 | val loss 0.3601 F1 0.8690
+[ 165.8 menit]     epoch 11 latih loss 0.1480 | val loss 0.3409 F1 0.8567
+[ 166.0 menit]     epoch 12 latih loss 0.1279 | val loss 0.3318 F1 0.8651
+[ 166.2 menit]     epoch 13 latih loss 0.1081 | val loss 0.2930 F1 0.8857
+[ 166.4 menit]     epoch 14 latih loss 0.0944 | val loss 0.2869 F1 0.8581
+[INFO] Unfreezing backbone layer: blocks.4. Adjusted learning rate to 3e-06
+[ 166.7 menit]     epoch 15 latih loss 0.0865 | val loss 0.2972 F1 0.8682
+[ 167.0 menit]     epoch 16 latih loss 0.0796 | val loss 0.2924 F1 0.8682
+[ 167.2 menit]     epoch 17 latih loss 0.0742 | val loss 0.2617 F1 0.8928
+[ 167.5 menit]     epoch 18 latih loss 0.0692 | val loss 0.2713 F1 0.8862
+[ 167.7 menit]     epoch 19 latih loss 0.0712 | val loss 0.2734 F1 0.8907
+[ 168.0 menit]     epoch 20 latih loss 0.0677 | val loss 0.2689 F1 0.8864
+[ 168.3 menit]     epoch 21 latih loss 0.0635 | val loss 0.2638 F1 0.8857
+[ 168.5 menit]     epoch 22 latih loss 0.0597 | val loss 0.2672 F1 0.8740
+[ 168.8 menit]     epoch 23 latih loss 0.0542 | val loss 0.2574 F1 0.8857
+[ 169.0 menit]     epoch 24 latih loss 0.0526 | val loss 0.2733 F1 0.8876
+[ 169.3 menit]     epoch 25 latih loss 0.0529 | val loss 0.2823 F1 0.8780
+[ 169.5 menit]     epoch 26 latih loss 0.0454 | val loss 0.2366 F1 0.9029
+[ 169.8 menit]     epoch 27 latih loss 0.0464 | val loss 0.2506 F1 0.8988
+[ 170.1 menit]     epoch 28 latih loss 0.0439 | val loss 0.2384 F1 0.8971
+[ 170.3 menit]     epoch 29 latih loss 0.0411 | val loss 0.2272 F1 0.9095
+[ 170.6 menit]     epoch 30 latih loss 0.0431 | val loss 0.2862 F1 0.8733
+[ 170.8 menit]     epoch 31 latih loss 0.0425 | val loss 0.2407 F1 0.8963
+[ 171.1 menit]     epoch 32 latih loss 0.0376 | val loss 0.2505 F1 0.8831
+[ 171.3 menit]     epoch 33 latih loss 0.0350 | val loss 0.2470 F1 0.8722
+[ 171.6 menit]     epoch 34 latih loss 0.0334 | val loss 0.2264 F1 0.8938
+[ 171.9 menit]     epoch 35 latih loss 0.0315 | val loss 0.2470 F1 0.8829
+[ 172.1 menit]     epoch 36 latih loss 0.0328 | val loss 0.2190 F1 0.9138
+[ 172.4 menit]     epoch 37 latih loss 0.0330 | val loss 0.2405 F1 0.8955
+[ 172.6 menit]     epoch 38 latih loss 0.0312 | val loss 0.2328 F1 0.9095
+[ 172.9 menit]     epoch 39 latih loss 0.0302 | val loss 0.2500 F1 0.8955
+[ 173.2 menit]     epoch 40 latih loss 0.0287 | val loss 0.2240 F1 0.9004
+[ 173.2 menit]   lr 0.0001 lipatan 4
+[ 173.3 menit]     epoch 01 latih loss 2.4863 | val loss 2.5480 F1 0.3371
+[ 173.5 menit]     epoch 02 latih loss 1.7267 | val loss 2.0431 F1 0.3925
+[ 173.6 menit]     epoch 03 latih loss 1.2149 | val loss 1.7060 F1 0.3860
+[ 173.8 menit]     epoch 04 latih loss 0.8850 | val loss 1.4254 F1 0.5072
+[INFO] Unfreezing backbone layer: blocks.6. Adjusted learning rate to 3e-05
+[ 174.0 menit]     epoch 05 latih loss 0.6184 | val loss 1.1706 F1 0.5561
+[ 174.1 menit]     epoch 06 latih loss 0.4394 | val loss 0.9796 F1 0.6310
+[ 174.3 menit]     epoch 07 latih loss 0.3383 | val loss 0.8779 F1 0.6178
+[ 174.5 menit]     epoch 08 latih loss 0.2705 | val loss 0.8295 F1 0.6220
+[ 174.6 menit]     epoch 09 latih loss 0.2250 | val loss 0.7260 F1 0.6927
+[INFO] Unfreezing backbone layer: blocks.5. Adjusted learning rate to 1e-05
+[ 174.9 menit]     epoch 10 latih loss 0.1799 | val loss 0.6873 F1 0.7019
+[ 175.1 menit]     epoch 11 latih loss 0.1428 | val loss 0.6761 F1 0.7180
+[ 175.3 menit]     epoch 12 latih loss 0.1274 | val loss 0.6886 F1 0.7080
+[ 175.5 menit]     epoch 13 latih loss 0.1074 | val loss 0.6273 F1 0.6942
+[ 175.8 menit]     epoch 14 latih loss 0.0847 | val loss 0.5899 F1 0.7151
+[INFO] Unfreezing backbone layer: blocks.4. Adjusted learning rate to 3e-06
+[ 176.0 menit]     epoch 15 latih loss 0.0777 | val loss 0.5959 F1 0.6903
+[ 176.3 menit]     epoch 16 latih loss 0.0737 | val loss 0.6124 F1 0.6873
+[ 176.6 menit]     epoch 17 latih loss 0.0755 | val loss 0.5376 F1 0.7157
+[ 176.8 menit]     epoch 18 latih loss 0.0714 | val loss 0.5211 F1 0.7270
+[ 177.1 menit]     epoch 19 latih loss 0.0679 | val loss 0.5182 F1 0.7187
+[ 177.4 menit]     epoch 20 latih loss 0.0654 | val loss 0.5485 F1 0.7007
+[ 177.7 menit]     epoch 21 latih loss 0.0552 | val loss 0.5586 F1 0.6970
+[ 177.9 menit]     epoch 22 latih loss 0.0555 | val loss 0.5129 F1 0.7222
+[ 178.2 menit]     epoch 23 latih loss 0.0483 | val loss 0.6123 F1 0.6881
+[ 178.5 menit]     epoch 24 latih loss 0.0529 | val loss 0.5173 F1 0.7042
+[ 178.8 menit]     epoch 25 latih loss 0.0497 | val loss 0.5532 F1 0.7158
+[ 179.0 menit]     epoch 26 latih loss 0.0493 | val loss 0.5259 F1 0.7128
+[ 179.3 menit]     epoch 27 latih loss 0.0443 | val loss 0.5644 F1 0.7256
+[ 179.6 menit]     epoch 28 latih loss 0.0470 | val loss 0.5508 F1 0.7131
+[ 179.8 menit]     epoch 29 latih loss 0.0394 | val loss 0.5772 F1 0.6881
+[ 180.1 menit]     epoch 30 latih loss 0.0363 | val loss 0.5629 F1 0.6856
+[ 180.4 menit]     epoch 31 latih loss 0.0420 | val loss 0.5114 F1 0.7270
+[ 180.7 menit]     epoch 32 latih loss 0.0406 | val loss 0.5419 F1 0.6941
+[ 180.9 menit]     epoch 33 latih loss 0.0373 | val loss 0.5548 F1 0.6855
+[ 181.2 menit]     epoch 34 latih loss 0.0363 | val loss 0.4921 F1 0.7617
+[ 181.5 menit]     epoch 35 latih loss 0.0412 | val loss 0.5855 F1 0.6701
+[ 181.7 menit]     epoch 36 latih loss 0.0366 | val loss 0.5254 F1 0.7205
+[ 182.0 menit]     epoch 37 latih loss 0.0365 | val loss 0.5525 F1 0.7226
+[ 182.3 menit]     epoch 38 latih loss 0.0355 | val loss 0.5022 F1 0.7309
+[ 182.6 menit]     epoch 39 latih loss 0.0395 | val loss 0.4779 F1 0.7315
+[ 182.8 menit]     epoch 40 latih loss 0.0343 | val loss 0.5000 F1 0.7315
+[ 182.8 menit]   terpilih lr 0.001, epoch akhir 11
+[ 182.8 menit] === EfficientNet-Lite0: pelatihan akhir, 5 seed ===
+[ 182.8 menit]   seed 101, 11 epoch
+[INFO] Unfreezing backbone layer: blocks.6. Adjusted learning rate to 0.0003
+[ 183.7 menit]     epoch 05 latih loss 0.1119
+[INFO] Unfreezing backbone layer: blocks.5. Adjusted learning rate to 0.0001
+[ 184.8 menit]     epoch 10 latih loss 0.0216
+[ 185.0 menit]     epoch 11 latih loss 0.0134
+[ 185.4 menit]   seed 101 selesai, akurasi uji 0.9321
+[ 185.4 menit]   seed 202, 11 epoch
+[INFO] Unfreezing backbone layer: blocks.6. Adjusted learning rate to 0.0003
+[ 186.3 menit]     epoch 05 latih loss 0.1225
+[INFO] Unfreezing backbone layer: blocks.5. Adjusted learning rate to 0.0001
+[ 187.3 menit]     epoch 10 latih loss 0.0206
+[ 187.6 menit]     epoch 11 latih loss 0.0160
+[ 187.9 menit]   seed 202 selesai, akurasi uji 0.9239
+[ 187.9 menit]   seed 303, 11 epoch
+[INFO] Unfreezing backbone layer: blocks.6. Adjusted learning rate to 0.0003
+[ 188.9 menit]     epoch 05 latih loss 0.1207
+[INFO] Unfreezing backbone layer: blocks.5. Adjusted learning rate to 0.0001
+[ 189.9 menit]     epoch 10 latih loss 0.0174
+[ 190.1 menit]     epoch 11 latih loss 0.0150
+[ 190.5 menit]   seed 303 selesai, akurasi uji 0.9076
+[ 190.5 menit]   seed 404, 11 epoch
+[INFO] Unfreezing backbone layer: blocks.6. Adjusted learning rate to 0.0003
+[ 191.4 menit]     epoch 05 latih loss 0.1207
+[INFO] Unfreezing backbone layer: blocks.5. Adjusted learning rate to 0.0001
+[ 192.4 menit]     epoch 10 latih loss 0.0187
+[ 192.7 menit]     epoch 11 latih loss 0.0134
+[ 193.0 menit]   seed 404 selesai, akurasi uji 0.9375
+[ 193.0 menit]   seed 505, 11 epoch
+[INFO] Unfreezing backbone layer: blocks.6. Adjusted learning rate to 0.0003
+[ 194.0 menit]     epoch 05 latih loss 0.1197
+[INFO] Unfreezing backbone layer: blocks.5. Adjusted learning rate to 0.0001
+[ 195.0 menit]     epoch 10 latih loss 0.0221
+[ 195.2 menit]     epoch 11 latih loss 0.0170
+[ 195.6 menit]   seed 505 selesai, akurasi uji 0.9484
+[ 195.6 menit] EVALUASI SELESAI. Jalankan: python analisis_final.py --gap 10

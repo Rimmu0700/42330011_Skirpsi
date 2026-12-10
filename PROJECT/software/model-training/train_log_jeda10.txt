@@ -1,0 +1,137 @@
+[AUTO-DETECT] Found weights file at: /home/rim/Gandiva-Protocol-main/PROJECT/software/model-training/weight/yolo11x_leaf.pt
+
+======================================================================
+[INFO] Initializing Training Phase for Architecture: MobileNetV3-Small
+[INFO] Mixed Precision: BF16 autocast (CUDA)
+======================================================================
+[INFO] Entering Epoch Iteration Loop. Target: 40 Epochs.
+[AUTO-DETECT] Found weights file at: /home/rim/Gandiva-Protocol-main/PROJECT/software/model-training/weight/yolo11x_leaf.pt
+[EPOCH 01/40] Train Loss: 1.7571 | Train Acc: 0.5472 | Val Loss: 1.6519 | Val Acc: 0.3790 | LR: 0.000500 | Time: 9.9s
+  -> [SAVE] Checkpoint updated. Best Validation Loss: 1.6519
+[EPOCH 02/40] Train Loss: 0.7768 | Train Acc: 0.7890 | Val Loss: 1.1512 | Val Acc: 0.6027 | LR: 0.000500 | Time: 6.4s
+  -> [SAVE] Checkpoint updated. Best Validation Loss: 1.1512
+[EPOCH 03/40] Train Loss: 0.5257 | Train Acc: 0.8482 | Val Loss: 0.9275 | Val Acc: 0.7169 | LR: 0.000500 | Time: 6.3s
+  -> [SAVE] Checkpoint updated. Best Validation Loss: 0.9275
+[EPOCH 04/40] Train Loss: 0.4322 | Train Acc: 0.8754 | Val Loss: 1.0965 | Val Acc: 0.6438 | LR: 0.000500 | Time: 6.4s
+[INFO] Unfreezing backbone layer: features.12. Adjusted learning rate to 0.00015
+[EPOCH 05/40] Train Loss: 0.3307 | Train Acc: 0.9095 | Val Loss: 0.8674 | Val Acc: 0.6758 | LR: 0.000150 | Time: 6.4s
+  -> [SAVE] Checkpoint updated. Best Validation Loss: 0.8674
+[EPOCH 06/40] Train Loss: 0.2874 | Train Acc: 0.9187 | Val Loss: 0.8502 | Val Acc: 0.6986 | LR: 0.000150 | Time: 6.3s
+  -> [SAVE] Checkpoint updated. Best Validation Loss: 0.8502
+[EPOCH 07/40] Train Loss: 0.2441 | Train Acc: 0.9290 | Val Loss: 0.8853 | Val Acc: 0.7123 | LR: 0.000150 | Time: 6.2s
+[EPOCH 08/40] Train Loss: 0.2265 | Train Acc: 0.9321 | Val Loss: 0.8339 | Val Acc: 0.7169 | LR: 0.000150 | Time: 6.3s
+  -> [SAVE] Checkpoint updated. Best Validation Loss: 0.8339
+[EPOCH 09/40] Train Loss: 0.2088 | Train Acc: 0.9416 | Val Loss: 0.8078 | Val Acc: 0.7306 | LR: 0.000150 | Time: 6.4s
+  -> [SAVE] Checkpoint updated. Best Validation Loss: 0.8078
+[INFO] Unfreezing backbone layer: features.11. Adjusted learning rate to 5e-05
+[EPOCH 10/40] Train Loss: 0.1756 | Train Acc: 0.9499 | Val Loss: 0.8107 | Val Acc: 0.7306 | LR: 0.000050 | Time: 6.4s
+[EPOCH 11/40] Train Loss: 0.1475 | Train Acc: 0.9571 | Val Loss: 0.7669 | Val Acc: 0.7534 | LR: 0.000050 | Time: 6.4s
+  -> [SAVE] Checkpoint updated. Best Validation Loss: 0.7669
+[EPOCH 12/40] Train Loss: 0.1352 | Train Acc: 0.9598 | Val Loss: 0.8149 | Val Acc: 0.7489 | LR: 0.000050 | Time: 6.4s
+[EPOCH 13/40] Train Loss: 0.1214 | Train Acc: 0.9606 | Val Loss: 0.8194 | Val Acc: 0.7352 | LR: 0.000050 | Time: 6.4s
+[EPOCH 14/40] Train Loss: 0.1029 | Train Acc: 0.9715 | Val Loss: 0.8209 | Val Acc: 0.7260 | LR: 0.000050 | Time: 6.4s
+[INFO] Unfreezing backbone layer: features.10. Adjusted learning rate to 1.5e-05
+[EPOCH 15/40] Train Loss: 0.1003 | Train Acc: 0.9691 | Val Loss: 0.7964 | Val Acc: 0.7397 | LR: 0.000015 | Time: 6.5s
+[EPOCH 16/40] Train Loss: 0.0877 | Train Acc: 0.9738 | Val Loss: 0.7857 | Val Acc: 0.7489 | LR: 0.000015 | Time: 6.4s
+[EPOCH 17/40] Train Loss: 0.0790 | Train Acc: 0.9775 | Val Loss: 0.7739 | Val Acc: 0.7671 | LR: 0.000015 | Time: 6.6s
+[EPOCH 18/40] Train Loss: 0.0806 | Train Acc: 0.9753 | Val Loss: 0.7803 | Val Acc: 0.7580 | LR: 0.000015 | Time: 6.5s
+[EPOCH 19/40] Train Loss: 0.0800 | Train Acc: 0.9763 | Val Loss: 0.7954 | Val Acc: 0.7626 | LR: 0.000015 | Time: 6.5s
+[EPOCH 20/40] Train Loss: 0.0702 | Train Acc: 0.9802 | Val Loss: 0.7958 | Val Acc: 0.7489 | LR: 0.000015 | Time: 6.5s
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[EPOCH 21/40] Train Loss: 0.0758 | Train Acc: 0.9759 | Val Loss: 0.8376 | Val Acc: 0.7489 | LR: 0.000015 | Time: 6.5s
+
+[INFO] Early stopping triggered. No improvement for 10 epochs.
+
+[SUCCESS] Training sequence completed for MobileNetV3-Small. Total execution time: 138.47 seconds.
+
+[GPU HARDWARE ARCHITECTURE INFO]
+  available           : True
+  device_name         : NVIDIA GeForce RTX 2050
+  cuda_version        : 13.2
+  cudnn_version       : 92600
+  total_vram_gb       : 3.68
+  sm_count            : 16
+  cuda_cores_est      : 2048
+  compute_cap         : 8.6
+  pytorch_version     : 2.15.0+cu132
+
+======================================================================
+[INFO] Initializing Training Phase for Architecture: EfficientNet-Lite0
+[INFO] Mixed Precision: BF16 autocast (CUDA)
+======================================================================
+[INFO] Entering Epoch Iteration Loop. Target: 40 Epochs.
+[EPOCH 01/40] Train Loss: 1.9240 | Train Acc: 0.5691 | Val Loss: 1.7557 | Val Acc: 0.5297 | LR: 0.000300 | Time: 8.6s
+  -> [SAVE] Checkpoint updated. Best Validation Loss: 1.7557
+[EPOCH 02/40] Train Loss: 0.8316 | Train Acc: 0.8340 | Val Loss: 1.0798 | Val Acc: 0.7260 | LR: 0.000300 | Time: 8.6s
+  -> [SAVE] Checkpoint updated. Best Validation Loss: 1.0798
+[EPOCH 03/40] Train Loss: 0.4832 | Train Acc: 0.8934 | Val Loss: 0.7397 | Val Acc: 0.7854 | LR: 0.000300 | Time: 8.6s
+  -> [SAVE] Checkpoint updated. Best Validation Loss: 0.7397
+[EPOCH 04/40] Train Loss: 0.3640 | Train Acc: 0.9111 | Val Loss: 0.6679 | Val Acc: 0.7900 | LR: 0.000300 | Time: 8.6s
+  -> [SAVE] Checkpoint updated. Best Validation Loss: 0.6679
+[INFO] Unfreezing backbone layer: blocks.6. Adjusted learning rate to 8.999999999999999e-05
+[EPOCH 05/40] Train Loss: 0.2134 | Train Acc: 0.9486 | Val Loss: 0.4340 | Val Acc: 0.8539 | LR: 0.000090 | Time: 9.7s
+  -> [SAVE] Checkpoint updated. Best Validation Loss: 0.4340
+[EPOCH 06/40] Train Loss: 0.1330 | Train Acc: 0.9684 | Val Loss: 0.3889 | Val Acc: 0.8676 | LR: 0.000090 | Time: 9.2s
+  -> [SAVE] Checkpoint updated. Best Validation Loss: 0.3889
+[EPOCH 07/40] Train Loss: 0.0958 | Train Acc: 0.9755 | Val Loss: 0.3425 | Val Acc: 0.8950 | LR: 0.000090 | Time: 9.2s
+  -> [SAVE] Checkpoint updated. Best Validation Loss: 0.3425
+[EPOCH 08/40] Train Loss: 0.0702 | Train Acc: 0.9819 | Val Loss: 0.3378 | Val Acc: 0.8858 | LR: 0.000090 | Time: 9.1s
+  -> [SAVE] Checkpoint updated. Best Validation Loss: 0.3378
+[EPOCH 09/40] Train Loss: 0.0558 | Train Acc: 0.9872 | Val Loss: 0.3286 | Val Acc: 0.8813 | LR: 0.000090 | Time: 9.2s
+  -> [SAVE] Checkpoint updated. Best Validation Loss: 0.3286
+[INFO] Unfreezing backbone layer: blocks.5. Adjusted learning rate to 2.9999999999999997e-05
+[EPOCH 10/40] Train Loss: 0.0438 | Train Acc: 0.9891 | Val Loss: 0.3139 | Val Acc: 0.8950 | LR: 0.000030 | Time: 12.2s
+  -> [SAVE] Checkpoint updated. Best Validation Loss: 0.3139
+[EPOCH 11/40] Train Loss: 0.0345 | Train Acc: 0.9907 | Val Loss: 0.3008 | Val Acc: 0.8995 | LR: 0.000030 | Time: 12.1s
+  -> [SAVE] Checkpoint updated. Best Validation Loss: 0.3008
+[EPOCH 12/40] Train Loss: 0.0275 | Train Acc: 0.9940 | Val Loss: 0.2764 | Val Acc: 0.9041 | LR: 0.000030 | Time: 12.1s
+  -> [SAVE] Checkpoint updated. Best Validation Loss: 0.2764
+[EPOCH 13/40] Train Loss: 0.0247 | Train Acc: 0.9950 | Val Loss: 0.3171 | Val Acc: 0.8904 | LR: 0.000030 | Time: 12.1s
+[EPOCH 14/40] Train Loss: 0.0191 | Train Acc: 0.9948 | Val Loss: 0.2552 | Val Acc: 0.8858 | LR: 0.000030 | Time: 12.1s
+  -> [SAVE] Checkpoint updated. Best Validation Loss: 0.2552
+[INFO] Unfreezing backbone layer: blocks.4. Adjusted learning rate to 8.999999999999999e-06
+[EPOCH 15/40] Train Loss: 0.0168 | Train Acc: 0.9950 | Val Loss: 0.2739 | Val Acc: 0.8995 | LR: 0.000009 | Time: 14.9s
+[EPOCH 16/40] Train Loss: 0.0135 | Train Acc: 0.9973 | Val Loss: 0.2480 | Val Acc: 0.9087 | LR: 0.000009 | Time: 14.5s
+  -> [SAVE] Checkpoint updated. Best Validation Loss: 0.2480
+[EPOCH 17/40] Train Loss: 0.0133 | Train Acc: 0.9963 | Val Loss: 0.2544 | Val Acc: 0.9087 | LR: 0.000009 | Time: 14.5s
+[EPOCH 18/40] Train Loss: 0.0110 | Train Acc: 0.9979 | Val Loss: 0.2795 | Val Acc: 0.9041 | LR: 0.000009 | Time: 14.5s
+[EPOCH 19/40] Train Loss: 0.0127 | Train Acc: 0.9973 | Val Loss: 0.2815 | Val Acc: 0.8995 | LR: 0.000009 | Time: 14.5s
+[EPOCH 20/40] Train Loss: 0.0112 | Train Acc: 0.9973 | Val Loss: 0.2524 | Val Acc: 0.9041 | LR: 0.000009 | Time: 14.5s
+[EPOCH 21/40] Train Loss: 0.0102 | Train Acc: 0.9977 | Val Loss: 0.2497 | Val Acc: 0.9087 | LR: 0.000009 | Time: 14.5s
+[EPOCH 22/40] Train Loss: 0.0109 | Train Acc: 0.9973 | Val Loss: 0.2635 | Val Acc: 0.9041 | LR: 0.000004 | Time: 14.5s
+[EPOCH 23/40] Train Loss: 0.0076 | Train Acc: 0.9988 | Val Loss: 0.2431 | Val Acc: 0.9087 | LR: 0.000004 | Time: 14.5s
+  -> [SAVE] Checkpoint updated. Best Validation Loss: 0.2431
+[EPOCH 24/40] Train Loss: 0.0093 | Train Acc: 0.9981 | Val Loss: 0.2805 | Val Acc: 0.9041 | LR: 0.000004 | Time: 14.5s
+[EPOCH 25/40] Train Loss: 0.0075 | Train Acc: 0.9983 | Val Loss: 0.2753 | Val Acc: 0.9087 | LR: 0.000004 | Time: 14.5s
+[EPOCH 26/40] Train Loss: 0.0072 | Train Acc: 0.9986 | Val Loss: 0.2549 | Val Acc: 0.9087 | LR: 0.000004 | Time: 14.5s
+[EPOCH 27/40] Train Loss: 0.0108 | Train Acc: 0.9975 | Val Loss: 0.2702 | Val Acc: 0.9041 | LR: 0.000004 | Time: 14.5s
+[EPOCH 28/40] Train Loss: 0.0078 | Train Acc: 0.9977 | Val Loss: 0.2406 | Val Acc: 0.9087 | LR: 0.000004 | Time: 14.5s
+  -> [SAVE] Checkpoint updated. Best Validation Loss: 0.2406
+[EPOCH 29/40] Train Loss: 0.0089 | Train Acc: 0.9984 | Val Loss: 0.2471 | Val Acc: 0.9132 | LR: 0.000004 | Time: 14.5s
+[EPOCH 30/40] Train Loss: 0.0080 | Train Acc: 0.9983 | Val Loss: 0.2502 | Val Acc: 0.9087 | LR: 0.000004 | Time: 14.5s
+[EPOCH 31/40] Train Loss: 0.0090 | Train Acc: 0.9979 | Val Loss: 0.2387 | Val Acc: 0.9132 | LR: 0.000004 | Time: 14.5s
+  -> [SAVE] Checkpoint updated. Best Validation Loss: 0.2387
+[EPOCH 32/40] Train Loss: 0.0073 | Train Acc: 0.9984 | Val Loss: 0.2460 | Val Acc: 0.9269 | LR: 0.000004 | Time: 14.5s
+[EPOCH 33/40] Train Loss: 0.0069 | Train Acc: 0.9983 | Val Loss: 0.2510 | Val Acc: 0.9087 | LR: 0.000004 | Time: 14.5s
+[EPOCH 34/40] Train Loss: 0.0109 | Train Acc: 0.9975 | Val Loss: 0.2645 | Val Acc: 0.9132 | LR: 0.000004 | Time: 14.5s
+[EPOCH 35/40] Train Loss: 0.0081 | Train Acc: 0.9971 | Val Loss: 0.2621 | Val Acc: 0.9087 | LR: 0.000004 | Time: 14.5s
+[EPOCH 36/40] Train Loss: 0.0069 | Train Acc: 0.9981 | Val Loss: 0.2556 | Val Acc: 0.9041 | LR: 0.000004 | Time: 14.5s
+[EPOCH 37/40] Train Loss: 0.0069 | Train Acc: 0.9984 | Val Loss: 0.2820 | Val Acc: 0.9041 | LR: 0.000002 | Time: 14.5s
+[EPOCH 38/40] Train Loss: 0.0091 | Train Acc: 0.9979 | Val Loss: 0.2817 | Val Acc: 0.9087 | LR: 0.000002 | Time: 14.5s
+[EPOCH 39/40] Train Loss: 0.0060 | Train Acc: 0.9990 | Val Loss: 0.2626 | Val Acc: 0.9087 | LR: 0.000002 | Time: 14.6s
+[EPOCH 40/40] Train Loss: 0.0073 | Train Acc: 0.9983 | Val Loss: 0.2751 | Val Acc: 0.8904 | LR: 0.000002 | Time: 14.6s
+
+[SUCCESS] Training sequence completed for EfficientNet-Lite0. Total execution time: 520.49 seconds.
+
+[GPU HARDWARE ARCHITECTURE INFO]
+  available           : True
+  device_name         : NVIDIA GeForce RTX 2050
+  cuda_version        : 13.2
+  cudnn_version       : 92600
+  total_vram_gb       : 3.68
+  sm_count            : 16
+  cuda_cores_est      : 2048
+  compute_cap         : 8.6
+  pytorch_version     : 2.15.0+cu132
+
+[INFO] All model architectures processed successfully. Compilation matrix saved to: /home/rim/Gandiva-Protocol-main/PROJECT/software/model-training/outputs/comparison

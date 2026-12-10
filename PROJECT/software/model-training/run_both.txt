@@ -1,0 +1,25 @@
+=== sesi 1 dari 3, mode both, model mobilenet,efficientnet_lite0 ===
+04:24:12 both_mobilenet_efficientnet_lite0_s1 suhu_awal gpu=46 cpu=46
+  lintasan A, 100 permintaan
+  lintasan A, 500 permintaan
+  lintasan A, 1000 permintaan
+  lintasan B, 2000 permintaan dengan sampler
+04:26:29 both_mobilenet_efficientnet_lite0_s1 suhu_akhir gpu=52 cpu=55
+  pendinginan 120 detik
+=== sesi 2 dari 3, mode both, model mobilenet,efficientnet_lite0 ===
+04:28:58 both_mobilenet_efficientnet_lite0_s2 suhu_awal gpu=48 cpu=49
+  lintasan A, 100 permintaan
+  lintasan A, 500 permintaan
+  lintasan A, 1000 permintaan
+  lintasan B, 2000 permintaan dengan sampler
+04:30:59 both_mobilenet_efficientnet_lite0_s2 suhu_akhir gpu=54 cpu=56
+  pendinginan 120 detik
+=== sesi 3 dari 3, mode both, model mobilenet,efficientnet_lite0 ===
+04:33:28 both_mobilenet_efficientnet_lite0_s3 suhu_awal gpu=48 cpu=50
+  lintasan A, 100 permintaan
+  lintasan A, 500 permintaan
+  lintasan A, 1000 permintaan
+  lintasan B, 2000 permintaan dengan sampler
+04:35:28 both_mobilenet_efficientnet_lite0_s3 suhu_akhir gpu=55 cpu=61
+  pendinginan 120 detik
+Selesai. Hasil: outputs/measure_both_*.json

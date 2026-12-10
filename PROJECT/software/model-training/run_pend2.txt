@@ -1,0 +1,20 @@
+=== gpu mobilenet worker=1 thread=4 ===
+worker=1 thread=4 | throughput 78.5 img/s | p50 618.3 | p95 776.1 ms | galat 0.0 persen | cpu 356 persen | ram 1465 MB | gpu 11 persen | dasar p95 - ms
+=== gpu mobilenet worker=2 thread=4 ===
+worker=2 thread=4 | throughput 0.0 img/s | p50 - | p95 - ms | galat 100.0 persen | cpu - persen | ram - MB | gpu - persen | dasar p95 - ms
+=== gpu mobilenet worker=2 thread=2 ===
+worker=2 thread=2 | throughput 45.6 img/s | p50 1116.2 | p95 1160.9 ms | galat 0.0 persen | cpu 369 persen | ram 903 MB | gpu 13 persen | dasar p95 - ms
+=== gpu mobilenet worker=3 thread=2 ===
+worker=3 thread=2 | throughput 69.0 img/s | p50 433.0 | p95 2890.8 ms | galat 0.0 persen | cpu 591 persen | ram 2399 MB | gpu 22 persen | dasar p95 - ms
+=== gpu mobilenet worker=1 thread=4 ===
+worker=1 thread=4 | throughput 28.9 img/s | p50 1689.8 | p95 1718.8 ms | galat 0.0 persen | cpu 368 persen | ram 893 MB | gpu 11 persen | dasar p95 - ms
+=== gpu mobilenet worker=2 thread=4 ===
+worker=2 thread=4 | throughput 104.0 img/s | p50 390.5 | p95 469.4 ms | galat 38.8 persen | cpu 517 persen | ram 1745 MB | gpu 21 persen | dasar p95 - ms
+
+Ringkasan:
+worker=1 thread=4 | throughput 78.5 img/s | p50 618.3 | p95 776.1 ms | galat 0.0 persen | cpu 356 persen | ram 1465 MB | gpu 11 persen | dasar p95 - ms
+worker=2 thread=4 | throughput 0.0 img/s | p50 - | p95 - ms | galat 100.0 persen | cpu - persen | ram - MB | gpu - persen | dasar p95 - ms
+worker=2 thread=2 | throughput 45.6 img/s | p50 1116.2 | p95 1160.9 ms | galat 0.0 persen | cpu 369 persen | ram 903 MB | gpu 13 persen | dasar p95 - ms
+worker=3 thread=2 | throughput 69.0 img/s | p50 433.0 | p95 2890.8 ms | galat 0.0 persen | cpu 591 persen | ram 2399 MB | gpu 22 persen | dasar p95 - ms
+worker=1 thread=4 | throughput 28.9 img/s | p50 1689.8 | p95 1718.8 ms | galat 0.0 persen | cpu 368 persen | ram 893 MB | gpu 11 persen | dasar p95 - ms
+worker=2 thread=4 | throughput 104.0 img/s | p50 390.5 | p95 469.4 ms | galat 38.8 persen | cpu 517 persen | ram 1745 MB | gpu 21 persen | dasar p95 - ms

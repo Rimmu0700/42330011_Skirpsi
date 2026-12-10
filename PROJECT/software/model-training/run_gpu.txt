@@ -1,0 +1,49 @@
+=== sesi 1 dari 3, mode gpu, model efficientnet_lite0 ===
+09:06:31 gpu_efficientnet_lite0_s1 suhu_awal gpu=48 cpu=50
+  lintasan A, 100 permintaan
+  lintasan A, 500 permintaan
+  lintasan A, 1000 permintaan
+  lintasan B, 2000 permintaan dengan sampler
+09:08:18 gpu_efficientnet_lite0_s1 suhu_akhir gpu=55 cpu=61
+  pendinginan 120 detik
+=== sesi 1 dari 3, mode gpu, model mobilenet ===
+09:10:40 gpu_mobilenet_s1 suhu_awal gpu=49 cpu=50
+  lintasan A, 100 permintaan
+  lintasan A, 500 permintaan
+  lintasan A, 1000 permintaan
+  lintasan B, 2000 permintaan dengan sampler
+09:12:30 gpu_mobilenet_s1 suhu_akhir gpu=55 cpu=61
+  pendinginan 120 detik
+=== sesi 2 dari 3, mode gpu, model efficientnet_lite0 ===
+09:14:57 gpu_efficientnet_lite0_s2 suhu_awal gpu=48 cpu=48
+  lintasan A, 100 permintaan
+  lintasan A, 500 permintaan
+  lintasan A, 1000 permintaan
+  lintasan B, 2000 permintaan dengan sampler
+09:16:43 gpu_efficientnet_lite0_s2 suhu_akhir gpu=54 cpu=59
+  pendinginan 120 detik
+=== sesi 2 dari 3, mode gpu, model mobilenet ===
+09:19:05 gpu_mobilenet_s2 suhu_awal gpu=48 cpu=49
+  lintasan A, 100 permintaan
+  lintasan A, 500 permintaan
+  lintasan A, 1000 permintaan
+  lintasan B, 2000 permintaan dengan sampler
+09:20:54 gpu_mobilenet_s2 suhu_akhir gpu=54 cpu=60
+  pendinginan 120 detik
+=== sesi 3 dari 3, mode gpu, model mobilenet ===
+09:23:16 gpu_mobilenet_s3 suhu_awal gpu=48 cpu=48
+  lintasan A, 100 permintaan
+  lintasan A, 500 permintaan
+  lintasan A, 1000 permintaan
+  lintasan B, 2000 permintaan dengan sampler
+09:25:03 gpu_mobilenet_s3 suhu_akhir gpu=54 cpu=59
+  pendinginan 120 detik
+=== sesi 3 dari 3, mode gpu, model efficientnet_lite0 ===
+09:27:29 gpu_efficientnet_lite0_s3 suhu_awal gpu=48 cpu=49
+  lintasan A, 100 permintaan
+  lintasan A, 500 permintaan
+  lintasan A, 1000 permintaan
+  lintasan B, 2000 permintaan dengan sampler
+09:29:15 gpu_efficientnet_lite0_s3 suhu_akhir gpu=54 cpu=59
+  pendinginan 120 detik
+Selesai. Hasil: outputs/measure_gpu_*.json

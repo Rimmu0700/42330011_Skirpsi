@@ -1,0 +1,99 @@
+### jeda 10 detik, mulai 08:06:30
+--- membagi data
+[AUTO-DETECT] Found weights file at: /home/rim/Gandiva-Protocol-main/PROJECT/software/model-training/weight/yolo11x_leaf.pt
+======================================================================
+DATASET FOLDER STRUCTURE VALIDATION
+======================================================================
+
+[OK] All 17 class directories have been successfully located.
+
+[INFO] Target split directories created successfully.
+[INFO] groups.csv terbaca: 1246 citra memiliki identitas individu.
+[SPLIT] Alpinia galanga(L) willd.(angiberaceae) Total:   77 | Train:   56 | Test:  21
+[SPLIT] Antidesma bunius (L.) Spreng           Total:   78 | Train:   54 | Test:  24
+[SPLIT] Blumea balsamifera (L.) DC             Total:   70 | Train:   47 | Test:  23
+[SPLIT] Cinnamomum verum J.Presl               Total:   56 | Train:   43 | Test:  13
+[SPLIT] Curcuma sylvatica vahl (Zingiberaceae) Total:   50 | Train:   34 | Test:  16
+[SPLIT] Erythrina hypaphorus Boerl. ex Koord   Total:   81 | Train:   57 | Test:  24
+[SPLIT] Euchresta horsfieldii (Lesch.) Benn    Total:   95 | Train:   66 | Test:  29
+[SPLIT] Graptophyllum pictum (L.) Griff        Total:   67 | Train:   45 | Test:  22
+[SPLIT] Justicia gendarussa Burm.f             Total:   69 | Train:   49 | Test:  20
+[SPLIT] Piper betle L                          Total:   69 | Train:   47 | Test:  22
+[SPLIT] Symphytum officinale L.(boraginaceae)  Total:  106 | Train:   74 | Test:  32
+[SPLIT] Tabernaemontana sp                     Total:   89 | Train:   64 | Test:  25
+[SPLIT] Zingiber Purpureum Roxb                Total:   82 | Train:   59 | Test:  23
+[SPLIT] Zingiber officinale Roxb               Total:   75 | Train:   54 | Test:  21
+[SPLIT] amomum compactum sol.ex manton         Total:   71 | Train:   50 | Test:  21
+[SPLIT] anredera cordifolia (ten) steenis      Total:   68 | Train:   49 | Test:  19
+[SPLIT] plantago major L(plantaginaceae)       Total:   42 | Train:   29 | Test:  13
+
+======================================================================
+[SUMMARY] Total dataset images : 1245
+          Training subset      : 877 (70.4%)
+          Testing subset       : 368 (29.6%)
+[INFO] Dataset split selesai. Berkas sumber tidak diubah. Daftar pembagian disimpan di split_manifest.json.
+[INFO] Pembagian yang sama dipakai oleh MobileNetV3-Small dan EfficientNet-Lite0.
+======================================================================
+--- augmentasi  08:07:31
+[SUMMARY] Post-augmentation imbalance ratio: 1.00x (PERFECTLY BALANCED)
+[INFO] Augmentation complete. Data uji tidak diubah, validasi memakai citra asli.
+======================================================================
+--- pelatihan  08:25:01
+--- evaluasi  08:36:10
+EVALUATING MODEL PIPELINE: MobileNetV3-Small
+  Test Accuracy      : 0.8261 (82.61%)
+  Test F1-Score      : 0.8164
+EVALUATING MODEL PIPELINE: EfficientNet-Lite0
+  Test Accuracy      : 0.9076 (90.76%)
+  Test F1-Score      : 0.9057
+### jeda 10 detik selesai 08:37:28, hasil di /home/rim/hasil_ukur/jeda10
+### jeda 20 detik, mulai 08:37:28
+--- membagi data
+[AUTO-DETECT] Found weights file at: /home/rim/Gandiva-Protocol-main/PROJECT/software/model-training/weight/yolo11x_leaf.pt
+======================================================================
+DATASET FOLDER STRUCTURE VALIDATION
+======================================================================
+
+[OK] All 17 class directories have been successfully located.
+
+[INFO] Target split directories created successfully.
+[INFO] groups.csv terbaca: 1246 citra memiliki identitas individu.
+[SPLIT] Alpinia galanga(L) willd.(angiberaceae) Total:   77 | Train:   25 | Test:  52
+[SPLIT] Antidesma bunius (L.) Spreng           Total:   78 | Train:   54 | Test:  24
+[SPLIT] Blumea balsamifera (L.) DC             Total:   70 | Train:   52 | Test:  18
+[SPLIT] Cinnamomum verum J.Presl               Total:   56 | Train:   33 | Test:  23
+[SPLIT] Curcuma sylvatica vahl (Zingiberaceae) Total:   50 | Train:   33 | Test:  17
+[SPLIT] Erythrina hypaphorus Boerl. ex Koord   Total:   81 | Train:   59 | Test:  22
+[SPLIT] Euchresta horsfieldii (Lesch.) Benn    Total:   95 | Train:   63 | Test:  32
+[SPLIT] Graptophyllum pictum (L.) Griff        Total:   67 | Train:   51 | Test:  16
+[SPLIT] Justicia gendarussa Burm.f             Total:   69 | Train:   49 | Test:  20
+[SPLIT] Piper betle L                          Total:   69 | Train:   61 | Test:   8
+[SPLIT] Symphytum officinale L.(boraginaceae)  Total:  106 | Train:   81 | Test:  25
+[SPLIT] Tabernaemontana sp                     Total:   89 | Train:   65 | Test:  24
+[SPLIT] Zingiber Purpureum Roxb                Total:   82 | Train:   55 | Test:  27
+[SPLIT] Zingiber officinale Roxb               Total:   75 | Train:   58 | Test:  17
+[SPLIT] amomum compactum sol.ex manton         Total:   71 | Train:   53 | Test:  18
+[SPLIT] anredera cordifolia (ten) steenis      Total:   68 | Train:   49 | Test:  19
+[SPLIT] plantago major L(plantaginaceae)       Total:   42 | Train:   31 | Test:  11
+
+======================================================================
+[SUMMARY] Total dataset images : 1245
+          Training subset      : 872 (70.0%)
+          Testing subset       : 373 (30.0%)
+[INFO] Dataset split selesai. Berkas sumber tidak diubah. Daftar pembagian disimpan di split_manifest.json.
+[INFO] Pembagian yang sama dipakai oleh MobileNetV3-Small dan EfficientNet-Lite0.
+======================================================================
+--- augmentasi  08:38:20
+[SUMMARY] Post-augmentation imbalance ratio: 1.00x (PERFECTLY BALANCED)
+[INFO] Augmentation complete. Data uji tidak diubah, validasi memakai citra asli.
+======================================================================
+--- pelatihan  08:55:26
+--- evaluasi  09:03:07
+EVALUATING MODEL PIPELINE: MobileNetV3-Small
+  Test Accuracy      : 0.4236 (42.36%)
+  Test F1-Score      : 0.4328
+EVALUATING MODEL PIPELINE: EfficientNet-Lite0
+  Test Accuracy      : 0.7265 (72.65%)
+  Test F1-Score      : 0.6970
+### jeda 20 detik selesai 09:04:36, hasil di /home/rim/hasil_ukur/jeda20
+PIPELINE SELESAI 09:04:36

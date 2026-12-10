@@ -1,0 +1,180 @@
+### menyiapkan data untuk jeda 10 detik, mulai 18:44:16
+[AUTO-DETECT] Found weights file at: /home/rim/Gandiva-Protocol-main/PROJECT/software/model-training/weight/yolo11x_leaf.pt
+======================================================================
+DATASET FOLDER STRUCTURE VALIDATION
+======================================================================
+
+[OK] All 17 class directories have been successfully located.
+
+[INFO] Target split directories created successfully.
+[INFO] groups.csv terbaca: 1246 citra memiliki identitas individu.
+[SPLIT] Alpinia galanga(L) willd.(angiberaceae) Total:   77 | Train:   56 | Test:  21
+[SPLIT] Antidesma bunius (L.) Spreng           Total:   78 | Train:   54 | Test:  24
+[SPLIT] Blumea balsamifera (L.) DC             Total:   70 | Train:   47 | Test:  23
+[SPLIT] Cinnamomum verum J.Presl               Total:   56 | Train:   43 | Test:  13
+[SPLIT] Curcuma sylvatica vahl (Zingiberaceae) Total:   50 | Train:   34 | Test:  16
+[SPLIT] Erythrina hypaphorus Boerl. ex Koord   Total:   81 | Train:   57 | Test:  24
+[SPLIT] Euchresta horsfieldii (Lesch.) Benn    Total:   95 | Train:   66 | Test:  29
+[SPLIT] Graptophyllum pictum (L.) Griff        Total:   67 | Train:   45 | Test:  22
+[SPLIT] Justicia gendarussa Burm.f             Total:   69 | Train:   49 | Test:  20
+[SPLIT] Piper betle L                          Total:   69 | Train:   47 | Test:  22
+[SPLIT] Symphytum officinale L.(boraginaceae)  Total:  106 | Train:   74 | Test:  32
+[SPLIT] Tabernaemontana sp                     Total:   89 | Train:   64 | Test:  25
+[SPLIT] Zingiber Purpureum Roxb                Total:   82 | Train:   59 | Test:  23
+[SPLIT] Zingiber officinale Roxb               Total:   75 | Train:   54 | Test:  21
+[SPLIT] amomum compactum sol.ex manton         Total:   71 | Train:   50 | Test:  21
+[SPLIT] anredera cordifolia (ten) steenis      Total:   68 | Train:   49 | Test:  19
+[SPLIT] plantago major L(plantaginaceae)       Total:   42 | Train:   29 | Test:  13
+
+======================================================================
+[SUMMARY] Total dataset images : 1245
+          Training subset      : 877 (70.4%)
+          Testing subset       : 368 (29.6%)
+[INFO] Dataset split selesai. Berkas sumber tidak diubah. Daftar pembagian disimpan di split_manifest.json.
+[INFO] Pembagian yang sama dipakai oleh MobileNetV3-Small dan EfficientNet-Lite0.
+======================================================================
+--- augmentasi  18:45:20
+### evaluasi, mulai 19:01:56
+[AUTO-DETECT] Found weights file at: /home/rim/Gandiva-Protocol-main/PROJECT/software/model-training/weight/yolo11x_leaf.pt
+[   0.0 menit] Perangkat cuda, hasil ke hasil_final/smoke, uji 368 citra, eksternal tidak ada
+[   0.0 menit] === MobileNetV3-Small: penyetelan ===
+[   0.0 menit]   lr 0.0003 lipatan 0
+[AUTO-DETECT] Found weights file at: /home/rim/Gandiva-Protocol-main/PROJECT/software/model-training/weight/yolo11x_leaf.pt
+[   0.2 menit]     epoch 01 latih loss 2.0880 | val loss 2.0964 F1 0.3018
+[   0.3 menit]     epoch 02 latih loss 1.0780 | val loss 1.5414 F1 0.4255
+[   0.3 menit]   lr 0.0003 lipatan 1
+[   0.4 menit]     epoch 01 latih loss 2.1162 | val loss 2.0008 F1 0.3686
+[   0.5 menit]     epoch 02 latih loss 1.1148 | val loss 1.5240 F1 0.5597
+[   0.5 menit]   terpilih lr 0.0003, epoch akhir 2
+[   0.5 menit] === MobileNetV3-Small: pelatihan akhir, 1 seed ===
+[   0.5 menit]   seed 101, 2 epoch
+[   0.8 menit]     epoch 02 latih loss 1.0006
+[   1.2 menit]   seed 101 selesai, akurasi uji 0.6033
+[   1.2 menit] === EfficientNet-Lite0: penyetelan ===
+[   1.2 menit]   lr 0.0003 lipatan 0
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[   1.4 menit]     epoch 01 latih loss 1.9464 | val loss 1.7846 F1 0.5497
+[   1.5 menit]     epoch 02 latih loss 0.8573 | val loss 1.1272 F1 0.6136
+[   1.5 menit]   lr 0.0003 lipatan 1
+[   1.7 menit]     epoch 01 latih loss 2.0153 | val loss 1.8378 F1 0.5182
+[   1.8 menit]     epoch 02 latih loss 0.8866 | val loss 1.2093 F1 0.6582
+[   1.8 menit]   terpilih lr 0.0003, epoch akhir 2
+[   1.8 menit] === EfficientNet-Lite0: pelatihan akhir, 1 seed ===
+[   1.8 menit]   seed 101, 2 epoch
+[   2.2 menit]     epoch 02 latih loss 0.7214
+[   2.7 menit]   seed 101 selesai, akurasi uji 0.8234
+[   2.8 menit] EVALUASI SELESAI. Jalankan: python analisis_final.py --gap 10 --smoke
+====================================================================================================
+PENYETELAN, stratified group 5-fold cross-validation pada data latih, jeda 10 detik
+====================================================================================================
+
+MobileNetV3-Small
+  lr awal   lipatan           macro-F1    akurasi epoch terbaik
+  0.0003         2    0.4926 ± 0.0949     0.5119          2.0  <- terpilih
+  Konfigurasi terbaik: lr 0.0003, epoch akhir 2
+
+EfficientNet-Lite0
+  lr awal   lipatan           macro-F1    akurasi epoch terbaik
+  0.0003         2    0.6359 ± 0.0315     0.6639          2.0  <- terpilih
+  Konfigurasi terbaik: lr 0.0003, epoch akhir 2
+
+====================================================================================================
+UJI AKHIR, 30 persen data uji, model dilatih ulang pada seluruh data latih
+====================================================================================================
+
+MobileNetV3-Small, 1 seed, 368 citra
+  akurasi                  0.6033 ± 0.0000
+  macro-F1                 0.5661 ± 0.0000
+  presisi macro            0.7026 ± 0.0000
+  recall macro             0.6002 ± 0.0000
+  AUC satu lawan semua     0.9706 ± 0.0000
+  Brier, jumlah kelas      0.4689 ± 0.0000
+  Brier, MSE per entri     0.0276 ± 0.0000
+  per seed macro-F1        0.5661
+  gerbang C1, macro-F1 minimal 0.85 : GAGAL
+
+  kelas, rata-rata antar seed            presisi recall     F1     n
+  Alpinia galanga(L) willd.(angiberaceae   0.89   0.81   0.85    21
+  Antidesma bunius (L.) Spreng             0.35   0.67   0.46    24
+  Blumea balsamifera (L.) DC               1.00   0.04   0.08    23
+  Cinnamomum verum J.Presl                 1.00   0.08   0.14    13
+  Curcuma sylvatica vahl (Zingiberaceae)   1.00   1.00   1.00    16
+  Erythrina hypaphorus Boerl. ex Koord     0.29   0.50   0.37    24
+  Euchresta horsfieldii (Lesch.) Benn      0.76   0.66   0.70    29
+  Graptophyllum pictum (L.) Griff          0.59   0.77   0.67    22
+  Justicia gendarussa Burm.f               0.21   0.15   0.18    20
+  Piper betle L                            0.50   0.50   0.50    22
+  Symphytum officinale L.(boraginaceae)    0.64   0.88   0.74    32
+  Tabernaemontana sp                       0.82   0.92   0.87    25
+  Zingiber Purpureum Roxb                  1.00   0.04   0.08    23
+  Zingiber officinale Roxb                 1.00   0.76   0.86    21
+  amomum compactum sol.ex manton           0.41   0.43   0.42    21
+  anredera cordifolia (ten) steenis        0.76   1.00   0.86    19
+  plantago major L(plantaginaceae)         0.72   1.00   0.84    13
+
+  Pasangan paling sering tertukar, rata-rata citra per seed:
+    13.0  Blumea balsamifera (L.) DC     -> Symphytum officinale L.(boragi
+    12.0  Zingiber Purpureum Roxb        -> amomum compactum sol.ex manton
+    12.0  Cinnamomum verum J.Presl       -> Antidesma bunius (L.) Spreng
+    11.0  Piper betle L                  -> Erythrina hypaphorus Boerl. ex
+    11.0  Justicia gendarussa Burm.f     -> Antidesma bunius (L.) Spreng
+    10.0  amomum compactum sol.ex manton -> Erythrina hypaphorus Boerl. ex
+     9.0  Euchresta horsfieldii (Lesch.) -> Graptophyllum pictum (L.) Grif
+     7.0  Zingiber Purpureum Roxb        -> Antidesma bunius (L.) Spreng
+     7.0  Blumea balsamifera (L.) DC     -> Erythrina hypaphorus Boerl. ex
+     6.0  Erythrina hypaphorus Boerl. ex -> Piper betle L
+
+EfficientNet-Lite0, 1 seed, 368 citra
+  akurasi                  0.8234 ± 0.0000
+  macro-F1                 0.8167 ± 0.0000
+  presisi macro            0.8697 ± 0.0000
+  recall macro             0.8132 ± 0.0000
+  AUC satu lawan semua     0.9905 ± 0.0000
+  Brier, jumlah kelas      0.2983 ± 0.0000
+  Brier, MSE per entri     0.0175 ± 0.0000
+  per seed macro-F1        0.8167
+  gerbang C1, macro-F1 minimal 0.85 : GAGAL
+
+  kelas, rata-rata antar seed            presisi recall     F1     n
+  Alpinia galanga(L) willd.(angiberaceae   1.00   0.95   0.98    21
+  Antidesma bunius (L.) Spreng             0.56   0.79   0.66    24
+  Blumea balsamifera (L.) DC               0.82   0.61   0.70    23
+  Cinnamomum verum J.Presl                 0.27   0.54   0.36    13
+  Curcuma sylvatica vahl (Zingiberaceae)   1.00   0.94   0.97    16
+  Erythrina hypaphorus Boerl. ex Koord     0.95   0.75   0.84    24
+  Euchresta horsfieldii (Lesch.) Benn      1.00   0.97   0.98    29
+  Graptophyllum pictum (L.) Griff          1.00   0.82   0.90    22
+  Justicia gendarussa Burm.f               1.00   0.75   0.86    20
+  Piper betle L                            0.85   1.00   0.92    22
+  Symphytum officinale L.(boraginaceae)    0.73   1.00   0.84    32
+  Tabernaemontana sp                       0.70   0.84   0.76    25
+  Zingiber Purpureum Roxb                  1.00   0.61   0.76    23
+  Zingiber officinale Roxb                 1.00   1.00   1.00    21
+  amomum compactum sol.ex manton           0.91   1.00   0.95    21
+  anredera cordifolia (ten) steenis        1.00   0.26   0.42    19
+  plantago major L(plantaginaceae)         1.00   1.00   1.00    13
+
+  Pasangan paling sering tertukar, rata-rata citra per seed:
+     7.0  anredera cordifolia (ten) stee -> Antidesma bunius (L.) Spreng
+     7.0  Zingiber Purpureum Roxb        -> Cinnamomum verum J.Presl
+     6.0  Cinnamomum verum J.Presl       -> Antidesma bunius (L.) Spreng
+     6.0  Blumea balsamifera (L.) DC     -> Symphytum officinale L.(boragi
+     5.0  Justicia gendarussa Burm.f     -> Symphytum officinale L.(boragi
+     5.0  Antidesma bunius (L.) Spreng   -> Cinnamomum verum J.Presl
+     4.0  Graptophyllum pictum (L.) Grif -> Cinnamomum verum J.Presl
+     3.0  anredera cordifolia (ten) stee -> Tabernaemontana sp
+     3.0  anredera cordifolia (ten) stee -> Cinnamomum verum J.Presl
+     3.0  Tabernaemontana sp             -> Piper betle L
+
+Uji McNemar per seed, MobileNetV3-Small melawan EfficientNet-Lite0
+  seed    hanya A   hanya B    nilai p jenis uji                    arah
+  0            22       103  8.342e-13 chi-kuadrat dengan koreksi   B lebih baik
+  Aturan proposal: bermakna bila p < 0,05 dan arah sama pada seluruh seed. Hasil: BERMAKNA, B lebih baik
+  Selisih macro-F1, B dikurangi A: +0.2507, toleransi C1 0.02 -> berbeda
+
+Selisih hasil lipatan dan hasil uji, selisih besar menandakan kebocoran atau overfitting:
+  MobileNetV3-Small    macro-F1 lipatan 0.4926, uji 0.5661, selisih +0.0735
+  EfficientNet-Lite0   macro-F1 lipatan 0.6359, uji 0.8167, selisih +0.1809
+
+Ringkasan tersimpan di hasil_final/smoke/ringkasan_final.json
+FINAL SELESAI 19:05:01

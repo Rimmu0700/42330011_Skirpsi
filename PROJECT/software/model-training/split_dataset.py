@@ -44,22 +44,23 @@ def create_split_dirs():
 
 
 def load_groups() -> dict:
-    """Baca groups.csv (file,individu). Mengembalikan {(kelas, file): id_individu}."""
+    """Baca groups.csv dengan kolom kelas,file,individu. Mengembalikan {(kelas, file): id_kelompok}.
+    Kunci memuat nama kelas karena nama berkas seperti IMG_001.JPG berulang di banyak kelas."""
     mapping = {}
     if not os.path.exists(GROUPS_CSV):
         return mapping
     with open(GROUPS_CSV, newline="", encoding="utf-8") as f:
         for row in csv.DictReader(f):
-            mapping[row["file"].strip()] = row["individu"].strip()
+            mapping[(row["kelas"].strip(), row["file"].strip())] = row["individu"].strip()
     print(f"[INFO] groups.csv terbaca: {len(mapping)} citra memiliki identitas individu.")
     return mapping
 
 
-def split_class(files: list, groups: dict, rng: random.Random):
+def split_class(files: list, groups: dict, rng: random.Random, cls: str):
     """Stratified group split untuk satu kelas. Citra satu individu selalu berada di satu bagian."""
     by_group = defaultdict(list)
     for fname in files:
-        gid = groups.get(fname, f"__single__{fname}")
+        gid = groups.get((cls, fname), f"__single__{fname}")
         by_group[gid].append(fname)
     group_ids = sorted(by_group)
     rng.shuffle(group_ids)
@@ -69,7 +70,8 @@ def split_class(files: list, groups: dict, rng: random.Random):
     train_files, test_files = [], []
     for gid in group_ids:
         members = by_group[gid]
-        if len(train_files) < n_train_target:
+        # satu kelompok masuk latih bila itu membuat jumlah latih lebih dekat ke target 70 persen
+        if abs(len(train_files) + len(members) - n_train_target) <= abs(len(train_files) - n_train_target):
             train_files.extend(members)
         else:
             test_files.extend(members)
@@ -77,7 +79,7 @@ def split_class(files: list, groups: dict, rng: random.Random):
         last = by_group[group_ids[-1]]
         train_files = [f for f in train_files if f not in last]
         test_files = list(last)
-    return train_files, test_files
+    return train_files, test_files, len(group_ids)
 
 
 def split_dataset():
@@ -100,7 +102,12 @@ def split_dataset():
             print(f"[WARNING] No image assets found in: {source_cls_dir}")
             continue
 
-        train_files, test_files = split_class(all_files, groups, rng)
+        train_files, test_files, n_groups = split_class(all_files, groups, rng, cls)
+        if not test_files:
+            raise SystemExit(f"[ERROR] Kelas {cls} hanya {n_groups} kelompok sehingga tidak ada data uji. "
+                             "Pakai jeda waktu yang lebih kecil pada groups.csv.")
+        if groups and n_groups < 4:
+            print(f"[PERINGATAN] Kelas {cls} hanya {n_groups} kelompok. Pembagian 70:30 kurang bermakna untuk kelas ini.")
 
         for fname in train_files:
             shutil.copy(os.path.join(source_cls_dir, fname), os.path.join(TRAIN_DIR, cls, fname))

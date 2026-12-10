@@ -1,0 +1,62 @@
+====================================================================================================
+RUBRIK KEPUTUSAN, kondisi GPU, satu worker empat thread, jeda 10 detik, bobot [0.3, 0.15, 0.2, 0.15, 0.1, 0.1]
+====================================================================================================
+
+kriteria                     MobileNetV3-Sm EfficientNet-L     arah    selisih penilaian 
+Macro-F1                             0.8320         0.9302     maks     0.0981  EfficientNet-L unggul
+                             batas toleransi 0.02
+Akurasi                              0.8397         0.9299     maks     0.0902  EfficientNet-L unggul
+                             batas toleransi 0.02
+Latensi inferensi p95, ms             1.528          2.729      min      78.6%  MobileNetV3-Sm unggul
+                             batas toleransi 5.0%
+Kapasitas C_stab, koneksi               100             50     maks         50  setara
+                             batas toleransi 50
+RAM puncak, MB                        901.2          857.8      min       5.1%  setara
+                             batas toleransi 7.7%
+Energi per gambar, J                 0.3463         0.3685      min       6.4%  MobileNetV3-Sm unggul
+                             batas toleransi 5.0%
+
+LANGKAH 1, ambang kelayakan
+  MobileNetV3-Small
+    C1 macro-F1 minimal 0,85                                0.8320    GAGAL
+    C3 latensi end-to-end p95 maks 1000 ms, 1 pengguna      26.9 ms   lolos
+    C4 C_stab minimal 50                                    100       lolos
+    C5 RAM maks 2048 MB                                     901 MB    lolos
+    C5 VRAM maks 4096 MiB                                   164 MiB   lolos
+    -> TIDAK LAYAK
+  EfficientNet-Lite0
+    C1 macro-F1 minimal 0,85                                0.9302    lolos
+    C3 latensi end-to-end p95 maks 1000 ms, 1 pengguna      24.4 ms   lolos
+    C4 C_stab minimal 50                                    50        lolos
+    C5 RAM maks 2048 MB                                     858 MB    lolos
+    C5 VRAM maks 4096 MiB                                   196 MiB   lolos
+    -> LAYAK
+  Catatan gerbang C1 MobileNetV3-Small: rata-rata 0.8320 ± 0.0212, selisih ke ambang -0.0180, 2 dari 5 seed mencapai 0,85
+  Catatan gerbang C1 EfficientNet-Lite0: rata-rata 0.9302 ± 0.0164, selisih ke ambang +0.0802, 5 dari 5 seed mencapai 0,85
+
+LANGKAH 2, dominasi
+  MobileNetV3-Small    setara atau lebih baik pada semua kriteria: tidak, unggul melampaui epsilon pada satu atau lebih: ya
+  EfficientNet-Lite0   setara atau lebih baik pada semua kriteria: tidak, unggul melampaui epsilon pada satu atau lebih: ya
+  -> tidak ada dominasi
+
+LANGKAH 3, skor berbobot, Persamaan 7
+  MobileNetV3-Small    0.9490
+  EfficientNet-Lite0   0.8310
+  Selisih +0.1180, ambang 0,05 -> MobileNetV3-Small unggul
+
+LANGKAH 4, kepekaan bobot, 1.000 sampel Dirichlet, konsentrasi 50
+  MobileNetV3-Small    menang 100.0%
+  EfficientNet-Lite0   menang 0.0%
+  Peringkat STABIL
+
+====================================================================================================
+KEPUTUSAN MENURUT ATURAN PROPOSAL
+====================================================================================================
+  Hanya EfficientNet-Lite0 yang lolos ambang kelayakan, langkah 1 menentukan: EfficientNet-Lite0.
+
+KEPEKAAN, informatif, bukan bagian aturan
+  C_stab dari grid halus, median: MobileNetV3-Small 100, EfficientNet-Lite0 90. Skor MobileNetV3-Small 0.9490, EfficientNet-Lite0 0.8910, selisih +0.0580
+  C_stab grid kasar tiga sesi: MobileNetV3-Small [100, 100, 100], EfficientNet-Lite0 [50, 50, 50]
+  Seandainya gerbang C1 diabaikan, skor berbobot memihak MobileNetV3-Small dengan selisih +0.1180.
+
+Tersimpan di hasil_final/jeda10/rubrik.json

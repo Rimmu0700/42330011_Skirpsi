@@ -1,0 +1,59 @@
+[AUTO-DETECT] Found weights file at: /home/rim/Gandiva-Protocol-main/PROJECT/software/model-training/weight/yolo11x_leaf.pt
+
+======================================================================
+EVALUATING MODEL PIPELINE: MobileNetV3-Small
+======================================================================
+[EVAL] Model 'mobilenet' loaded successfully from: /home/rim/Gandiva-Protocol-main/PROJECT/software/model-training/outputs/mobilenet/checkpoints/best_model.pth
+[AUTO-DETECT] Found weights file at: /home/rim/Gandiva-Protocol-main/PROJECT/software/model-training/weight/yolo11x_leaf.pt
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+
+======================================================================
+TEST SET EVALUATION RESULTS
+======================================================================
+  Test Accuracy      : 0.8261 (82.61%)
+  Test F1-Score      : 0.8164
+[PROFILER] Executing inference warmup (10 iterations)... Completed.
+[PROFILER] Inference Latency -> Mean: 1.575 ms | Std: 0.028 ms | Min: 1.521 ms | Max: 1.653 ms
+[PROFILER] Computational FLOPs : 61.016M
+[PROFILER] Total Parameters    : 1.079M (1.08M)
+
+[GPU HARDWARE ARCHITECTURE INFO]
+  available           : True
+  device_name         : NVIDIA GeForce RTX 2050
+  cuda_version        : 13.2
+  cudnn_version       : 92600
+  total_vram_gb       : 3.68
+  sm_count            : 16
+  cuda_cores_est      : 2048
+  compute_cap         : 8.6
+  pytorch_version     : 2.15.0+cu132
+[PROFILER] GPU hardware allocation metrics saved to: /home/rim/Gandiva-Protocol-main/PROJECT/software/model-training/outputs/mobilenet/metrics/gpu_metrics.json
+
+======================================================================
+EVALUATING MODEL PIPELINE: EfficientNet-Lite0
+======================================================================
+[EVAL] Model 'efficientnet_lite0' loaded successfully from: /home/rim/Gandiva-Protocol-main/PROJECT/software/model-training/outputs/efficientnet_lite0/checkpoints/best_model.pth
+
+======================================================================
+TEST SET EVALUATION RESULTS
+======================================================================
+  Test Accuracy      : 0.9076 (90.76%)
+  Test F1-Score      : 0.9057
+[PROFILER] Executing inference warmup (10 iterations)... Completed.
+[PROFILER] Inference Latency -> Mean: 2.694 ms | Std: 0.125 ms | Min: 2.290 ms | Max: 2.754 ms
+[PROFILER] Computational FLOPs : 366.687M
+[PROFILER] Total Parameters    : 3.637M (3.64M)
+
+[GPU HARDWARE ARCHITECTURE INFO]
+  available           : True
+  device_name         : NVIDIA GeForce RTX 2050
+  cuda_version        : 13.2
+  cudnn_version       : 92600
+  total_vram_gb       : 3.68
+  sm_count            : 16
+  cuda_cores_est      : 2048
+  compute_cap         : 8.6
+  pytorch_version     : 2.15.0+cu132
+[PROFILER] GPU hardware allocation metrics saved to: /home/rim/Gandiva-Protocol-main/PROJECT/software/model-training/outputs/efficientnet_lite0/metrics/gpu_metrics.json
+
+[SUCCESS] Comprehensive PDF report generated successfully at /home/rim/Gandiva-Protocol-main/PROJECT/software/model-training/outputs/comparison/comprehensive_evaluation_report.pdf

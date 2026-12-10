@@ -13,7 +13,7 @@ TEST SET EVALUATION RESULTS
   Test Accuracy      : 0.9813 (98.13%)
   Test F1-Score      : 0.9809
 [PROFILER] Executing inference warmup (10 iterations)... Completed.
-[PROFILER] Inference Latency -> Mean: 5.331 ms | Std: 0.752 ms | Min: 4.118 ms | Max: 7.535 ms
+[PROFILER] Inference Latency -> Mean: 1.629 ms | Std: 0.085 ms | Min: 1.535 ms | Max: 2.067 ms
 [PROFILER] Computational FLOPs : 61.016M
 [PROFILER] Total Parameters    : 1.079M (1.08M)
 
@@ -40,7 +40,7 @@ TEST SET EVALUATION RESULTS
   Test Accuracy      : 0.9893 (98.93%)
   Test F1-Score      : 0.9894
 [PROFILER] Executing inference warmup (10 iterations)... Completed.
-[PROFILER] Inference Latency -> Mean: 3.834 ms | Std: 0.583 ms | Min: 3.245 ms | Max: 5.199 ms
+[PROFILER] Inference Latency -> Mean: 2.500 ms | Std: 0.219 ms | Min: 2.284 ms | Max: 2.748 ms
 [PROFILER] Computational FLOPs : 366.687M
 [PROFILER] Total Parameters    : 3.637M (3.64M)
 

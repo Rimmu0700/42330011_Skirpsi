@@ -1,0 +1,206 @@
+top - 09:01:49 up  1:39,  1 user,  load average: 0.54, 0.57, 0.88
+Tasks: 401 total,   1 running, 400 sleeping,   0 stopped,   0 zombie
+%Cpu(s):  1.6 us,  0.8 sy,  0.0 ni, 97.6 id,  0.0 wa,  0.0 hi,  0.0 si,  0.0 st 
+MiB Mem :  15176.0 total,   2843.7 free,   4961.9 used,   8317.8 buff/cache     
+### 1. model, GPU dan CPU
+====================================================================================================
+Model                 Param M  GFLOPs thop  GFLOPs FCM  Ukuran MB  Median ms    P95 ms  CV median
+mobilenet               1.079       0.1220      0.1101      4.439      1.500     1.528      0.004
+efficientnet_lite0      3.703       0.7334      0.7685     15.072      2.579     2.729      0.094
+====================================================================================================
+Median dan P95 adalah rata-rata antar sesi. CV median dipakai pada aturan toleransi 2 x CV di Tabel 12.
+Selisih THOP dan FlopCounterMode: {'mobilenet': 10.84, 'efficientnet_lite0': 4.57} persen
+Tersimpan di /home/rim/Gandiva-Protocol-main/PROJECT/software/model-training/outputs/measure_model_cuda.json
+### 2. server serial, GPU
+=== sesi 1 dari 3, mode gpu, model efficientnet_lite0 ===
+09:06:31 gpu_efficientnet_lite0_s1 suhu_awal gpu=48 cpu=50
+  lintasan A, 100 permintaan
+  lintasan A, 500 permintaan
+  lintasan A, 1000 permintaan
+  lintasan B, 2000 permintaan dengan sampler
+09:08:18 gpu_efficientnet_lite0_s1 suhu_akhir gpu=55 cpu=61
+  pendinginan 120 detik
+=== sesi 1 dari 3, mode gpu, model mobilenet ===
+09:10:40 gpu_mobilenet_s1 suhu_awal gpu=49 cpu=50
+  lintasan A, 100 permintaan
+  lintasan A, 500 permintaan
+  lintasan A, 1000 permintaan
+  lintasan B, 2000 permintaan dengan sampler
+09:12:30 gpu_mobilenet_s1 suhu_akhir gpu=55 cpu=61
+  pendinginan 120 detik
+=== sesi 2 dari 3, mode gpu, model efficientnet_lite0 ===
+09:14:57 gpu_efficientnet_lite0_s2 suhu_awal gpu=48 cpu=48
+  lintasan A, 100 permintaan
+  lintasan A, 500 permintaan
+  lintasan A, 1000 permintaan
+  lintasan B, 2000 permintaan dengan sampler
+09:16:43 gpu_efficientnet_lite0_s2 suhu_akhir gpu=54 cpu=59
+  pendinginan 120 detik
+=== sesi 2 dari 3, mode gpu, model mobilenet ===
+09:19:05 gpu_mobilenet_s2 suhu_awal gpu=48 cpu=49
+  lintasan A, 100 permintaan
+  lintasan A, 500 permintaan
+  lintasan A, 1000 permintaan
+  lintasan B, 2000 permintaan dengan sampler
+09:20:54 gpu_mobilenet_s2 suhu_akhir gpu=54 cpu=60
+  pendinginan 120 detik
+=== sesi 3 dari 3, mode gpu, model mobilenet ===
+09:23:16 gpu_mobilenet_s3 suhu_awal gpu=48 cpu=48
+  lintasan A, 100 permintaan
+  lintasan A, 500 permintaan
+  lintasan A, 1000 permintaan
+  lintasan B, 2000 permintaan dengan sampler
+09:25:03 gpu_mobilenet_s3 suhu_akhir gpu=54 cpu=59
+  pendinginan 120 detik
+=== sesi 3 dari 3, mode gpu, model efficientnet_lite0 ===
+09:27:29 gpu_efficientnet_lite0_s3 suhu_awal gpu=48 cpu=49
+  lintasan A, 100 permintaan
+  lintasan A, 500 permintaan
+  lintasan A, 1000 permintaan
+  lintasan B, 2000 permintaan dengan sampler
+09:29:15 gpu_efficientnet_lite0_s3 suhu_akhir gpu=54 cpu=59
+  pendinginan 120 detik
+Selesai. Hasil: outputs/measure_gpu_*.json
+### 3. uji beban GPU, sesi 2 dan 3
+09:31:48 gpu_mobilenet_s2 suhu_awal gpu=47 cpu=48
+09:37:19 gpu_mobilenet_s2 suhu_akhir gpu=60 cpu=67
+Berkas outputs/beban_gpu_mobilenet_s2 | berhenti karena: u250: p95 2449 ms lebih dari 3 kali nilai dasar 27 ms | container: {'running': 'true', 'oomkilled': 'false', 'restarts': '0'}
+tahap         n  galat%    img/s      p50      p95      p99    cpu%   ramMB    gpu% status
+baseline    833    0.00     41.7     23.8     26.6       27      95     784       4       
+u50        5417    0.00    108.3    461.3    478.1      487     368     884      12  lat3x
+u100       5227    0.00    104.5    957.1    977.9      991     367     901      12  lat3x
+u150       5205    0.00    104.1   1441.9   1466.9     1478     367     913      12  lat3x
+u200       5206    0.00    104.1   1919.4   1968.0     2027     366     908      12  lat3x
+u250       5190    0.00    103.8   2408.4   2448.8     2461     366     920      12  lat3x
+
+Nilai dasar p95 pada 1 koneksi : 26.6 ms
+C_stab, level tertinggi dengan galat maks 1 persen dan p95 maks 1000 ms : 100
+Titik gagal menurut salah satu syarat proposal : 50 koneksi, lat3x
+Titik gagal keras, galat 5 persen atau hang  : belum tercapai sampai level terakhir
+09:39:55 gpu_efficientnet_lite0_s2 suhu_awal gpu=49 cpu=51
+09:45:26 gpu_efficientnet_lite0_s2 suhu_akhir gpu=62 cpu=72
+Berkas outputs/beban_gpu_efficientnet_lite0_s2 | berhenti karena: u250: p95 2662 ms lebih dari 3 kali nilai dasar 25 ms | container: {'running': 'true', 'oomkilled': 'false', 'restarts': '0'}
+tahap         n  galat%    img/s      p50      p95      p99    cpu%   ramMB    gpu% status
+baseline    818    0.00     40.9     24.5     24.8       25      95     817      11       
+u50        5036    0.00    100.7    496.4    550.3      556     361     923      31  lat3x
+u100       5134    0.00    102.7    972.7   1057.5     1072     362     930      26  lat3x
+u150       5075    0.00    101.5   1480.8   1572.7     1603     363     936      31  lat3x
+u200       5032    0.00    100.6   1992.5   2088.2     2112     360     943      28  lat3x
+u250       4938    0.00     98.8   2548.8   2662.1     2688     354     955      28  lat3x
+
+Nilai dasar p95 pada 1 koneksi : 24.8 ms
+C_stab, level tertinggi dengan galat maks 1 persen dan p95 maks 1000 ms : 50
+Titik gagal menurut salah satu syarat proposal : 50 koneksi, lat3x
+Titik gagal keras, galat 5 persen atau hang  : belum tercapai sampai level terakhir
+09:47:58 gpu_mobilenet_s3 suhu_awal gpu=50 cpu=52
+09:53:29 gpu_mobilenet_s3 suhu_akhir gpu=62 cpu=77
+Berkas outputs/beban_gpu_mobilenet_s3 | berhenti karena: u250: p95 2427 ms lebih dari 3 kali nilai dasar 24 ms | container: {'running': 'true', 'oomkilled': 'false', 'restarts': '0'}
+tahap         n  galat%    img/s      p50      p95      p99    cpu%   ramMB    gpu% status
+baseline    845    0.00     42.2     23.8     24.0       24      95     783       5       
+u50        5637    0.00    112.7    443.7    459.7      468     374     890      12  lat3x
+u100       5444    0.00    108.9    919.2    939.3      949     368     898      12  lat3x
+u150       5441    0.00    108.8   1379.4   1403.6     1450     370     904      13  lat3x
+u200       5401    0.00    108.0   1849.2   1905.1     1938     370     914      13  lat3x
+u250       5203    0.00    104.1   2403.7   2427.1     2437     366     924      12  lat3x
+
+Nilai dasar p95 pada 1 koneksi : 24.0 ms
+C_stab, level tertinggi dengan galat maks 1 persen dan p95 maks 1000 ms : 100
+Titik gagal menurut salah satu syarat proposal : 50 koneksi, lat3x
+Titik gagal keras, galat 5 persen atau hang  : belum tercapai sampai level terakhir
+09:56:05 gpu_efficientnet_lite0_s3 suhu_awal gpu=51 cpu=56
+10:01:36 gpu_efficientnet_lite0_s3 suhu_akhir gpu=64 cpu=77
+Berkas outputs/beban_gpu_efficientnet_lite0_s3 | berhenti karena: u250: p95 2620 ms lebih dari 3 kali nilai dasar 25 ms | container: {'running': 'true', 'oomkilled': 'false', 'restarts': '0'}
+tahap         n  galat%    img/s      p50      p95      p99    cpu%   ramMB    gpu% status
+baseline    818    0.00     40.9     24.5     24.8       25      95     817      11       
+u50        5045    0.00    100.9    495.9    551.6      560     364     924      30  lat3x
+u100       5056    0.00    101.1    987.8   1063.3     1077     358     940      31  lat3x
+u150       5007    0.00    100.1   1491.0   1610.2     1632     363     946      31  lat3x
+u200       5012    0.00    100.2   1992.2   2134.6     2181     364     953      30  lat3x
+u250       5029    0.00    100.6   2485.0   2620.2     2647     359     960      30  lat3x
+
+Nilai dasar p95 pada 1 koneksi : 24.8 ms
+C_stab, level tertinggi dengan galat maks 1 persen dan p95 maks 1000 ms : 50
+Titik gagal menurut salah satu syarat proposal : 50 koneksi, lat3x
+Titik gagal keras, galat 5 persen atau hang  : belum tercapai sampai level terakhir
+### 4. server serial, CPU
+=== sesi 1 dari 3, mode cpu, model efficientnet_lite0 ===
+10:04:03 cpu_efficientnet_lite0_s1 suhu_awal gpu=51 cpu=52
+  lintasan A, 100 permintaan
+  lintasan A, 500 permintaan
+  lintasan A, 1000 permintaan
+  lintasan B, 2000 permintaan dengan sampler
+10:06:43 cpu_efficientnet_lite0_s1 suhu_akhir gpu=54 cpu=60
+  pendinginan 120 detik
+=== sesi 1 dari 3, mode cpu, model mobilenet ===
+10:09:02 cpu_mobilenet_s1 suhu_awal gpu=48 cpu=49
+  lintasan A, 100 permintaan
+  lintasan A, 500 permintaan
+  lintasan A, 1000 permintaan
+  lintasan B, 2000 permintaan dengan sampler
+10:10:52 cpu_mobilenet_s1 suhu_akhir gpu=52 cpu=58
+  pendinginan 120 detik
+=== sesi 2 dari 3, mode cpu, model mobilenet ===
+10:13:12 cpu_mobilenet_s2 suhu_awal gpu=47 cpu=48
+  lintasan A, 100 permintaan
+  lintasan A, 500 permintaan
+  lintasan A, 1000 permintaan
+  lintasan B, 2000 permintaan dengan sampler
+10:15:02 cpu_mobilenet_s2 suhu_akhir gpu=51 cpu=56
+  pendinginan 120 detik
+=== sesi 2 dari 3, mode cpu, model efficientnet_lite0 ===
+10:17:26 cpu_efficientnet_lite0_s2 suhu_awal gpu=46 cpu=47
+  lintasan A, 100 permintaan
+  lintasan A, 500 permintaan
+  lintasan A, 1000 permintaan
+  lintasan B, 2000 permintaan dengan sampler
+10:20:05 cpu_efficientnet_lite0_s2 suhu_akhir gpu=52 cpu=57
+  pendinginan 120 detik
+=== sesi 3 dari 3, mode cpu, model mobilenet ===
+10:22:25 cpu_mobilenet_s3 suhu_awal gpu=46 cpu=47
+  lintasan A, 100 permintaan
+  lintasan A, 500 permintaan
+  lintasan A, 1000 permintaan
+  lintasan B, 2000 permintaan dengan sampler
+10:24:16 cpu_mobilenet_s3 suhu_akhir gpu=51 cpu=56
+  pendinginan 120 detik
+=== sesi 3 dari 3, mode cpu, model efficientnet_lite0 ===
+10:26:41 cpu_efficientnet_lite0_s3 suhu_awal gpu=46 cpu=47
+  lintasan A, 100 permintaan
+  lintasan A, 500 permintaan
+  lintasan A, 1000 permintaan
+  lintasan B, 2000 permintaan dengan sampler
+10:29:18 cpu_efficientnet_lite0_s3 suhu_akhir gpu=52 cpu=57
+  pendinginan 120 detik
+Selesai. Hasil: outputs/measure_cpu_*.json
+### 5. uji beban CPU, sesi 1
+10:31:53 cpu_efficientnet_lite0_s1 suhu_awal gpu=47 cpu=48
+10:37:26 cpu_efficientnet_lite0_s1 suhu_akhir gpu=59 cpu=70
+Berkas outputs/beban_cpu_efficientnet_lite0_s1 | berhenti karena: u250: p95 4122 ms lebih dari 3 kali nilai dasar 39 ms | container: {'running': 'true', 'oomkilled': 'false', 'restarts': '0'}
+tahap         n  galat%    img/s      p50      p95      p99    cpu%   ramMB    gpu% status
+baseline    519    0.00     26.0     38.7     39.4       42      97     417       4       
+u50        3170    0.00     63.4    784.9    851.9      888     377     579       4  lat3x
+u100       3172    0.00     63.4   1562.1   1689.9     1763     377     586       4  lat3x
+u150       3169    0.00     63.4   2355.1   2530.2     2570     377     592       4  lat3x
+u200       3173    0.00     63.5   3136.1   3342.3     3379     378     599       4  lat3x
+u250       3176    0.00     63.5   3925.5   4122.4     4148     377     606       4  lat3x
+
+Nilai dasar p95 pada 1 koneksi : 39.4 ms
+C_stab, level tertinggi dengan galat maks 1 persen dan p95 maks 1000 ms : 50
+Titik gagal menurut salah satu syarat proposal : 50 koneksi, lat3x
+Titik gagal keras, galat 5 persen atau hang  : belum tercapai sampai level terakhir
+10:39:56 cpu_mobilenet_s1 suhu_awal gpu=49 cpu=52
+10:45:29 cpu_mobilenet_s1 suhu_akhir gpu=59 cpu=71
+Berkas outputs/beban_cpu_mobilenet_s1 | berhenti karena: u250: p95 2553 ms lebih dari 3 kali nilai dasar 26 ms | container: {'running': 'true', 'oomkilled': 'false', 'restarts': '0'}
+tahap         n  galat%    img/s      p50      p95      p99    cpu%   ramMB    gpu% status
+baseline    798    0.00     39.9     25.1     25.6       26      95     350       4       
+u50        5234    0.00    104.7    473.3    524.2      550     375     463       4  lat3x
+u100       5215    0.00    104.3    951.4   1028.0     1066     373     469       4  lat3x
+u150       5231    0.00    104.6   1422.8   1536.9     1597     374     476       4  lat3x
+u200       5214    0.00    104.3   1906.8   2033.9     2089     373     482       4  lat3x
+u250       5199    0.00    104.0   2399.3   2552.8     2588     372     489       4  lat3x
+
+Nilai dasar p95 pada 1 koneksi : 25.6 ms
+C_stab, level tertinggi dengan galat maks 1 persen dan p95 maks 1000 ms : 50
+Titik gagal menurut salah satu syarat proposal : 50 koneksi, lat3x
+Titik gagal keras, galat 5 persen atau hang  : belum tercapai sampai level terakhir
+SEMUA SELESAI 10:47:29

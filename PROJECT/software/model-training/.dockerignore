@@ -1,0 +1,17 @@
+venv/
+__pycache__/
+*.pyc
+dataset_source/
+dataset_split/
+dataset_augmented/
+outputs/comparison/
+outputs/*/logs/
+outputs/*/plots/
+outputs/*/metrics/
+outputs/measure_*.json
+**/final_model.pth
+uji_cepat.txt
+train_log.txt
+eval_log.txt
+suhu_awal.txt
+.git/

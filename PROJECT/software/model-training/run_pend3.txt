@@ -1,0 +1,17 @@
+=== gpu mobilenet worker=1 thread=4 ===
+worker=1 thread=4 | throughput 87.6 img/s | p50 559.8 | p95 646.7 ms | galat 0.0 persen | cpu 370 persen | ram 1480 MB | gpu 12 persen | dasar p95 - ms
+=== gpu mobilenet worker=2 thread=4 ===
+worker=2 thread=4 | throughput 100.0 img/s | p50 498.0 | p95 588.8 ms | galat 0.0 persen | cpu 736 persen | ram 1745 MB | gpu 28 persen | dasar p95 - ms
+=== gpu mobilenet worker=2 thread=2 ===
+worker=2 thread=2 | throughput 86.9 img/s | p50 579.4 | p95 620.7 ms | galat 0.0 persen | cpu 394 persen | ram 1609 MB | gpu 12 persen | dasar p95 24.7 ms
+=== gpu mobilenet worker=1 thread=4 ===
+worker=1 thread=4 | throughput 86.5 img/s | p50 576.9 | p95 600.5 ms | galat 0.0 persen | cpu 370 persen | ram 894 MB | gpu 13 persen | dasar p95 24.8 ms
+=== gpu mobilenet worker=2 thread=4 ===
+worker=2 thread=4 | throughput 99.5 img/s | p50 500.9 | p95 612.6 ms | galat 0.0 persen | cpu 738 persen | ram 1732 MB | gpu 30 persen | dasar p95 24.8 ms
+
+Ringkasan:
+worker=1 thread=4 | throughput 87.6 img/s | p50 559.8 | p95 646.7 ms | galat 0.0 persen | cpu 370 persen | ram 1480 MB | gpu 12 persen | dasar p95 - ms
+worker=2 thread=4 | throughput 100.0 img/s | p50 498.0 | p95 588.8 ms | galat 0.0 persen | cpu 736 persen | ram 1745 MB | gpu 28 persen | dasar p95 - ms
+worker=2 thread=2 | throughput 86.9 img/s | p50 579.4 | p95 620.7 ms | galat 0.0 persen | cpu 394 persen | ram 1609 MB | gpu 12 persen | dasar p95 24.7 ms
+worker=1 thread=4 | throughput 86.5 img/s | p50 576.9 | p95 600.5 ms | galat 0.0 persen | cpu 370 persen | ram 894 MB | gpu 13 persen | dasar p95 24.8 ms
+worker=2 thread=4 | throughput 99.5 img/s | p50 500.9 | p95 612.6 ms | galat 0.0 persen | cpu 738 persen | ram 1732 MB | gpu 30 persen | dasar p95 24.8 ms

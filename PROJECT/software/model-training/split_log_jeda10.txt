@@ -1,0 +1,34 @@
+[AUTO-DETECT] Found weights file at: /home/rim/Gandiva-Protocol-main/PROJECT/software/model-training/weight/yolo11x_leaf.pt
+======================================================================
+DATASET FOLDER STRUCTURE VALIDATION
+======================================================================
+
+[OK] All 17 class directories have been successfully located.
+
+[INFO] Target split directories created successfully.
+[INFO] groups.csv terbaca: 1246 citra memiliki identitas individu.
+[SPLIT] Alpinia galanga(L) willd.(angiberaceae) Total:   77 | Train:   56 | Test:  21
+[SPLIT] Antidesma bunius (L.) Spreng           Total:   78 | Train:   54 | Test:  24
+[SPLIT] Blumea balsamifera (L.) DC             Total:   70 | Train:   47 | Test:  23
+[SPLIT] Cinnamomum verum J.Presl               Total:   56 | Train:   43 | Test:  13
+[SPLIT] Curcuma sylvatica vahl (Zingiberaceae) Total:   50 | Train:   34 | Test:  16
+[SPLIT] Erythrina hypaphorus Boerl. ex Koord   Total:   81 | Train:   57 | Test:  24
+[SPLIT] Euchresta horsfieldii (Lesch.) Benn    Total:   95 | Train:   66 | Test:  29
+[SPLIT] Graptophyllum pictum (L.) Griff        Total:   67 | Train:   45 | Test:  22
+[SPLIT] Justicia gendarussa Burm.f             Total:   69 | Train:   49 | Test:  20
+[SPLIT] Piper betle L                          Total:   69 | Train:   47 | Test:  22
+[SPLIT] Symphytum officinale L.(boraginaceae)  Total:  106 | Train:   74 | Test:  32
+[SPLIT] Tabernaemontana sp                     Total:   89 | Train:   64 | Test:  25
+[SPLIT] Zingiber Purpureum Roxb                Total:   82 | Train:   59 | Test:  23
+[SPLIT] Zingiber officinale Roxb               Total:   75 | Train:   54 | Test:  21
+[SPLIT] amomum compactum sol.ex manton         Total:   71 | Train:   50 | Test:  21
+[SPLIT] anredera cordifolia (ten) steenis      Total:   68 | Train:   49 | Test:  19
+[SPLIT] plantago major L(plantaginaceae)       Total:   42 | Train:   29 | Test:  13
+
+======================================================================
+[SUMMARY] Total dataset images : 1245
+          Training subset      : 877 (70.4%)
+          Testing subset       : 368 (29.6%)
+[INFO] Dataset split selesai. Berkas sumber tidak diubah. Daftar pembagian disimpan di split_manifest.json.
+[INFO] Pembagian yang sama dipakai oleh MobileNetV3-Small dan EfficientNet-Lite0.
+======================================================================

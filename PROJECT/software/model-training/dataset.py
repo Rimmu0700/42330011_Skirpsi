@@ -58,7 +58,7 @@ def _group_by_stem() -> dict:
     if os.path.exists(GROUPS_CSV):
         with open(GROUPS_CSV, newline="", encoding="utf-8") as f:
             for row in csv.DictReader(f):
-                mapping[os.path.splitext(row["file"].strip())[0]] = row["individu"].strip()
+                mapping[(row["kelas"].strip(), os.path.splitext(row["file"].strip())[0])] = row["individu"].strip()
     return mapping
 
 
@@ -77,7 +77,7 @@ def build_fold_map() -> dict:
         stems = sorted({source_stem(f) for f in os.listdir(cls_dir) if f.lower().endswith((".jpg", ".jpeg", ".png"))})
         by_group = defaultdict(list)
         for st in stems:
-            by_group[group_of.get(st, st)].append(st)
+            by_group[group_of.get((cls, st), st)].append(st)
         gids = sorted(by_group)
         rng.shuffle(gids)
         fold_map[cls] = {st: i % CV_FOLDS for i, gid in enumerate(gids) for st in by_group[gid]}

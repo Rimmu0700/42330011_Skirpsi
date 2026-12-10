@@ -1,0 +1,49 @@
+[AUTO-DETECT] Found weights file at: /home/rim/Gandiva-Protocol-main/PROJECT/software/model-training/weight/yolo11x_leaf.pt
+[INFO] Augmented training directory created successfully.
+======================================================================
+EXACT AUGMENTATION TARGET: 400 images per class
+[INFO] Generated images will be shared across all architectures.
+======================================================================
+[AUG] Alpinia galanga(L) willd.(angiberaceae) | Original:  56 | Total Generated:  400
+[AUG] Antidesma bunius (L.) Spreng | Original:  54 | Total Generated:  400
+[AUG] Blumea balsamifera (L.) DC   | Original:  47 | Total Generated:  400
+[AUG] Cinnamomum verum J.Presl     | Original:  43 | Total Generated:  400
+[AUG] Curcuma sylvatica vahl (Zingiberaceae) | Original:  34 | Total Generated:  400
+[AUG] Erythrina hypaphorus Boerl. ex Koord | Original:  57 | Total Generated:  400
+[AUG] Euchresta horsfieldii (Lesch.) Benn | Original:  66 | Total Generated:  400
+[AUG] Graptophyllum pictum (L.) Griff | Original:  45 | Total Generated:  400
+[AUG] Justicia gendarussa Burm.f   | Original:  49 | Total Generated:  400
+[AUG] Piper betle L                | Original:  47 | Total Generated:  400
+[AUG] Symphytum officinale L.(boraginaceae) | Original:  74 | Total Generated:  400
+[AUG] Tabernaemontana sp           | Original:  64 | Total Generated:  400
+[AUG] Zingiber Purpureum Roxb      | Original:  59 | Total Generated:  400
+[AUG] Zingiber officinale Roxb     | Original:  54 | Total Generated:  400
+[AUG] amomum compactum sol.ex manton | Original:  50 | Total Generated:  400
+[AUG] anredera cordifolia (ten) steenis | Original:  49 | Total Generated:  400
+[AUG] plantago major L(plantaginaceae) | Original:  29 | Total Generated:  400
+
+======================================================================
+AUGMENTATION SUMMARY
+======================================================================
+  PASS Alpinia galanga(L) willd.(angiberaceae):  400 images (Target: 400, Diff: +0)
+  PASS Antidesma bunius (L.) Spreng:  400 images (Target: 400, Diff: +0)
+  PASS Blumea balsamifera (L.) DC  :  400 images (Target: 400, Diff: +0)
+  PASS Cinnamomum verum J.Presl    :  400 images (Target: 400, Diff: +0)
+  PASS Curcuma sylvatica vahl (Zingiberaceae):  400 images (Target: 400, Diff: +0)
+  PASS Erythrina hypaphorus Boerl. ex Koord:  400 images (Target: 400, Diff: +0)
+  PASS Euchresta horsfieldii (Lesch.) Benn:  400 images (Target: 400, Diff: +0)
+  PASS Graptophyllum pictum (L.) Griff:  400 images (Target: 400, Diff: +0)
+  PASS Justicia gendarussa Burm.f  :  400 images (Target: 400, Diff: +0)
+  PASS Piper betle L               :  400 images (Target: 400, Diff: +0)
+  PASS Symphytum officinale L.(boraginaceae):  400 images (Target: 400, Diff: +0)
+  PASS Tabernaemontana sp          :  400 images (Target: 400, Diff: +0)
+  PASS Zingiber Purpureum Roxb     :  400 images (Target: 400, Diff: +0)
+  PASS Zingiber officinale Roxb    :  400 images (Target: 400, Diff: +0)
+  PASS amomum compactum sol.ex manton:  400 images (Target: 400, Diff: +0)
+  PASS anredera cordifolia (ten) steenis:  400 images (Target: 400, Diff: +0)
+  PASS plantago major L(plantaginaceae):  400 images (Target: 400, Diff: +0)
+
+[SUMMARY] Total augmented images generated: 6800
+[SUMMARY] Post-augmentation imbalance ratio: 1.00x (PERFECTLY BALANCED)
+[INFO] Augmentation complete. Data uji tidak diubah, validasi memakai citra asli.
+======================================================================
